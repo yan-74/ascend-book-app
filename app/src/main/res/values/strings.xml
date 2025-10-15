@@ -6,4 +6,6 @@
     <string name="last_accessed">Last accessed: </string>
     <string name="add_book">Add New Book</string>
     <string name="set_url">Paste URL of the book you want to add</string>
+    <string name="table_title">Table of Contents</string>
+    <string name="back_button">Back to Home</string>
 </resources>

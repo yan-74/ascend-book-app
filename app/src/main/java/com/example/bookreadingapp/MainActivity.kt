@@ -7,22 +7,20 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.lifecycle.ViewModel
 import com.example.bookreadingapp.ui.theme.BookReadingAppTheme
 import androidx.navigation.compose.NavHost
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.bookreadingapp.screens.Download
 import com.example.bookreadingapp.screens.Home
 import com.example.bookreadingapp.ui.BookViewModel
+import com.example.bookreadingapp.screens.TableOfContents
 
 
 class MainActivity : ComponentActivity() {
@@ -59,7 +57,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
         }
 
         composable(NavRoutes.Table.route) {
-//            ChangeList(navController = navController, viewModel = viewModel)
+            TableOfContents(navController = navController)
         }
 
         composable(NavRoutes.Search.route) {
