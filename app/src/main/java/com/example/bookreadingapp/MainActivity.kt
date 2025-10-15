@@ -18,6 +18,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.bookreadingapp.screens.Home
 
 
 class MainActivity : ComponentActivity() {
@@ -35,7 +36,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun MainScreen(modifier: Modifier = Modifier, viewModel: ViewModel = viewModel()) {
+fun MainScreen(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
 
     NavHost(
@@ -45,7 +46,7 @@ fun MainScreen(modifier: Modifier = Modifier, viewModel: ViewModel = viewModel()
     )
     {
         composable(NavRoutes.Home.route) {
-//            Home(navController = navController, viewModel = viewModel)
+            Home(navController = navController)
         }
 
         composable(NavRoutes.Download.route) {
