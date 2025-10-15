@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,14 +35,13 @@ fun ReadingScreen(navController: NavController,
             // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
             .clickable { onToggleImmersive() } ){
 
-        Text(text = "Chapter name placeholder", // to change when parsing is done!
-            fontWeight = FontWeight.Bold,
-            fontSize = 28.sp,
+        Text(text = "Chapter Name", // to change when parsing is done!
+            style = MaterialTheme.typography.headlineLarge,
             modifier = Modifier.padding(top = 55.dp, bottom = 20.dp)
         )
 
         Text(text = "Chapter content placeholder", // also to be changed
-            fontSize = 19.sp,
+            style = MaterialTheme.typography.bodyLarge
         )
     }
 }

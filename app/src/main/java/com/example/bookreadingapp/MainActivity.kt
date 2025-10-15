@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -31,7 +32,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             BookReadingAppTheme {
                 // https://developer.android.com/codelabs/jetpack-compose-theming#3
-                Surface(tonalElevation = 5.dp) {
+                Surface(modifier = Modifier, tonalElevation = 5.dp) {
                     ReadingScreenPreview()
                 }
             }
@@ -51,26 +52,23 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun ReadingScreenPreview() {
     BookReadingAppTheme {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 10.dp)
-            // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
-        ) {
-
-            Text(
-                text = "Chapter name placeholder", // to change when parsing is done!
-                fontWeight = FontWeight.Bold,
-                fontSize = 28.sp,
-                modifier = Modifier.padding(top = 55.dp, bottom = 20.dp)
-            )
-
-            Text(
-                text = "Chapter content placeholder", // also to be changed
-                fontSize = 19.sp,
-            )
+        Surface(modifier = Modifier.fillMaxSize()) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 10.dp) ){
+                Text(
+                    text = "Chapter Name", // to change when parsing is done!
+                    style = MaterialTheme.typography.headlineLarge,
+                    modifier = Modifier.padding(top = 55.dp, bottom = 20.dp)
+                )
+                Text(
+                    text = "Chapter content placeholder", // also to be changed
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            }
         }
     }
 }
