@@ -36,12 +36,12 @@ fun ReadingScreen(navController: NavController,
 
         Text(text = "Chapter name placeholder", // to change when parsing is done!
             fontWeight = FontWeight.Bold,
-            fontSize = 26.sp,
-            modifier = Modifier.padding(top = 35.dp, bottom = 20.dp)
+            fontSize = 28.sp,
+            modifier = Modifier.padding(top = 55.dp, bottom = 20.dp)
         )
 
         Text(text = "Chapter content placeholder", // also to be changed
-            fontSize = 18.sp,
+            fontSize = 19.sp,
         )
     }
 }
