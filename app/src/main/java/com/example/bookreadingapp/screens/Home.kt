@@ -2,6 +2,7 @@ package com.example.bookreadingapp.screens
 
 import com.example.bookreadingapp.R
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -52,7 +53,11 @@ fun Home(
                 Image(
                     painter = painterResource(id = R.drawable.title),
                     contentDescription = stringResource(R.string.book_cover),
-                    modifier = Modifier.size(60.dp)
+                    modifier = Modifier
+                        .size(60.dp)
+                        .clickable {
+                            navController.navigate(NavRoutes.Table.route)
+                        }
                 )
                 Spacer(modifier = Modifier.width(16.dp))
                 Text(text = "${stringResource(R.string.last_accessed)} ${10 / 14 / 2025}")
