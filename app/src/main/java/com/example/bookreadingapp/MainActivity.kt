@@ -19,6 +19,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.bookreadingapp.screens.Home
+import com.example.bookreadingapp.screens.TableOfContents
 
 
 class MainActivity : ComponentActivity() {
@@ -54,7 +55,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
         }
 
         composable(NavRoutes.Table.route) {
-//            ChangeList(navController = navController, viewModel = viewModel)
+            TableOfContents(navController = navController)
         }
 
         composable(NavRoutes.Search.route) {
