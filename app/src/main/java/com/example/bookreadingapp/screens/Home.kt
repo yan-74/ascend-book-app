@@ -15,6 +15,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.bookreadingapp.NavRoutes
 
 @Composable
 fun Home(
@@ -28,7 +29,7 @@ fun Home(
     ) {
         Image(
             painter = painterResource(id = R.drawable.logo),
-            contentDescription = "App Logo",
+            contentDescription = stringResource(R.string.app_logo),
             modifier = Modifier
                 .size(100.dp)
                 .padding(bottom = 16.dp)
@@ -50,21 +51,21 @@ fun Home(
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.title),
-                    contentDescription = "Book Cover",
+                    contentDescription = stringResource(R.string.book_cover),
                     modifier = Modifier.size(60.dp)
                 )
                 Spacer(modifier = Modifier.width(16.dp))
-                Text(text = "Last accessed: ${10 / 14 / 2025}")
+                Text(text = "${stringResource(R.string.last_accessed)} ${10 / 14 / 2025}")
             }
         }
 
         Button(
-            onClick = { navController.navigate("Download Book Screen") },
+            onClick = { navController.navigate(NavRoutes.Download.route) },
             modifier = Modifier
                 .padding(top = 16.dp)
                 .fillMaxWidth()
         ) {
-            Text(text = "Add New Book")
+            Text(text = stringResource(R.string.add_book))
         }
     }
 }

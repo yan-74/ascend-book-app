@@ -1,4 +1,8 @@
 <resources>
     <string name="app_name">BookReadingApp</string>
     <string name="intro">This app is for reading books. The logo looks like a mountain</string>
+    <string name="app_logo">App logo</string>
+    <string name="book_cover">Book Cover</string>
+    <string name="last_accessed">Last accessed: </string>
+    <string name="add_book">Add New Book</string>
 </resources>
