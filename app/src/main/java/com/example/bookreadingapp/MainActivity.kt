@@ -18,7 +18,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.bookreadingapp.screens.Download
 import com.example.bookreadingapp.screens.Home
+import com.example.bookreadingapp.ui.BookViewModel
 
 
 class MainActivity : ComponentActivity() {
@@ -38,7 +42,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
     val navController = rememberNavController()
-
+    val factory = viewModelFactory { initializer { BookViewModel() } }
+    val viewModel: BookViewModel = viewModel(factory = factory)
     NavHost(
         navController = navController,
         startDestination = NavRoutes.Home.route,
@@ -50,7 +55,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
         }
 
         composable(NavRoutes.Download.route) {
-//            Download(navController = navController, viewModel = viewModel)
+            Download(navController = navController, viewModel = viewModel)
         }
 
         composable(NavRoutes.Table.route) {
