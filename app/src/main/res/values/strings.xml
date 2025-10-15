@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">BookReadingApp</string>
+    <string name="search_for_content">Search for content</string>
 </resources>
