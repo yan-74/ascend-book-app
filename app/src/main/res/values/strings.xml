@@ -1,4 +1,13 @@
 <resources>
     <string name="app_name">BookReadingApp</string>
+
     <string name="search_for_content">Search for content</string>
+    <string name="intro">This app is for reading books. The logo looks like a mountain</string>
+    <string name="app_logo">App logo</string>
+    <string name="book_cover">Book Cover</string>
+    <string name="last_accessed">Last accessed: </string>
+    <string name="add_book">Add New Book</string>
+    <string name="set_url">Paste URL of the book you want to add</string>
+    <string name="table_title">Table of Contents</string>
+    <string name="back_button">Back to Home</string>
 </resources>

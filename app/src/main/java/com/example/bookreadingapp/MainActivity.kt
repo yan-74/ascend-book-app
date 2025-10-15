@@ -33,6 +33,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.bookreadingapp.screens.ReadingScreen
 import com.example.bookreadingapp.ui.theme.BookReadingAppTheme
+import androidx.navigation.compose.NavHost
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.bookreadingapp.screens.Download
+import com.example.bookreadingapp.screens.Home
+import com.example.bookreadingapp.ui.BookViewModel
+import com.example.bookreadingapp.screens.TableOfContents
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,44 +53,47 @@ class MainActivity : ComponentActivity() {
             BookReadingAppTheme {
                 // https://developer.android.com/codelabs/jetpack-compose-theming#3
                 Surface(modifier = Modifier, tonalElevation = 5.dp) {
-                    ReadingScreenPreview()
-                }
+                    MainScreen()
             }
         }
     }
 }
 
 
-@Preview(
-    uiMode = Configuration.UI_MODE_NIGHT_YES,
-    name = "PreviewDark"
-)
-@Preview(
-    uiMode = Configuration.UI_MODE_NIGHT_NO,
-    name = "PreviewLight"
-)
 @Composable
-fun ReadingScreenPreview() {
-    BookReadingAppTheme {
-        Surface(modifier = Modifier.fillMaxSize()) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 10.dp) ){
-                Text(
-                    text = "Chapter Name", // to change when parsing is done!
-                    style = MaterialTheme.typography.headlineLarge,
-                    modifier = Modifier.padding(top = 55.dp, bottom = 20.dp)
-                )
-                Text(
-                    text = "Chapter content placeholder", // also to be changed
-                    style = MaterialTheme.typography.bodyLarge
-                )
-            }
+fun MainScreen(modifier: Modifier = Modifier) {
+    val navController = rememberNavController()
+    val factory = viewModelFactory { initializer { BookViewModel() } }
+    val viewModel: BookViewModel = viewModel(factory = factory)
+    NavHost(
+        navController = navController,
+        startDestination = NavRoutes.Home.route,
+        modifier = modifier
+    )
+    {
+        composable(NavRoutes.Home.route) {
+            Home(navController = navController)
+        }
+        composable(NavRoutes.Download.route) {
+            Download(navController = navController, viewModel = viewModel)
+        }
+        composable(NavRoutes.Table.route) {
+            TableOfContents(navController = navController)
+        }
+        composable(NavRoutes.Search.route) {
+//            ChangeList(navController = navController, viewModel = viewModel)
+        }
+
+        composable(NavRoutes.Reading.route) {
+//            ChangeList(navController = navController, viewModel = viewModel)
         }
     }
 }
 
-
+@Preview(showBackground = true)
+@Composable
+fun GreetingPreview() {
+    BookReadingAppTheme {
+        MainScreen(modifier = Modifier)
+    }
+}}
