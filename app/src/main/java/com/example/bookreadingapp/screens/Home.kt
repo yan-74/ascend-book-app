@@ -1,0 +1,71 @@
+package com.example.bookreadingapp.screens
+
+import com.example.bookreadingapp.R
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
+import androidx.lifecycle.ViewModel
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.bookreadingapp.NavRoutes
+
+@Composable
+fun Home(
+    navController: NavController,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.logo),
+            contentDescription = stringResource(R.string.app_logo),
+            modifier = Modifier
+                .size(100.dp)
+                .padding(bottom = 16.dp)
+        )
+
+        Text(
+            text = stringResource(id = R.string.intro),
+            modifier = Modifier.padding(bottom = 24.dp)
+        )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp)
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.title),
+                    contentDescription = stringResource(R.string.book_cover),
+                    modifier = Modifier.size(60.dp)
+                )
+                Spacer(modifier = Modifier.width(16.dp))
+                Text(text = "${stringResource(R.string.last_accessed)} ${10 / 14 / 2025}")
+            }
+        }
+
+        Button(
+            onClick = { navController.navigate(NavRoutes.Download.route) },
+            modifier = Modifier
+                .padding(top = 16.dp)
+                .fillMaxWidth()
+        ) {
+            Text(text = stringResource(R.string.add_book))
+        }
+    }
+}
