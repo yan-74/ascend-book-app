@@ -38,5 +38,33 @@ fun Home(
             text = stringResource(id = R.string.intro),
             modifier = Modifier.padding(bottom = 24.dp)
         )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp)
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.title),
+                    contentDescription = "Book Cover",
+                    modifier = Modifier.size(60.dp)
+                )
+                Spacer(modifier = Modifier.width(16.dp))
+                Text(text = "Last accessed: ${10 / 14 / 2025}")
+            }
+        }
+
+        Button(
+            onClick = { navController.navigate("Download Book Screen") },
+            modifier = Modifier
+                .padding(top = 16.dp)
+                .fillMaxWidth()
+        ) {
+            Text(text = "Add New Book")
+        }
     }
 }
