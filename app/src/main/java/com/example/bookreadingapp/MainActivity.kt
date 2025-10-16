@@ -1,12 +1,14 @@
 package com.example.bookreadingapp
 
+import androidx.compose.runtime.getValue
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.*
 import androidx.compose.material3.Surface
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -21,11 +23,13 @@ import androidx.navigation.compose.rememberNavController
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.bookreadingapp.screens.Download
 import com.example.bookreadingapp.screens.Home
 import com.example.bookreadingapp.screens.SearchScreen
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.screens.TableOfContents
+import com.example.bookreadingapp.ui.NavBarItems
 
 
 class MainActivity : ComponentActivity() {
@@ -43,19 +47,46 @@ class MainActivity : ComponentActivity() {
 }
 
 
-@Composable
-fun MainScreen(modifier: Modifier = Modifier) {
-    val navController = rememberNavController()
-    val factory = viewModelFactory { initializer { BookViewModel() } }
-    val viewModel: BookViewModel = viewModel(factory = factory)
-    Scaffold() { innerPadding ->
-        NavigationHost(
-            navController = navController,
-            viewModel = viewModel,
-            modifier = modifier.padding(innerPadding)
-        )
+    @Composable
+    fun MainScreen(modifier: Modifier = Modifier) {
+        val navController = rememberNavController()
+        val factory = viewModelFactory { initializer { BookViewModel() } }
+        val viewModel: BookViewModel = viewModel(factory = factory)
+        Scaffold(
+            bottomBar = { BottomNavigationBar(navController) }
+        ){ innerPadding ->
+            NavigationHost(viewModel = viewModel,
+                navController = navController,
+                modifier = Modifier.padding(innerPadding)
+            )
+        }
+
     }
-}
+
+    @Composable
+    fun BottomNavigationBar(navController: NavHostController) {
+        NavigationBar {
+            val backStackEntry by navController.currentBackStackEntryAsState()
+            val currentRoutes = backStackEntry?.destination?.route
+            NavBarItems.BarItems.forEach { navItem ->
+                NavigationBarItem(
+                    selected = currentRoutes == navItem.route,
+                    onClick = {
+                        navController.navigate(navItem.route)
+                    },
+                    icon = {
+                        Icon(
+                            imageVector = navItem.image,
+                            contentDescription = navItem.title
+                        )
+                    },
+                    label = {
+                        Text(text = navItem.title)
+                    },
+                )
+            }
+        }
+    }
 
     @Composable
     fun NavigationHost(
