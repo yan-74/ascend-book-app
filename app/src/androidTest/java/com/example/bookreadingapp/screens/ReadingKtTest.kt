@@ -19,22 +19,21 @@ class ReadingKtTest {
     @get:Rule
     val composeTestRule = createComposeRule()
     @Test
-    fun ReadingScreenChapterTitleTest() {
-        val sampleBook = BookItem(
-            title = "Book1",
-            imageResourceId = R.drawable.title,
-            chapters = listOf("Chapter 1 text", "Chapter 2 text", "Chapter 3 text")
-        )
+    fun readingScreenChapterTitleTest() {
+        val viewModel = BookViewModel()
+        viewModel.currentBook = viewModel.bookList.first() // Book1
+        viewModel.currentChapterIndex = 0
+
         composeTestRule.setContent {
-            ReadingScreen(book = sampleBook,
-                initialChapter = 1,
+            ReadingScreen(
+                viewModel = viewModel,
                 onToggleImmersive = {}
             )
         }
         // https://developer.android.com/develop/ui/compose/accessibility/semantics
         composeTestRule.onNodeWithTag("chapterTitle", useUnmergedTree = true)
             .assertExists().assertIsDisplayed()
-            .assertTextEquals("Book1")
+            .assertTextEquals(viewModel.currentBook.title)
     }
 }
 

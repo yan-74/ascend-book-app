@@ -47,7 +47,6 @@ fun ReadingScreen(viewModel: BookViewModel, onToggleImmersive: () -> Unit ) {
             ) {
                 Text(text = viewModel.currentBook.title, // to change when actual parsing is done!
                     style = MaterialTheme.typography.displaySmall,
-
                     modifier = Modifier.padding(top = dimensionResource(R.dimen.screen_top),
                                                 bottom = dimensionResource(R.dimen.padding_medium))
                                         .testTag("chapterTitle")

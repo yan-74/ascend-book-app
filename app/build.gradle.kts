@@ -61,7 +61,6 @@ dependencies {
     implementation(libs.androidx.junit.ktx)
     implementation(libs.androidx.room.external.antlr)
     implementation(libs.androidx.material3.window.size.class1.android)
-    implementation(libs.androidx.ui.test.junit4.android)
     testImplementation(libs.junit)
     testImplementation(libs.junit.jupiter)
     androidTestImplementation(libs.androidx.junit)
