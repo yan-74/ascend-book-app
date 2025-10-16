@@ -54,6 +54,7 @@ fun ReadingScreen(viewModel: BookViewModel, onToggleImmersive: () -> Unit ) {
                 Text(text = "Chapter ${index + 1}",
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
+                        .testTag("chapterNumber")
                     )
                 Text(text = chapter, // also to be changed
                     style = MaterialTheme.typography.bodyLarge,
@@ -61,6 +62,7 @@ fun ReadingScreen(viewModel: BookViewModel, onToggleImmersive: () -> Unit ) {
                     textAlign = TextAlign.Justify,
                     modifier = Modifier.fillMaxWidth()
                         .padding(horizontal = dimensionResource(R.dimen.padding_medium))
+                        .testTag("chapterContent")
                 )
             }
         }

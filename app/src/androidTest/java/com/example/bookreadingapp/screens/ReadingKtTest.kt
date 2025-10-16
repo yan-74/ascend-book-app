@@ -18,10 +18,11 @@ import org.junit.runner.RunWith
 class ReadingKtTest {
     @get:Rule
     val composeTestRule = createComposeRule()
+
     @Test
     fun readingScreenChapterTitleTest() {
         val viewModel = BookViewModel()
-        viewModel.currentBook = viewModel.bookList.first() // Book1
+        viewModel.currentBook = viewModel.bookList.first()
         viewModel.currentChapterIndex = 0
 
         composeTestRule.setContent {
@@ -34,6 +35,24 @@ class ReadingKtTest {
         composeTestRule.onNodeWithTag("chapterTitle", useUnmergedTree = true)
             .assertExists().assertIsDisplayed()
             .assertTextEquals(viewModel.currentBook.title)
+    }
+
+
+    @Test
+    fun readingScreenChapterContentTest() {
+        val viewModel = BookViewModel()
+        viewModel.currentBook = viewModel.bookList.first()
+        viewModel.currentChapterIndex = 0
+
+        composeTestRule.setContent {
+            ReadingScreen(
+                viewModel = viewModel,
+                onToggleImmersive = {}
+            )
+        }
+        composeTestRule.onNodeWithTag("chapterContent", useUnmergedTree = true)
+            .assertExists().assertIsDisplayed()
+            .assertTextEquals(viewModel.currentBook.chapters.first())
     }
 }
 
