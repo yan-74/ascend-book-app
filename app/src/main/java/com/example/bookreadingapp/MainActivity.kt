@@ -5,11 +5,18 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.material3.Surface
+import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
+import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -32,9 +39,12 @@ import com.example.bookreadingapp.screens.SearchScreen
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.screens.TableOfContents
 import com.example.bookreadingapp.ui.NavBarItems
-
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Compact
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Expanded
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Medium
 
 class MainActivity : ComponentActivity() {
+    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -42,7 +52,8 @@ class MainActivity : ComponentActivity() {
             BookReadingAppTheme {
                 // https://developer.android.com/codelabs/jetpack-compose-theming#3
                 Surface(modifier = Modifier, tonalElevation = 5.dp) {
-                    MainScreen()
+                    val windowSize = calculateWindowSizeClass(this)
+                    MainScreen(windowSizeClass = windowSize.widthSizeClass)
             }
         }
     }
@@ -50,15 +61,22 @@ class MainActivity : ComponentActivity() {
 
 
     @Composable
-    fun MainScreen(modifier: Modifier = Modifier) {
+    fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeClass) {
         val navController = rememberNavController()
         val factory = viewModelFactory { initializer { BookViewModel() } }
         val viewModel: BookViewModel = viewModel(factory = factory)
         Scaffold(
-            bottomBar = { BottomNavigationBar(navController) }
+            bottomBar = { if (windowSizeClass == Compact) {
+                BottomNavigationBar(navController)
+            }}
         ){ innerPadding ->
             Row(modifier = Modifier.padding(innerPadding)) {
-                NavigationRailComponent(navController = navController)
+                if (windowSizeClass == Medium){
+                    NavigationRailComponent(navController = navController)
+                }
+                if (windowSizeClass == Expanded){
+                    PermanentNavigationDrawerComponent(viewModel = viewModel)
+                }
                 NavigationHost(
                     viewModel = viewModel,
                     navController = navController
@@ -66,6 +84,38 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+    }
+
+    @Composable
+    fun PermanentNavigationDrawerComponent(viewModel: BookViewModel) {
+        val navController = rememberNavController()
+        val backStackEntry by navController.currentBackStackEntryAsState()
+        val currentRoutes = backStackEntry?.destination?.route
+        PermanentNavigationDrawer(
+            drawerContent = {
+                PermanentDrawerSheet {
+                    Column {
+                        Spacer(Modifier.height(12.dp))
+                        NavBarItems.BarItems.forEach { navItem ->
+                            NavigationDrawerItem(
+                                selected = currentRoutes == navItem.route,
+                                onClick = {
+                                    navController.navigate(navItem.route)
+                                },
+                                icon = {
+                                    Icon(navItem.image, contentDescription = navItem.title)
+                                },
+                                label = { Text(text = navItem.title) }
+                            )
+                        }
+                    }
+                } },
+            content = {
+                Box(modifier = Modifier.fillMaxSize()) {
+                    //The call to NavigationHost is necessary to display the screen based on the route
+                    NavigationHost(navController = navController, viewModel = viewModel)            }
+            }
+        )
     }
 
     @Composable
@@ -139,11 +189,13 @@ class MainActivity : ComponentActivity() {
         }
 
     }
+    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
     BookReadingAppTheme {
-        MainScreen(modifier = Modifier)
+        val windowSize = calculateWindowSizeClass(this)
+        MainScreen(modifier = Modifier, windowSizeClass = windowSize.widthSizeClass)
     }
 }}
 
