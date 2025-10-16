@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -20,6 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -32,20 +35,23 @@ fun ReadingScreen(navController: NavController,
     Column(horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = dimensionResource(R.dimen.padding_small))
+            .padding(horizontal = dimensionResource(R.dimen.padding_large))
             .verticalScroll(rememberScrollState())
             // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
             .clickable { onToggleImmersive() } ){
 
         Text(text = "Chapter Name", // to change when parsing is done!
             color = MaterialTheme.colorScheme.scrim,
-            style = MaterialTheme.typography.displayMedium,
+            style = MaterialTheme.typography.displaySmall,
             modifier = Modifier.padding(top = dimensionResource(R.dimen.screen_top),
                                         bottom = dimensionResource(R.dimen.padding_medium))
         )
 
         Text(text = "Chapter content placeholder", // also to be changed
-            style = MaterialTheme.typography.bodyLarge
+            style = MaterialTheme.typography.bodyLarge,
+            // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextAlign
+            textAlign = TextAlign.Justify,
+            modifier = Modifier.fillMaxWidth()
         )
     }
 }
