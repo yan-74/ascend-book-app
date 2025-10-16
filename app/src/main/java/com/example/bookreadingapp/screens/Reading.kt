@@ -45,13 +45,16 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
                     .background(color = MaterialTheme.colorScheme.background)
             ) {
                 Text(text = viewModel.currentBook.title, // to change when actual parsing is done!
-                    color = MaterialTheme.colorScheme.scrim,
                     style = MaterialTheme.typography.displaySmall,
                     modifier = Modifier.padding(
                         top = dimensionResource(R.dimen.screen_top),
-                        bottom = dimensionResource(R.dimen.padding_medium)
+                        bottom = dimensionResource(R.dimen.padding_small)
                     )
                 )
+                Text(text = "Chapter ${index + 1}",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
+                    )
                 Text(text = chapter, // also to be changed
                     style = MaterialTheme.typography.bodyLarge,
                     // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextAlign
