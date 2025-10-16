@@ -4,11 +4,18 @@ import com.example.bookreadingapp.R
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -27,31 +34,41 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.bookreadingapp.ui.BookItem
+import com.example.bookreadingapp.ui.BookViewModel
 
-//@Preview(showBackground = true)
+
+
 @Composable
-fun ReadingScreen(navController: NavController,
-                  onToggleImmersive: () -> Unit ) { // https://developer.android.com/develop/ui/views/layout/immersive#kotlin (from main)
-    Column(horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = dimensionResource(R.dimen.padding_large))
-            .verticalScroll(rememberScrollState())
-            // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
-            .clickable { onToggleImmersive() } ){
-
-        Text(text = "Chapter Name", // to change when parsing is done!
-            color = MaterialTheme.colorScheme.scrim,
-            style = MaterialTheme.typography.displaySmall,
-            modifier = Modifier.padding(top = dimensionResource(R.dimen.screen_top),
-                                        bottom = dimensionResource(R.dimen.padding_medium))
-        )
-
-        Text(text = "Chapter content placeholder", // also to be changed
-            style = MaterialTheme.typography.bodyLarge,
-            // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextAlign
-            textAlign = TextAlign.Justify,
-            modifier = Modifier.fillMaxWidth()
-        )
+// https://developer.android.com/develop/ui/views/layout/immersive#kotlin
+fun ReadingScreen(book: BookItem, onToggleImmersive: () -> Unit ) {
+    LazyRow(modifier = Modifier.fillMaxSize()) {
+        // https://developer.android.com/develop/ui/compose/lists
+        itemsIndexed(book.chapters) { index, chapter ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .fillParentMaxWidth()
+                    .fillMaxHeight()
+                    .padding(horizontal = dimensionResource(R.dimen.padding_large))
+                    .verticalScroll(rememberScrollState())
+                    // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
+                    .clickable { onToggleImmersive() }
+            ) {
+                Text(text = book.title, // to change when actual parsing is done!
+                    color = MaterialTheme.colorScheme.scrim,
+                    style = MaterialTheme.typography.displaySmall,
+                    modifier = Modifier.padding(
+                        top = dimensionResource(R.dimen.screen_top),
+                        bottom = dimensionResource(R.dimen.padding_medium)
+                    )
+                )
+                Text(text = chapter, // also to be changed
+                    style = MaterialTheme.typography.bodyLarge,
+                    // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextAlign
+                    textAlign = TextAlign.Justify,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
     }
 }

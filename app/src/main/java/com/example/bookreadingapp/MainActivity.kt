@@ -22,6 +22,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -46,6 +47,7 @@ import com.example.bookreadingapp.screens.Home
 import com.example.bookreadingapp.screens.SearchScreen
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.screens.TableOfContents
+import com.example.bookreadingapp.ui.BookItem
 
 
 class MainActivity : ComponentActivity() {
@@ -56,8 +58,7 @@ class MainActivity : ComponentActivity() {
             BookReadingAppTheme {
                 // https://developer.android.com/codelabs/jetpack-compose-theming#3
                 Surface(modifier = Modifier, tonalElevation = 5.dp) {
-//                    MainScreen()
-                    ReadingPreview()
+                    MainScreen()
             }
         }
     }
@@ -102,12 +103,18 @@ fun GreetingPreview() {
     }
 }}
 
+
 @Preview(showBackground = true)
 @Composable
 fun ReadingPreview() {
+    val viewModel = remember { BookViewModel() }
+    val sampleBook = viewModel.bookList.first()
+
     BookReadingAppTheme {
-        val navController = rememberNavController()
-        ReadingScreen(navController = navController) { }
+        ReadingScreen(
+            book = sampleBook,
+            onToggleImmersive = {}
+        )
     }
 }
 
