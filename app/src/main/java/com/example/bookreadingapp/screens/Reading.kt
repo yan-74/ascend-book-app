@@ -21,7 +21,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextAlign
 import com.example.bookreadingapp.ui.BookItem
 import androidx.compose.foundation.lazy.rememberLazyListState
-
+import androidx.compose.ui.platform.testTag
 
 
 @Composable
@@ -48,10 +48,9 @@ fun ReadingScreen(book: BookItem, initialChapter: Int, onToggleImmersive: () -> 
                 Text(text = book.title, // to change when actual parsing is done!
                     color = MaterialTheme.colorScheme.scrim,
                     style = MaterialTheme.typography.displaySmall,
-                    modifier = Modifier.padding(
-                        top = dimensionResource(R.dimen.screen_top),
-                        bottom = dimensionResource(R.dimen.padding_medium)
-                    )
+                    modifier = Modifier.padding(top = dimensionResource(R.dimen.screen_top),
+                                                bottom = dimensionResource(R.dimen.padding_medium))
+                                        .testTag("chapterTitle")
                 )
                 Text(text = chapter, // also to be changed
                     style = MaterialTheme.typography.bodyLarge,
