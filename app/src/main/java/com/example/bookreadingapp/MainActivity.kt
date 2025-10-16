@@ -4,12 +4,13 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.example.bookreadingapp.screens.ReadingScreen
 import com.example.bookreadingapp.ui.theme.BookReadingAppTheme
 import androidx.navigation.compose.NavHost
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -29,13 +30,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             BookReadingAppTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    MainScreen(modifier = Modifier.padding(innerPadding))
-                }
+                // https://developer.android.com/codelabs/jetpack-compose-theming#3
+                Surface(modifier = Modifier, tonalElevation = 5.dp) {
+                    MainScreen()
             }
         }
     }
 }
+
 
 @Composable
 fun MainScreen(modifier: Modifier = Modifier) {
@@ -51,15 +53,12 @@ fun MainScreen(modifier: Modifier = Modifier) {
         composable(NavRoutes.Home.route) {
             Home(navController = navController)
         }
-
         composable(NavRoutes.Download.route) {
             Download(navController = navController, viewModel = viewModel)
         }
-
         composable(NavRoutes.Table.route) {
             TableOfContents(navController = navController)
         }
-
         composable(NavRoutes.Search.route) {
 //            ChangeList(navController = navController, viewModel = viewModel)
         }
@@ -76,4 +75,23 @@ fun GreetingPreview() {
     BookReadingAppTheme {
         MainScreen(modifier = Modifier)
     }
+}}
+
+
+@Preview(showBackground = true)
+@Composable
+fun ReadingPreview() {
+    val viewModel = remember { BookViewModel() }
+    val sampleBook = viewModel.bookList.first()
+
+    BookReadingAppTheme {
+        ReadingScreen(
+            book = sampleBook,
+            initialChapter = 1,
+            onToggleImmersive = {}
+        )
+    }
 }
+
+
+

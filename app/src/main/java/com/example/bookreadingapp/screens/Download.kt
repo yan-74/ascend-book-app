@@ -20,7 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.bookreadingapp.MainScreen
+//import com.example.bookreadingapp.MainScreen
 import com.example.bookreadingapp.NavRoutes
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.theme.BookReadingAppTheme
