@@ -1,13 +1,10 @@
 package com.example.bookreadingapp.screens
 
-import androidx.compose.runtime.remember
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.bookreadingapp.R
-import com.example.bookreadingapp.ui.BookItem
 import com.example.bookreadingapp.ui.BookViewModel
 import org.junit.Rule
 import org.junit.Test
@@ -37,6 +34,22 @@ class ReadingKtTest {
             .assertTextEquals(viewModel.currentBook.title)
     }
 
+    @Test
+    fun readingScreenChapterNumberTest() {
+        val viewModel = BookViewModel()
+        viewModel.currentBook = viewModel.bookList.first()
+        viewModel.currentChapterIndex = 0
+
+        composeTestRule.setContent {
+            ReadingScreen(
+                viewModel = viewModel,
+                onToggleImmersive = {}
+            )
+        }
+        composeTestRule.onNodeWithTag("chapterNumber", useUnmergedTree = true)
+            .assertExists().assertIsDisplayed()
+            .assertTextEquals("Chapter 1")
+    }
 
     @Test
     fun readingScreenChapterContentTest() {
