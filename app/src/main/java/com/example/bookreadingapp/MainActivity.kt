@@ -135,10 +135,10 @@ class MainActivity : ComponentActivity() {
             }
             composable(NavRoutes.Search.route) {
 //            ChangeList(navController = navController, viewModel = viewModel)
+            }
         }
+
     }
-
-
     @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
