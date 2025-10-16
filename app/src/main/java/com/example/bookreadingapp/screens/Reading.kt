@@ -36,14 +36,20 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.bookreadingapp.ui.BookItem
 import com.example.bookreadingapp.ui.BookViewModel
+import androidx.compose.foundation.lazy.rememberLazyListState
 
 
 
 @Composable
 // https://developer.android.com/develop/ui/views/layout/immersive#kotlin
-fun ReadingScreen(book: BookItem, onToggleImmersive: () -> Unit ) {
-    LazyRow(modifier = Modifier.fillMaxSize()
-                                .background(MaterialTheme.colorScheme.secondary)) {
+fun ReadingScreen(book: BookItem, initialChapter: Int, onToggleImmersive: () -> Unit ) {
+    // https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary#LazyRow(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,kotlin.Function1)
+    val lazyListState = rememberLazyListState(
+        initialFirstVisibleItemIndex = initialChapter
+    )
+    LazyRow(state = lazyListState,
+        modifier = Modifier.fillMaxSize()
+            .background(MaterialTheme.colorScheme.secondary)) {
         // https://developer.android.com/develop/ui/compose/lists
         itemsIndexed(book.chapters) { index, chapter ->
             Column(horizontalAlignment = Alignment.CenterHorizontally,
@@ -74,3 +80,4 @@ fun ReadingScreen(book: BookItem, onToggleImmersive: () -> Unit ) {
         }
     }
 }
+
