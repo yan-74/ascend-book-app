@@ -51,7 +51,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
     )
     {
         composable(NavRoutes.Home.route) {
-            Home(navController = navController)
+            Home(navController = navController, viewModel = viewModel)
         }
         composable(NavRoutes.Download.route) {
             Download(navController = navController, viewModel = viewModel)
