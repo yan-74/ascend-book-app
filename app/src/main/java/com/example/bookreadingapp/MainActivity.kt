@@ -125,24 +125,16 @@ class MainActivity : ComponentActivity() {
             modifier = modifier
         ) {
             composable(NavRoutes.Home.route) {
-                Home(navController = navController)
+                Home(navController = navController, viewModel = viewModel)
             }
-
             composable(NavRoutes.Download.route) {
                 Download(navController = navController, viewModel = viewModel)
             }
-
             composable(NavRoutes.Table.route) {
-                TableOfContents(navController = navController)
+                TableOfContents(navController = navController, viewModel = viewModel)
             }
-
             composable(NavRoutes.Search.route) {
-                 SearchScreen(navController = navController)
-            }
-
-            composable(NavRoutes.Reading.route) {
-//                 ReadingScreen(navController = navController, viewModel = viewModel)
-            }
+//            ChangeList(navController = navController, viewModel = viewModel)
         }
     }
 
