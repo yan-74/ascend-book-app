@@ -18,7 +18,6 @@ import org.junit.runner.RunWith
 class ReadingKtTest {
     @get:Rule
     val composeTestRule = createComposeRule()
-
     @Test
     fun ReadingScreenChapterTitleTest() {
         val sampleBook = BookItem(
@@ -32,6 +31,7 @@ class ReadingKtTest {
                 onToggleImmersive = {}
             )
         }
+        // https://developer.android.com/develop/ui/compose/accessibility/semantics
         composeTestRule.onNodeWithTag("chapterTitle", useUnmergedTree = true)
             .assertExists().assertIsDisplayed()
             .assertTextEquals("Book1")
