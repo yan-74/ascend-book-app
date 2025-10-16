@@ -64,7 +64,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
         }
 
         composable(NavRoutes.Reading.route) {
-//            ChangeList(navController = navController, viewModel = viewModel)
+            ReadingScreen(viewModel = viewModel, onToggleImmersive = {})
         }
     }
 }
@@ -82,12 +82,9 @@ fun GreetingPreview() {
 @Composable
 fun ReadingPreview() {
     val viewModel = remember { BookViewModel() }
-    val sampleBook = viewModel.bookList.first()
-
     BookReadingAppTheme {
         ReadingScreen(
-            book = sampleBook,
-            initialChapter = 1,
+            viewModel = viewModel,
             onToggleImmersive = {}
         )
     }
