@@ -21,12 +21,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 //import com.example.bookreadingapp.MainScreen
 import com.example.bookreadingapp.NavRoutes
+import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.theme.BookReadingAppTheme
 
 @Composable
 fun TableOfContents(
     navController: NavController,
+    viewModel: BookViewModel
 ) {
+    val book = viewModel.currentBook
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -54,26 +57,16 @@ fun TableOfContents(
             modifier = Modifier
                 .fillMaxWidth()
         ) {
-            Text(
-                text="Chapter 1",
-                modifier = Modifier.clickable {
-                    navController.navigate(NavRoutes.Reading.route)
-                }
-            )
-            Spacer(modifier = Modifier.width(16.dp))
-            Text(
-                text="Chapter 2",
-                modifier = Modifier.clickable {
-                    navController.navigate(NavRoutes.Reading.route)
-                }
-            )
-            Spacer(modifier = Modifier.width(16.dp))
-            Text(
-                text="Chapter 3",
-                modifier = Modifier.clickable {
-                    navController.navigate(NavRoutes.Reading.route)
-                }
-            )
+            for(i in book.chapters.indices){
+                Text(
+                    text="Chapter ${i+1}",
+                    modifier = Modifier.clickable {
+                        viewModel.currentChapterIndex = i
+                        navController.navigate(NavRoutes.Reading.route)
+                    }
+                )
+                Spacer(modifier = Modifier.width(16.dp))
+            }
         }
         Button(
             onClick = { navController.navigate(NavRoutes.Home.route) },
