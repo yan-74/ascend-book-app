@@ -39,8 +39,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import com.example.bookreadingapp.screens.Download
 import com.example.bookreadingapp.screens.Home
+import com.example.bookreadingapp.screens.SearchScreen
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.screens.TableOfContents
 
@@ -53,7 +56,8 @@ class MainActivity : ComponentActivity() {
             BookReadingAppTheme {
                 // https://developer.android.com/codelabs/jetpack-compose-theming#3
                 Surface(modifier = Modifier, tonalElevation = 5.dp) {
-                    MainScreen()
+//                    MainScreen()
+                    ReadingPreview()
             }
         }
     }
@@ -97,3 +101,15 @@ fun GreetingPreview() {
         MainScreen(modifier = Modifier)
     }
 }}
+
+@Preview(showBackground = true)
+@Composable
+fun ReadingPreview() {
+    BookReadingAppTheme {
+        val navController = rememberNavController()
+        ReadingScreen(navController = navController) {}
+    }
+}
+
+
+

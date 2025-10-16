@@ -1,6 +1,6 @@
 package com.example.bookreadingapp.screens
 
-import android.R.attr.clickable
+import com.example.bookreadingapp.R
 import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,6 +18,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -32,13 +33,13 @@ fun ReadingScreen(navController: NavController,
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 10.dp)
             // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
             .clickable { onToggleImmersive() } ){
 
         Text(text = "Chapter Name", // to change when parsing is done!
             style = MaterialTheme.typography.headlineLarge,
-            modifier = Modifier.padding(top = 55.dp, bottom = 20.dp)
+            modifier = Modifier.padding(top = dimensionResource(R.dimen.screen_top),
+                                        bottom = dimensionResource(R.dimen.padding_medium))
         )
 
         Text(text = "Chapter content placeholder", // also to be changed
