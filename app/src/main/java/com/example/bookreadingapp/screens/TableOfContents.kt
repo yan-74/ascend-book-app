@@ -61,6 +61,7 @@ fun TableOfContents(
                 Text(
                     text="Chapter ${i+1}",
                     modifier = Modifier.clickable {
+                        viewModel.currentChapterIndex = i
                         navController.navigate(NavRoutes.Reading.route)
                     }
                 )

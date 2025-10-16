@@ -183,8 +183,8 @@ class MainActivity : ComponentActivity() {
             composable(NavRoutes.Table.route) {
                 TableOfContents(navController = navController, viewModel = viewModel)
             }
-            composable(NavRoutes.Search.route) {
-//            ChangeList(navController = navController, viewModel = viewModel)
+            composable(NavRoutes.Reading.route) {
+                ReadingScreen(viewModel = viewModel, onToggleImmersive = {})
             }
         }
 
@@ -204,12 +204,9 @@ fun GreetingPreview() {
 @Composable
 fun ReadingPreview() {
     val viewModel = remember { BookViewModel() }
-    val sampleBook = viewModel.bookList.first()
-
     BookReadingAppTheme {
         ReadingScreen(
-            book = sampleBook,
-            initialChapter = 1,
+            viewModel = viewModel,
             onToggleImmersive = {}
         )
     }
