@@ -4,6 +4,17 @@
     <selectionStates>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
+<<<<<<< HEAD
+        <DropdownSelection timestamp="2025-10-16T14:39:27.128100Z">
+          <Target type="DEFAULT_BOOT">
+            <handle>
+              <DeviceId pluginId="PhysicalDevice" identifier="serial=35201FDH2004RB" />
+            </handle>
+          </Target>
+        </DropdownSelection>
+        <DialogSelection />
+=======
+>>>>>>> 6866bdbf72b7462f67f21eb5537fe8dcdd83a941
       </SelectionState>
     </selectionStates>
   </component>
