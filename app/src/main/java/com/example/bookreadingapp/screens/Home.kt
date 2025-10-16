@@ -66,7 +66,7 @@ fun Home(
                             .size(60.dp)
                             .clickable {
                                 navController.navigate(NavRoutes.Table.route)
-                                viewModel.setCurrentBook(book);
+                                viewModel.changeCurrentBook(book);
                             }
                     )
                     Spacer(modifier = Modifier.width(16.dp))
