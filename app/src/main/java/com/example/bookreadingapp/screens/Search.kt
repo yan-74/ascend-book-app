@@ -27,7 +27,7 @@ import androidx.navigation.NavController
 import com.example.bookreadingapp.R
 import com.example.bookreadingapp.ui.theme.shapes
 
-//@Preview(showBackground = true)
+
 @Composable
 fun SearchScreen(navController: NavController) {
     var searchedContent by rememberSaveable { mutableStateOf("") }
@@ -38,7 +38,8 @@ fun SearchScreen(navController: NavController) {
         OutlinedTextField(
             value = searchedContent,
             onValueChange = { searchedContent = it },
-            label = { Text(text = stringResource(R.string.search_for_content), fontSize = 17.sp) },
+            label = { Text(text = stringResource(R.string.search_for_content),
+                            style = MaterialTheme.typography.labelLarge) },
             colors = TextFieldDefaults.colors(
                 //https://developer.android.com/reference/kotlin/androidx/compose/material3/TextFieldColors
                 focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,

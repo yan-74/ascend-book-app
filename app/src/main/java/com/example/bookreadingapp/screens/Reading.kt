@@ -32,12 +32,14 @@ fun ReadingScreen(navController: NavController,
     Column(horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxSize()
+            .padding(horizontal = dimensionResource(R.dimen.padding_small))
             .verticalScroll(rememberScrollState())
             // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
             .clickable { onToggleImmersive() } ){
 
         Text(text = "Chapter Name", // to change when parsing is done!
-            style = MaterialTheme.typography.headlineLarge,
+            color = MaterialTheme.colorScheme.scrim,
+            style = MaterialTheme.typography.displayMedium,
             modifier = Modifier.padding(top = dimensionResource(R.dimen.screen_top),
                                         bottom = dimensionResource(R.dimen.padding_medium))
         )

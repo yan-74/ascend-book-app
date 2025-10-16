@@ -107,7 +107,7 @@ fun GreetingPreview() {
 fun ReadingPreview() {
     BookReadingAppTheme {
         val navController = rememberNavController()
-        SearchScreen(navController = navController)
+        ReadingScreen(navController = navController) { }
     }
 }
 
