@@ -22,6 +22,11 @@ class BookViewModel : ViewModel() {
     val book3 = BookItem("Book3", R.drawable.title, chapterText)
 
     val bookList = listOf(book1, book2, book3)
+    var currentBook by mutableStateOf(BookItem("Book0", R.drawable.title, chapterText))
+
+    fun changeCurrentBook(book: BookItem){
+        currentBook = book
+    }
 
     var itemName by  mutableStateOf("")
     val onItemNameChange = { text: String -> itemName = text }
