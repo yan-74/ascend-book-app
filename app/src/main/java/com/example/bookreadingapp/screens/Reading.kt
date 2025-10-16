@@ -25,7 +25,7 @@ import com.example.bookreadingapp.ui.BookViewModel
 
 @Composable
 // https://developer.android.com/develop/ui/views/layout/immersive#kotlin
-fun ReadingScreen(viewModel: BookViewModel, onToggleImmersive: () -> Unit ) {
+fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
     // https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary#LazyRow(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,kotlin.Function1)
     val lazyListState = rememberLazyListState(
         initialFirstVisibleItemIndex = viewModel.currentChapterIndex
@@ -41,7 +41,7 @@ fun ReadingScreen(viewModel: BookViewModel, onToggleImmersive: () -> Unit ) {
                     .padding(horizontal = dimensionResource(R.dimen.padding_small))
                     .verticalScroll(rememberScrollState())
                     // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
-                    .clickable { onToggleImmersive() }
+                    .clickable(onClick = toggleSystemBars)
                     .background(color = MaterialTheme.colorScheme.background)
             ) {
                 Text(text = viewModel.currentBook.title, // to change when actual parsing is done!
