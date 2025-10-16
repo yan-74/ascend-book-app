@@ -43,7 +43,7 @@ dependencies {
     implementation("androidx.compose.ui:ui-text-google-fonts:1.9.3")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")
     implementation ("androidx.navigation:navigation-compose:2.9.4")
-
+    implementation("androidx.compose.material:material-icons-extended:1.5.0")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

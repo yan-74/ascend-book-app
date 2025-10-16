@@ -1,7 +1,6 @@
 package com.example.bookreadingapp.ui
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.*
 import com.example.bookreadingapp.NavRoutes
 
@@ -19,7 +18,7 @@ object NavBarItems {
         ),
         BarItem(
             title = "Contents",
-            image = Icons.AutoMirrored.Filled.MenuBook,
+            image = Icons.Filled.Menu,
             route = NavRoutes.Table.route
         ),
         BarItem(
