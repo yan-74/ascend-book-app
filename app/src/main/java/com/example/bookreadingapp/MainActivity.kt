@@ -42,6 +42,7 @@ import com.example.bookreadingapp.ui.NavBarItems
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Compact
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Expanded
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Medium
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -49,6 +50,9 @@ import androidx.core.view.WindowInsetsControllerCompat
 
 class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
+    //boolean variable that determines if bars should show or disappear
+    var barsVisible = mutableStateOf(true)
+
     lateinit var toggleSystemBars: () -> Unit
 
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
@@ -60,17 +64,15 @@ class MainActivity : ComponentActivity() {
         //set behavior to show bars on swipe
         windowInsetsController.systemBarsBehavior =
             WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        //boolean variable that determines if bars should show or disappear
-        var barsVisible = true
 
         //callback function that hide/shows based on barsVisible
         toggleSystemBars = {
-            if(barsVisible){
+            if(barsVisible.value){
                 windowInsetsController.hide(WindowInsetsCompat.Type.systemBars())
             }else{
                 windowInsetsController.show(WindowInsetsCompat.Type.systemBars())
             }
-            barsVisible = !barsVisible
+            barsVisible.value = !barsVisible.value
         }
 
         enableEdgeToEdge()
@@ -79,7 +81,7 @@ class MainActivity : ComponentActivity() {
                 // https://developer.android.com/codelabs/jetpack-compose-theming#3
                 Surface(modifier = Modifier, tonalElevation = 5.dp) {
                     val windowSize = calculateWindowSizeClass(this)
-                    MainScreen(windowSizeClass = windowSize.widthSizeClass, toggleSystemBars=toggleSystemBars)
+                    MainScreen(windowSizeClass = windowSize.widthSizeClass, toggleSystemBars=toggleSystemBars, barsVisible = barsVisible.value)
             }
         }
     }
@@ -87,20 +89,20 @@ class MainActivity : ComponentActivity() {
 
 
     @Composable
-    fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeClass, toggleSystemBars: () -> Unit) {
+    fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeClass, toggleSystemBars: () -> Unit, barsVisible: Boolean) {
         val navController = rememberNavController()
         val factory = viewModelFactory { initializer { BookViewModel() } }
         val viewModel: BookViewModel = viewModel(factory = factory)
         Scaffold(
-            bottomBar = { if (windowSizeClass == Compact) {
+            bottomBar = { if (windowSizeClass == Compact && barsVisible) {
                 BottomNavigationBar(navController)
             }}
         ){ innerPadding ->
             Row(modifier = Modifier.padding(innerPadding)) {
-                if (windowSizeClass == Medium){
+                if (windowSizeClass == Medium && barsVisible){
                     NavigationRailComponent(navController = navController)
                 }
-                if (windowSizeClass == Expanded){
+                if (windowSizeClass == Expanded && barsVisible){
                     PermanentNavigationDrawerComponent(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
                 }
                 NavigationHost(
@@ -223,7 +225,7 @@ class MainActivity : ComponentActivity() {
 fun GreetingPreview() {
     BookReadingAppTheme {
         val windowSize = calculateWindowSizeClass(this)
-        MainScreen(modifier = Modifier, windowSizeClass = windowSize.widthSizeClass, toggleSystemBars = toggleSystemBars)
+        MainScreen(modifier = Modifier, windowSizeClass = windowSize.widthSizeClass, toggleSystemBars = toggleSystemBars, barsVisible = barsVisible.value)
     }
 }}
 
