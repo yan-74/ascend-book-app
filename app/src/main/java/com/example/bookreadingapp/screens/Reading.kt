@@ -42,17 +42,18 @@ import com.example.bookreadingapp.ui.BookViewModel
 @Composable
 // https://developer.android.com/develop/ui/views/layout/immersive#kotlin
 fun ReadingScreen(book: BookItem, onToggleImmersive: () -> Unit ) {
-    LazyRow(modifier = Modifier.fillMaxSize()) {
+    LazyRow(modifier = Modifier.fillMaxSize()
+                                .background(MaterialTheme.colorScheme.secondary)) {
         // https://developer.android.com/develop/ui/compose/lists
         itemsIndexed(book.chapters) { index, chapter ->
             Column(horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier
-                    .fillParentMaxWidth()
+                modifier = Modifier.fillParentMaxWidth()
                     .fillMaxHeight()
-                    .padding(horizontal = dimensionResource(R.dimen.padding_large))
+                    .padding(horizontal = dimensionResource(R.dimen.padding_small))
                     .verticalScroll(rememberScrollState())
                     // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
                     .clickable { onToggleImmersive() }
+                    .background(color = MaterialTheme.colorScheme.background)
             ) {
                 Text(text = book.title, // to change when actual parsing is done!
                     color = MaterialTheme.colorScheme.scrim,
@@ -67,6 +68,7 @@ fun ReadingScreen(book: BookItem, onToggleImmersive: () -> Unit ) {
                     // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextAlign
                     textAlign = TextAlign.Justify,
                     modifier = Modifier.fillMaxWidth()
+                        .padding(horizontal = dimensionResource(R.dimen.padding_medium))
                 )
             }
         }
