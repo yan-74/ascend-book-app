@@ -55,6 +55,7 @@ class MainActivity : ComponentActivity() {
 
     lateinit var toggleSystemBars: () -> Unit
 
+    //https://developer.android.com/develop/ui/views/layout/immersive
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,6 +82,7 @@ class MainActivity : ComponentActivity() {
                 // https://developer.android.com/codelabs/jetpack-compose-theming#3
                 Surface(modifier = Modifier, tonalElevation = 5.dp) {
                     val windowSize = calculateWindowSizeClass(this)
+                    //pass callback and bool to main screen
                     MainScreen(windowSizeClass = windowSize.widthSizeClass, toggleSystemBars=toggleSystemBars, barsVisible = barsVisible.value)
             }
         }
@@ -88,139 +90,142 @@ class MainActivity : ComponentActivity() {
 }
 
 
-    @Composable
-    fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeClass, toggleSystemBars: () -> Unit, barsVisible: Boolean) {
-        val navController = rememberNavController()
-        val factory = viewModelFactory { initializer { BookViewModel() } }
-        val viewModel: BookViewModel = viewModel(factory = factory)
-        Scaffold(
-            bottomBar = { if (windowSizeClass == Compact && barsVisible) {
-                BottomNavigationBar(navController)
-            }}
-        ){ innerPadding ->
-            Row(modifier = Modifier.padding(innerPadding)) {
-                if (windowSizeClass == Medium && barsVisible){
-                    NavigationRailComponent(navController = navController)
-                }
-                if (windowSizeClass == Expanded && barsVisible){
-                    PermanentNavigationDrawerComponent(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
-                }
-                NavigationHost(
-                    viewModel = viewModel,
-                    navController = navController,
-                    toggleSystemBars = toggleSystemBars
-                )
+
+@Composable
+fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeClass, toggleSystemBars: () -> Unit, barsVisible: Boolean) {
+    val navController = rememberNavController()
+    val factory = viewModelFactory { initializer { BookViewModel() } }
+    val viewModel: BookViewModel = viewModel(factory = factory)
+    Scaffold(
+        //only show bottom bar if bool == true
+        bottomBar = { if (windowSizeClass == Compact && barsVisible) {
+            BottomNavigationBar(navController)
+        }}
+    ){ innerPadding ->
+        Row(modifier = Modifier.padding(innerPadding)) {
+            //only show nav elements if bool == true
+            if (windowSizeClass == Medium && barsVisible){
+                NavigationRailComponent(navController = navController)
             }
+            if (windowSizeClass == Expanded && barsVisible){
+                PermanentNavigationDrawerComponent(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
+            }
+            NavigationHost(
+                viewModel = viewModel,
+                navController = navController,
+                toggleSystemBars = toggleSystemBars
+            )
         }
-
     }
+}
 
-    @Composable
-    fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBars: () -> Unit) {
-        val navController = rememberNavController()
+@Composable
+fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBars: () -> Unit) {
+    val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoutes = backStackEntry?.destination?.route
+    PermanentNavigationDrawer(
+        drawerContent = {
+            PermanentDrawerSheet {
+                Column {
+                    Spacer(Modifier.height(12.dp))
+                    NavBarItems.BarItems.forEach { navItem ->
+                        NavigationDrawerItem(
+                            selected = currentRoutes == navItem.route,
+                            onClick = {
+                                navController.navigate(navItem.route)
+                            },
+                            icon = {
+                                Icon(navItem.image, contentDescription = navItem.title)
+                            },
+                            label = { Text(text = navItem.title) }
+                        )
+                    }
+                }
+            } },
+        content = {
+            Box(modifier = Modifier.fillMaxSize()) {
+                //The call to NavigationHost is necessary to display the screen based on the route
+                NavigationHost(navController = navController, viewModel = viewModel, toggleSystemBars = toggleSystemBars)            }
+        }
+    )
+}
+
+@Composable
+fun NavigationRailComponent(navController: NavController) {
+    NavigationRail {
         val backStackEntry by navController.currentBackStackEntryAsState()
         val currentRoutes = backStackEntry?.destination?.route
-        PermanentNavigationDrawer(
-            drawerContent = {
-                PermanentDrawerSheet {
-                    Column {
-                        Spacer(Modifier.height(12.dp))
-                        NavBarItems.BarItems.forEach { navItem ->
-                            NavigationDrawerItem(
-                                selected = currentRoutes == navItem.route,
-                                onClick = {
-                                    navController.navigate(navItem.route)
-                                },
-                                icon = {
-                                    Icon(navItem.image, contentDescription = navItem.title)
-                                },
-                                label = { Text(text = navItem.title) }
-                            )
-                        }
-                    }
-                } },
-            content = {
-                Box(modifier = Modifier.fillMaxSize()) {
-                    //The call to NavigationHost is necessary to display the screen based on the route
-                    NavigationHost(navController = navController, viewModel = viewModel, toggleSystemBars = toggleSystemBars)            }
-            }
-        )
-    }
-
-    @Composable
-    fun NavigationRailComponent(navController: NavController) {
-        NavigationRail {
-            val backStackEntry by navController.currentBackStackEntryAsState()
-            val currentRoutes = backStackEntry?.destination?.route
-            NavBarItems.BarItems.forEach { navItem ->
-                NavigationRailItem(
-                    selected = currentRoutes == navItem.route,
-                    onClick = { navController.navigate(navItem.route) },
-                    icon = {
-                        Icon(navItem.image, contentDescription = navItem.title)
-                    },
-                    label = {
-                        Text(text = navItem.title)
-                    }
-                )
-            }
+        NavBarItems.BarItems.forEach { navItem ->
+            NavigationRailItem(
+                selected = currentRoutes == navItem.route,
+                onClick = { navController.navigate(navItem.route) },
+                icon = {
+                    Icon(navItem.image, contentDescription = navItem.title)
+                },
+                label = {
+                    Text(text = navItem.title)
+                }
+            )
         }
     }
+}
 
-    @Composable
-    fun BottomNavigationBar(navController: NavHostController) {
-        NavigationBar {
-            val backStackEntry by navController.currentBackStackEntryAsState()
-            val currentRoutes = backStackEntry?.destination?.route
-            NavBarItems.BarItems.forEach { navItem ->
-                NavigationBarItem(
-                    selected = currentRoutes == navItem.route,
-                    onClick = {
-                        navController.navigate(navItem.route)
-                    },
-                    icon = {
-                        Icon(
-                            imageVector = navItem.image,
-                            contentDescription = navItem.title
-                        )
-                    },
-                    label = {
-                        Text(text = navItem.title)
-                    },
-                )
-            }
+@Composable
+fun BottomNavigationBar(navController: NavHostController) {
+    NavigationBar(containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer) {
+        val backStackEntry by navController.currentBackStackEntryAsState()
+        val currentRoutes = backStackEntry?.destination?.route
+        NavBarItems.BarItems.forEach { navItem ->
+            NavigationBarItem(
+                selected = currentRoutes == navItem.route,
+                onClick = {
+                    navController.navigate(navItem.route)
+                },
+                icon = {
+                    Icon(
+                        imageVector = navItem.image,
+                        contentDescription = navItem.title
+                    )
+                },
+                label = {
+                    Text(text = navItem.title)
+                }
+            )
         }
     }
+}
 
-    @Composable
-    fun NavigationHost(
-        navController: NavHostController,
-        viewModel: BookViewModel,
-        toggleSystemBars: () -> Unit,
-        modifier: Modifier = Modifier
+@Composable
+fun NavigationHost(
+    navController: NavHostController,
+    viewModel: BookViewModel,
+    toggleSystemBars: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    NavHost(
+        navController = navController,
+        startDestination = NavRoutes.Home.route,
+        modifier = modifier
     ) {
-        NavHost(
-            navController = navController,
-            startDestination = NavRoutes.Home.route,
-            modifier = modifier
-        ) {
-            composable(NavRoutes.Home.route) {
-                Home(navController = navController, viewModel = viewModel)
-            }
-            composable(NavRoutes.Download.route) {
-                Download(navController = navController, viewModel = viewModel)
-            }
-            composable(NavRoutes.Table.route) {
-                TableOfContents(navController = navController, viewModel = viewModel, toggleSystemBars = toggleSystemBars)
-            }
-            composable(NavRoutes.Reading.route) {
-                ReadingScreen(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
-            }
+        composable(NavRoutes.Home.route) {
+            Home(navController = navController, viewModel = viewModel)
         }
-
+        composable(NavRoutes.Download.route) {
+            Download(navController = navController, viewModel = viewModel)
+        }
+        //pass toggleBar callback function into Table and Reading screens
+        composable(NavRoutes.Table.route) {
+            TableOfContents(navController = navController, viewModel = viewModel, toggleSystemBars = toggleSystemBars)
+        }
+        composable(NavRoutes.Reading.route) {
+            ReadingScreen(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
+        }
     }
-    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
-    @Preview(showBackground = true)
+}
+@OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
+@Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
     BookReadingAppTheme {
