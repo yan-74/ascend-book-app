@@ -23,6 +23,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 //import com.example.bookreadingapp.MainScreen
 import com.example.bookreadingapp.NavRoutes
+import com.example.bookreadingapp.ui.BookItem
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.theme.BookReadingAppTheme
 
@@ -33,7 +34,6 @@ fun TableOfContents(
     toggleSystemBars: () -> Unit
 ) {
     val book = viewModel.currentBook
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -42,41 +42,38 @@ fun TableOfContents(
             .background(color = MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.logo),
-            contentDescription = stringResource(R.string.app_logo),
-            modifier = Modifier
-                .size(100.dp)
-                .padding(bottom = 16.dp)
-        )
-
         Text(
             text = stringResource(id = R.string.table_title),
             modifier = Modifier
-                .padding(bottom = 24.dp)
+                .padding(bottom = 24.dp, top = 24.dp)
                 .testTag("tableTitle"),
             style = MaterialTheme.typography.headlineMedium.copy(
                 fontWeight = FontWeight.ExtraBold
             )
         )
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("chaptersList")
-        ) {
-            for(i in book.chapters.indices){
-                Text(
-                    text="Chapter ${i+1}",
-                    modifier = Modifier.clickable {
-                        viewModel.currentChapterIndex = i
-                        navController.navigate(NavRoutes.Reading.route)
-                    }
-                        .testTag("chapterItem_${i+1}")
-                )
-                Spacer(modifier = Modifier.width(16.dp))
-            }
+        ChapterList(book = book, onChapterClick = { chapterIndex ->
+            viewModel.currentChapterIndex = chapterIndex
+            navController.navigate(NavRoutes.Reading.route)
+        })
+    }
+}
+
+@Composable
+fun ChapterList(book: BookItem, onChapterClick: (Int) -> Unit){
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("chaptersList")
+    ) {
+        for(i in book.chapters.indices){
+            Text(
+                text="Chapter ${i+1}",
+                modifier = Modifier.clickable { onChapterClick(i) }
+                    .testTag("chapterItem_${i+1}")
+            )
+            Spacer(modifier = Modifier.width(16.dp))
         }
     }
 }
