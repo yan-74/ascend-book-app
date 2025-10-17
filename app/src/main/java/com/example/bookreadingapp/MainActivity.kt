@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.material3.Surface
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
@@ -141,6 +144,23 @@ fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBar
                             label = { Text(text = navItem.title) }
                         )
                     }
+                    if (currentRoutes == NavRoutes.Reading.route) {
+                        NavigationDrawerItem(
+                            selected = currentRoutes == NavRoutes.Search.route,
+                            onClick = {
+                                navController.navigate(NavRoutes.Search.route)
+                            },
+                            icon = {
+                                Icon(
+                                    imageVector = Icons.Filled.Search,
+                                    contentDescription = "Search"
+                                )
+                            },
+                            label = {
+                                Text(text = "Search")
+                            }
+                        )
+                    }
                 }
             } },
         content = {
@@ -168,6 +188,23 @@ fun NavigationRailComponent(navController: NavController) {
                 }
             )
         }
+        if (currentRoutes == NavRoutes.Reading.route) {
+            NavigationRailItem(
+                selected = currentRoutes == NavRoutes.Search.route,
+                onClick = {
+                    navController.navigate(NavRoutes.Search.route)
+                },
+                icon = {
+                    Icon(
+                        imageVector = Icons.Filled.Search,
+                        contentDescription = "Search"
+                    )
+                },
+                label = {
+                    Text(text = "Search")
+                }
+            )
+        }
     }
 }
 
@@ -191,6 +228,23 @@ fun BottomNavigationBar(navController: NavHostController) {
                 },
                 label = {
                     Text(text = navItem.title)
+                }
+            )
+        }
+        if (currentRoutes == NavRoutes.Reading.route) {
+            NavigationBarItem(
+                selected = currentRoutes == NavRoutes.Search.route,
+                onClick = {
+                    navController.navigate(NavRoutes.Search.route)
+                },
+                icon = {
+                    Icon(
+                        imageVector = Icons.Filled.Search,
+                        contentDescription = "Search"
+                    )
+                },
+                label = {
+                    Text(text = "Search")
                 }
             )
         }
@@ -221,6 +275,9 @@ fun NavigationHost(
         }
         composable(NavRoutes.Reading.route) {
             ReadingScreen(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
+        }
+        composable(NavRoutes.Search.route) {
+            SearchScreen()
         }
     }
 }
