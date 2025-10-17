@@ -43,7 +43,7 @@ fun Download(
                     .fillMaxWidth()
                     .testTag("AddBookButton")
             ) {
-                Text(text = stringResource(R.string.add_book))
+                Text(text = stringResource(R.string.add_book), modifier = Modifier.testTag("download_button"))
             }
         }
     }

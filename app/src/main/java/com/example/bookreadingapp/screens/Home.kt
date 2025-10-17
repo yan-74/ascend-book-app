@@ -20,6 +20,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.dimensionResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.bookreadingapp.NavRoutes
@@ -52,6 +53,7 @@ fun Home(navController: NavController, viewModel: BookViewModel) {
                 onClick = { navController.navigate(NavRoutes.Download.route) },
                 modifier = Modifier.fillMaxWidth()
                     .padding(top = dimensionResource(R.dimen.padding_medium))
+                    .testTag("download_nav")
             ) {
                 Text(text = stringResource(R.string.go_download))
             }

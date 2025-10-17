@@ -1,7 +1,10 @@
 package com.example.bookreadingapp
 
+import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
@@ -12,7 +15,6 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
@@ -37,9 +39,12 @@ class   MainActivityTest {
         composeTestRule.onNodeWithText("Home").assertIsDisplayed()
 
         // Tap on "Add New Book"
-        composeTestRule.onNodeWithText("Download Book").performClick()
+        composeTestRule.onNodeWithTag("download_nav", useUnmergedTree = true).performClick()
+
+        // Wait for Compose to finish recomposing
+        composeTestRule.waitForIdle()
 
         // Verify Download screen
-        composeTestRule.onNodeWithText("Add New Book").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("download_button", useUnmergedTree = true).assertIsDisplayed()
     }
 }
