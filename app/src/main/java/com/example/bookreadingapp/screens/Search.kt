@@ -14,6 +14,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
 import com.example.bookreadingapp.R
@@ -21,7 +22,7 @@ import com.example.bookreadingapp.ui.theme.shapes
 
 
 @Composable
-fun SearchScreen(navController: NavController) {
+fun SearchScreen() {
     var searchedContent by rememberSaveable { mutableStateOf("") }
     Column(horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -44,7 +45,8 @@ fun SearchScreen(navController: NavController) {
                 unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
                 focusedLabelColor = MaterialTheme.colorScheme.tertiary
             ),
-            shape = shapes.medium
+            shape = shapes.medium,
+            modifier = Modifier.testTag("searchTextField")
         )
     }
 }

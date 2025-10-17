@@ -20,12 +20,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.platform.testTag
 import com.example.bookreadingapp.ui.BookViewModel
 
 
 @Composable
 // https://developer.android.com/develop/ui/views/layout/immersive#kotlin
-fun ReadingScreen(viewModel: BookViewModel, onToggleImmersive: () -> Unit ) {
+fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
     // https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary#LazyRow(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,kotlin.Function1)
     val lazyListState = rememberLazyListState(
         initialFirstVisibleItemIndex = viewModel.currentChapterIndex
@@ -41,19 +42,19 @@ fun ReadingScreen(viewModel: BookViewModel, onToggleImmersive: () -> Unit ) {
                     .padding(horizontal = dimensionResource(R.dimen.padding_small))
                     .verticalScroll(rememberScrollState())
                     // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
-                    .clickable { onToggleImmersive() }
+                    .clickable(onClick = toggleSystemBars)
                     .background(color = MaterialTheme.colorScheme.background)
             ) {
                 Text(text = viewModel.currentBook.title, // to change when actual parsing is done!
                     style = MaterialTheme.typography.displaySmall,
-                    modifier = Modifier.padding(
-                        top = dimensionResource(R.dimen.screen_top),
-                        bottom = dimensionResource(R.dimen.padding_small)
-                    )
+                    modifier = Modifier.padding(top = dimensionResource(R.dimen.screen_top),
+                                                bottom = dimensionResource(R.dimen.padding_medium))
+                                        .testTag("chapterTitle")
                 )
                 Text(text = "Chapter ${index + 1}",
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
+                        .testTag("chapterNumber")
                     )
                 Text(text = chapter, // also to be changed
                     style = MaterialTheme.typography.bodyLarge,
@@ -61,6 +62,7 @@ fun ReadingScreen(viewModel: BookViewModel, onToggleImmersive: () -> Unit ) {
                     textAlign = TextAlign.Justify,
                     modifier = Modifier.fillMaxWidth()
                         .padding(horizontal = dimensionResource(R.dimen.padding_medium))
+                        .testTag("chapterContent")
                 )
             }
         }
