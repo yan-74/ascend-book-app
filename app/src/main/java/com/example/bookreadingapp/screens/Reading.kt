@@ -30,12 +30,15 @@ import com.example.bookreadingapp.ui.BookViewModel
 fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
     // https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary#LazyRow(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,kotlin.Function1)
     val lazyListState = rememberLazyListState(
+        // makes it so that users start reading from the chapter chosen in the table of contents
         initialFirstVisibleItemIndex = viewModel.currentChapterIndex
     )
     LazyRow(state = lazyListState,
         modifier = Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.secondary)) {
+
         // https://developer.android.com/develop/ui/compose/lists
+        // displays each chapter in a horizontally scrollable list
         itemsIndexed(viewModel.currentBook.chapters) { index, chapter ->
             ChapterColumn(title = viewModel.currentBook.title,
                 chapterNum = index + 1,
@@ -50,6 +53,7 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
 
 @Composable
 fun ChapterColumn(title: String, chapterNum: Int, chapterContent: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    // displays a single chapter page/column
     Column(horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier.padding(horizontal = dimensionResource(R.dimen.padding_small))
             .verticalScroll(rememberScrollState())
