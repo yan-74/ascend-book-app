@@ -8,6 +8,9 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import com.example.bookreadingapp.R
+import dagger.hilt.android.lifecycle.HiltViewModel
+import java.util.logging.Logger
+import javax.inject.Inject
 
 data class BookItem(
     val title: String,
