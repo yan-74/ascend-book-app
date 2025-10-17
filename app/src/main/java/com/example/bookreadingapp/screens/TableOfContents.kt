@@ -33,11 +33,13 @@ fun TableOfContents(
     viewModel: BookViewModel,
     toggleSystemBars: () -> Unit
 ) {
+    //get current book from viewmodel to display chapters from
     val book = viewModel.currentBook
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp)
+            //when screen is tapped/clicked, call toggleBars callback which hides bars
             .clickable(onClick = toggleSystemBars)
             .background(color = MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -51,6 +53,7 @@ fun TableOfContents(
                 fontWeight = FontWeight.ExtraBold
             )
         )
+        //callback function that navigates to reading screen on chapter click
         ChapterList(book = book, onChapterClick = { chapterIndex ->
             viewModel.currentChapterIndex = chapterIndex
             navController.navigate(NavRoutes.Reading.route)
@@ -58,6 +61,7 @@ fun TableOfContents(
     }
 }
 
+//list of all chapters in the book
 @Composable
 fun ChapterList(book: BookItem, onChapterClick: (Int) -> Unit){
     Column(
@@ -67,6 +71,7 @@ fun ChapterList(book: BookItem, onChapterClick: (Int) -> Unit){
             .fillMaxWidth()
             .testTag("chaptersList")
     ) {
+        //loops through all chapters in a book and displays them
         for(i in book.chapters.indices){
             Text(
                 text="Chapter ${i+1}",
