@@ -22,6 +22,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import com.example.bookreadingapp.ui.BookViewModel
 
 
@@ -34,7 +35,8 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
         initialFirstVisibleItemIndex = viewModel.currentChapterIndex
     )
     LazyRow(state = lazyListState,
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier
+            .fillMaxSize()
             .background(MaterialTheme.colorScheme.secondary)) {
 
         // https://developer.android.com/develop/ui/compose/lists
@@ -55,7 +57,8 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
 fun ChapterColumn(title: String, chapterNum: Int, chapterContent: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     // displays a single chapter page/column
     Column(horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier.padding(horizontal = dimensionResource(R.dimen.padding_small))
+        modifier = modifier
+            .padding(horizontal = dimensionResource(R.dimen.padding_small))
             .verticalScroll(rememberScrollState())
             .background(color = MaterialTheme.colorScheme.background)
             // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
@@ -63,20 +66,25 @@ fun ChapterColumn(title: String, chapterNum: Int, chapterContent: String, onClic
     ) {
         Text(text = title, // to change when actual parsing is done!
             style = MaterialTheme.typography.displaySmall,
-            modifier = Modifier.padding(top = dimensionResource(R.dimen.screen_top),
-                bottom = dimensionResource(R.dimen.padding_medium))
+            modifier = Modifier
+                .padding(
+                    top = dimensionResource(R.dimen.screen_top),
+                    bottom = dimensionResource(R.dimen.padding_medium)
+                )
                 .testTag("chapterTitle")
         )
-        Text(text = "Chapter $chapterNum",
+        Text(text = stringResource(R.string.chapter_number, chapterNum),
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
+            modifier = Modifier
+                .padding(bottom = dimensionResource(R.dimen.padding_large))
                 .testTag("chapterNumber")
         )
         Text(text = chapterContent, // also to be changed
             style = MaterialTheme.typography.bodyLarge,
             // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextAlign
             textAlign = TextAlign.Justify,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier
+                .fillMaxWidth()
                 .padding(horizontal = dimensionResource(R.dimen.padding_medium))
                 .testTag("chapterContent")
         )
