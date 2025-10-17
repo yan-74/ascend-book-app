@@ -17,6 +17,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -51,7 +52,9 @@ fun TableOfContents(
 
         Text(
             text = stringResource(id = R.string.table_title),
-            modifier = Modifier.padding(bottom = 24.dp),
+            modifier = Modifier
+                .padding(bottom = 24.dp)
+                .testTag("tableTitle"),
             style = MaterialTheme.typography.headlineMedium.copy(
                 fontWeight = FontWeight.ExtraBold
             )
@@ -61,6 +64,7 @@ fun TableOfContents(
             verticalArrangement = Arrangement.Center,
             modifier = Modifier
                 .fillMaxWidth()
+                .testTag("chaptersList")
         ) {
             for(i in book.chapters.indices){
                 Text(
@@ -69,17 +73,10 @@ fun TableOfContents(
                         viewModel.currentChapterIndex = i
                         navController.navigate(NavRoutes.Reading.route)
                     }
+                        .testTag("chapterItem_${i+1}")
                 )
                 Spacer(modifier = Modifier.width(16.dp))
             }
-        }
-        Button(
-            onClick = { navController.navigate(NavRoutes.Home.route) },
-            modifier = Modifier
-                .padding(top = 16.dp)
-                .fillMaxWidth()
-        ) {
-            Text(text = stringResource(R.string.back_button))
         }
     }
 }
