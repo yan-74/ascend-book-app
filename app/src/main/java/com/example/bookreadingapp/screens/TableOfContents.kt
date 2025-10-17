@@ -5,6 +5,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -18,11 +20,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 //import com.example.bookreadingapp.MainScreen
 import com.example.bookreadingapp.NavRoutes
+import com.example.bookreadingapp.ui.BookItem
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.theme.BookReadingAppTheme
 
@@ -32,51 +36,53 @@ fun TableOfContents(
     viewModel: BookViewModel,
     toggleSystemBars: () -> Unit
 ) {
+    //get current book from viewmodel to display chapters from
     val book = viewModel.currentBook
-
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(dimensionResource(R.dimen.padding_medium))
+            .verticalScroll(rememberScrollState())
+            //when screen is tapped/clicked, call toggleBars callback which hides bars
             .clickable(onClick = toggleSystemBars)
             .background(color = MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Image(
-            painter = painterResource(id = R.drawable.logo),
-            contentDescription = stringResource(R.string.app_logo),
-            modifier = Modifier
-                .size(100.dp)
-                .padding(bottom = 16.dp)
-        )
-
         Text(
             text = stringResource(id = R.string.table_title),
             modifier = Modifier
-                .padding(bottom = 24.dp)
+                .padding(bottom = dimensionResource(R.dimen.padding_large), top = dimensionResource(R.dimen.padding_large))
                 .testTag("tableTitle"),
             style = MaterialTheme.typography.headlineMedium.copy(
                 fontWeight = FontWeight.ExtraBold
             )
         )
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-            modifier = Modifier
-                .fillMaxWidth()
-                .testTag("chaptersList")
-        ) {
-            for(i in book.chapters.indices){
-                Text(
-                    text="Chapter ${i+1}",
-                    modifier = Modifier.clickable {
-                        viewModel.currentChapterIndex = i
-                        navController.navigate(NavRoutes.Reading.route)
-                    }
-                        .testTag("chapterItem_${i+1}")
-                )
-                Spacer(modifier = Modifier.width(16.dp))
-            }
+        //callback function that navigates to reading screen on chapter click
+        ChapterList(book = book, onChapterClick = { chapterIndex ->
+            viewModel.currentChapterIndex = chapterIndex
+            navController.navigate(NavRoutes.Reading.route)
+        })
+    }
+}
+
+//list of all chapters in the book
+@Composable
+fun ChapterList(book: BookItem, onChapterClick: (Int) -> Unit){
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("chaptersList")
+    ) {
+        //loops through all chapters in a book and displays them
+        for(i in book.chapters.indices){
+            Text(
+                text="Chapter ${i+1}",
+                modifier = Modifier.clickable { onChapterClick(i) }
+                    .testTag("chapterItem_${i+1}")
+            )
+            Spacer(modifier = Modifier.width(dimensionResource(R.dimen.padding_medium)))
         }
     }
 }
