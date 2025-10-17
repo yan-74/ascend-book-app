@@ -3,6 +3,7 @@ package com.example.bookreadingapp.screens
 import com.example.bookreadingapp.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,36 +37,45 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
             .background(MaterialTheme.colorScheme.secondary)) {
         // https://developer.android.com/develop/ui/compose/lists
         itemsIndexed(viewModel.currentBook.chapters) { index, chapter ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.fillParentMaxWidth()
-                    .fillMaxHeight()
-                    .padding(horizontal = dimensionResource(R.dimen.padding_small))
-                    .verticalScroll(rememberScrollState())
-                    // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
-                    .clickable(onClick = toggleSystemBars)
-                    .background(color = MaterialTheme.colorScheme.background)
-            ) {
-                Text(text = viewModel.currentBook.title, // to change when actual parsing is done!
-                    style = MaterialTheme.typography.displaySmall,
-                    modifier = Modifier.padding(top = dimensionResource(R.dimen.screen_top),
-                                                bottom = dimensionResource(R.dimen.padding_medium))
-                                        .testTag("chapterTitle")
-                )
-                Text(text = "Chapter ${index + 1}",
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
-                        .testTag("chapterNumber")
-                    )
-                Text(text = chapter, // also to be changed
-                    style = MaterialTheme.typography.bodyLarge,
-                    // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextAlign
-                    textAlign = TextAlign.Justify,
-                    modifier = Modifier.fillMaxWidth()
-                        .padding(horizontal = dimensionResource(R.dimen.padding_medium))
-                        .testTag("chapterContent")
-                )
-            }
+            ChapterColumn(title = viewModel.currentBook.title,
+                chapterNum = index + 1,
+                chapterContent = chapter,
+                onClick = toggleSystemBars,
+                modifier = Modifier.fillParentMaxSize()
+            )
         }
+    }
+}
+
+
+@Composable
+fun ChapterColumn(title: String, chapterNum: Int, chapterContent: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Column(horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier.padding(horizontal = dimensionResource(R.dimen.padding_small))
+            .verticalScroll(rememberScrollState())
+            .background(color = MaterialTheme.colorScheme.background)
+            // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
+            .clickable(onClick = onClick)
+    ) {
+        Text(text = title, // to change when actual parsing is done!
+            style = MaterialTheme.typography.displaySmall,
+            modifier = Modifier.padding(top = dimensionResource(R.dimen.screen_top),
+                bottom = dimensionResource(R.dimen.padding_medium))
+                .testTag("chapterTitle")
+        )
+        Text(text = "Chapter $chapterNum",
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
+                .testTag("chapterNumber")
+        )
+        Text(text = chapterContent, // also to be changed
+            style = MaterialTheme.typography.bodyLarge,
+            // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextAlign
+            textAlign = TextAlign.Justify,
+            modifier = Modifier.fillMaxWidth()
+                .padding(horizontal = dimensionResource(R.dimen.padding_medium))
+                .testTag("chapterContent")
+        )
     }
 }
 
