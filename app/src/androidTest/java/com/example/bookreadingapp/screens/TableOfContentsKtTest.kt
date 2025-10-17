@@ -18,6 +18,7 @@ class TableOfContentsKtTest{
     @get:Rule
     val composeTestRule = createComposeRule()
 
+    //setup the viewModel, currentBook, and the screen content beforehand
     @Before
     fun setup(){
         val viewModel = BookViewModel()
@@ -32,6 +33,7 @@ class TableOfContentsKtTest{
         }
     }
 
+    //check if title exists and displays correct text
     @Test
     fun tableOfContentsTitleTest() {
         // https://developer.android.com/develop/ui/compose/accessibility/semantics
@@ -40,6 +42,7 @@ class TableOfContentsKtTest{
             .assertTextEquals("Table of Contents")
     }
 
+    //check if list of chapters exists and if chapter name displays correct text
     @Test
     fun tableOfContentsChaptersTest() {
         composeTestRule.onNodeWithTag("chaptersList", useUnmergedTree = true)

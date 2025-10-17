@@ -55,6 +55,7 @@ class MainActivity : ComponentActivity() {
 
     lateinit var toggleSystemBars: () -> Unit
 
+    //https://developer.android.com/develop/ui/views/layout/immersive
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,6 +82,7 @@ class MainActivity : ComponentActivity() {
                 // https://developer.android.com/codelabs/jetpack-compose-theming#3
                 Surface(modifier = Modifier, tonalElevation = 5.dp) {
                     val windowSize = calculateWindowSizeClass(this)
+                    //pass callback and bool to main screen
                     MainScreen(windowSizeClass = windowSize.widthSizeClass, toggleSystemBars=toggleSystemBars, barsVisible = barsVisible.value)
             }
         }
@@ -94,11 +96,13 @@ class MainActivity : ComponentActivity() {
         val factory = viewModelFactory { initializer { BookViewModel() } }
         val viewModel: BookViewModel = viewModel(factory = factory)
         Scaffold(
+            //only show bottom bar if bool == true
             bottomBar = { if (windowSizeClass == Compact && barsVisible) {
                 BottomNavigationBar(navController)
             }}
         ){ innerPadding ->
             Row(modifier = Modifier.padding(innerPadding)) {
+                //only show nav elements if bool == true
                 if (windowSizeClass == Medium && barsVisible){
                     NavigationRailComponent(navController = navController)
                 }
@@ -210,6 +214,7 @@ class MainActivity : ComponentActivity() {
             composable(NavRoutes.Download.route) {
                 Download(navController = navController, viewModel = viewModel)
             }
+            //pass toggleBar callback function into Table and Reading screens
             composable(NavRoutes.Table.route) {
                 TableOfContents(navController = navController, viewModel = viewModel, toggleSystemBars = toggleSystemBars)
             }

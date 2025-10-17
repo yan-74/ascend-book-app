@@ -3,6 +3,7 @@
   <component name="AndroidTestResultsUserPreferences">
     <option name="androidTestResultsTableState">
       <map>
+<<<<<<< HEAD
         <entry key="-170328486">
           <value>
             <AndroidTestResultsTableState>
@@ -17,6 +18,9 @@
           </value>
         </entry>
         <entry key="479046048">
+=======
+        <entry key="970011253">
+>>>>>>> 2062d24211bf14bff5f5d11e901913d451fc0ae9
           <value>
             <AndroidTestResultsTableState>
               <option name="preferredColumnWidths">
