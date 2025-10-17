@@ -23,10 +23,7 @@ class ReadingKtTest {
         viewModel.currentChapterIndex = 0
 
         composeTestRule.setContent {
-            ReadingScreen(
-                viewModel = viewModel,
-                onToggleImmersive = {}
-            )
+            ReadingScreen(viewModel = viewModel, toggleSystemBars = {})
         }
         // https://developer.android.com/develop/ui/compose/accessibility/semantics
         composeTestRule.onNodeWithTag("chapterTitle", useUnmergedTree = true)
@@ -41,10 +38,7 @@ class ReadingKtTest {
         viewModel.currentChapterIndex = 0
 
         composeTestRule.setContent {
-            ReadingScreen(
-                viewModel = viewModel,
-                onToggleImmersive = {}
-            )
+            ReadingScreen(viewModel = viewModel, toggleSystemBars = {})
         }
         composeTestRule.onNodeWithTag("chapterNumber", useUnmergedTree = true)
             .assertExists().assertIsDisplayed()
@@ -58,10 +52,7 @@ class ReadingKtTest {
         viewModel.currentChapterIndex = 0
 
         composeTestRule.setContent {
-            ReadingScreen(
-                viewModel = viewModel,
-                onToggleImmersive = {}
-            )
+            ReadingScreen(viewModel = viewModel, toggleSystemBars = {})
         }
         composeTestRule.onNodeWithTag("chapterContent", useUnmergedTree = true)
             .assertExists().assertIsDisplayed()
