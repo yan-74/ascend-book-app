@@ -18,6 +18,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.dimensionResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.bookreadingapp.NavRoutes
 import com.example.bookreadingapp.ui.BookViewModel
@@ -39,7 +40,7 @@ fun Home(
             painter = painterResource(id = R.drawable.logo),
             contentDescription = stringResource(R.string.app_logo),
             modifier = Modifier
-                .size(100.dp)
+                .size(dimensionResource(R.dimen.logo_size))
                 .padding(bottom = 16.dp)
         )
         Text(
@@ -50,7 +51,6 @@ fun Home(
             verticalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier
                 .fillMaxSize()
-                .background(MaterialTheme.colorScheme.secondary)
         ) {
             for(book in bookList){
                 Row(
@@ -63,7 +63,7 @@ fun Home(
                         painter = painterResource(id = book.imageResourceId),
                         contentDescription = stringResource(R.string.book_cover),
                         modifier = Modifier
-                            .size(60.dp)
+                            .size(dimensionResource(R.dimen.book_size))
                             .clickable {
                                 navController.navigate(NavRoutes.Table.route)
                                 viewModel.changeCurrentBook(book);
