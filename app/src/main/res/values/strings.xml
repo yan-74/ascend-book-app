@@ -2,7 +2,7 @@
     <string name="app_name">BookReadingApp</string>
 
     <string name="search_for_content">Search for content</string>
-    <string name="intro">This app is for reading books. The logo looks like a mountain</string>
+    <string name="intro">Your reading adventure starts here!</string>
     <string name="app_logo">App logo</string>
     <string name="book_cover">Book Cover</string>
     <string name="last_accessed">Last accessed: </string>
