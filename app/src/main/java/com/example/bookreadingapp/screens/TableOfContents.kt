@@ -5,6 +5,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -18,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -38,7 +41,8 @@ fun TableOfContents(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(dimensionResource(R.dimen.padding_medium))
+            .verticalScroll(rememberScrollState())
             //when screen is tapped/clicked, call toggleBars callback which hides bars
             .clickable(onClick = toggleSystemBars)
             .background(color = MaterialTheme.colorScheme.background),
@@ -47,7 +51,7 @@ fun TableOfContents(
         Text(
             text = stringResource(id = R.string.table_title),
             modifier = Modifier
-                .padding(bottom = 24.dp, top = 24.dp)
+                .padding(bottom = dimensionResource(R.dimen.padding_large), top = dimensionResource(R.dimen.padding_large))
                 .testTag("tableTitle"),
             style = MaterialTheme.typography.headlineMedium.copy(
                 fontWeight = FontWeight.ExtraBold
@@ -78,7 +82,7 @@ fun ChapterList(book: BookItem, onChapterClick: (Int) -> Unit){
                 modifier = Modifier.clickable { onChapterClick(i) }
                     .testTag("chapterItem_${i+1}")
             )
-            Spacer(modifier = Modifier.width(16.dp))
+            Spacer(modifier = Modifier.width(dimensionResource(R.dimen.padding_medium)))
         }
     }
 }
