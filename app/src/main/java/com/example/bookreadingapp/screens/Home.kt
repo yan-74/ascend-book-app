@@ -22,6 +22,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.dimensionResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.bookreadingapp.NavRoutes
@@ -45,6 +46,7 @@ fun Home(navController: NavController, viewModel: BookViewModel) {
         Text(text = stringResource(id = R.string.intro),
             style = MaterialTheme.typography.labelLarge,
             modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
+                .testTag("intro_tag")
         )
         Column(verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
                 modifier = Modifier.fillMaxSize()
@@ -55,6 +57,7 @@ fun Home(navController: NavController, viewModel: BookViewModel) {
             Button(onClick = { navController.navigate(NavRoutes.Download.route) },
                 modifier = Modifier.fillMaxWidth()
                     .padding(top = dimensionResource(R.dimen.padding_medium))
+                    .testTag("button_tag")
             ) {
                 Text(text = stringResource(R.string.add_book))
             }
