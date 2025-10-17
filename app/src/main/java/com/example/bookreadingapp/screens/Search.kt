@@ -22,7 +22,7 @@ import com.example.bookreadingapp.ui.theme.shapes
 
 
 @Composable
-fun SearchScreen(navController: NavController) {
+fun SearchScreen() {
     var searchedContent by rememberSaveable { mutableStateOf("") }
     Column(horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
