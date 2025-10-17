@@ -37,7 +37,7 @@ class TableOfContentsKtTest{
         // https://developer.android.com/develop/ui/compose/accessibility/semantics
         composeTestRule.onNodeWithTag("tableTitle", useUnmergedTree = true)
             .assertExists().assertIsDisplayed()
-            .assertTextEquals("Table Of Contents")
+            .assertTextEquals("Table of Contents")
     }
 
     @Test
