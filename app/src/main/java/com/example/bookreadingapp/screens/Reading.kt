@@ -20,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.platform.testTag
 import com.example.bookreadingapp.ui.BookViewModel
 
 
@@ -46,14 +47,14 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
             ) {
                 Text(text = viewModel.currentBook.title, // to change when actual parsing is done!
                     style = MaterialTheme.typography.displaySmall,
-                    modifier = Modifier.padding(
-                        top = dimensionResource(R.dimen.screen_top),
-                        bottom = dimensionResource(R.dimen.padding_small)
-                    )
+                    modifier = Modifier.padding(top = dimensionResource(R.dimen.screen_top),
+                                                bottom = dimensionResource(R.dimen.padding_medium))
+                                        .testTag("chapterTitle")
                 )
                 Text(text = "Chapter ${index + 1}",
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
+                        .testTag("chapterNumber")
                     )
                 Text(text = chapter, // also to be changed
                     style = MaterialTheme.typography.bodyLarge,
@@ -61,6 +62,7 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
                     textAlign = TextAlign.Justify,
                     modifier = Modifier.fillMaxWidth()
                         .padding(horizontal = dimensionResource(R.dimen.padding_medium))
+                        .testTag("chapterContent")
                 )
             }
         }
