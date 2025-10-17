@@ -144,6 +144,23 @@ fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBar
                             label = { Text(text = navItem.title) }
                         )
                     }
+                    if (currentRoutes == NavRoutes.Reading.route) {
+                        NavigationDrawerItem(
+                            selected = currentRoutes == NavRoutes.Search.route,
+                            onClick = {
+                                navController.navigate(NavRoutes.Search.route)
+                            },
+                            icon = {
+                                Icon(
+                                    imageVector = Icons.Filled.Search,
+                                    contentDescription = "Search"
+                                )
+                            },
+                            label = {
+                                Text(text = "Search")
+                            }
+                        )
+                    }
                 }
             } },
         content = {
@@ -168,6 +185,23 @@ fun NavigationRailComponent(navController: NavController) {
                 },
                 label = {
                     Text(text = navItem.title)
+                }
+            )
+        }
+        if (currentRoutes == NavRoutes.Reading.route) {
+            NavigationRailItem(
+                selected = currentRoutes == NavRoutes.Search.route,
+                onClick = {
+                    navController.navigate(NavRoutes.Search.route)
+                },
+                icon = {
+                    Icon(
+                        imageVector = Icons.Filled.Search,
+                        contentDescription = "Search"
+                    )
+                },
+                label = {
+                    Text(text = "Search")
                 }
             )
         }
