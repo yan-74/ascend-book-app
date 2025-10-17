@@ -43,6 +43,7 @@ fun Home(navController: NavController, viewModel: BookViewModel) {
                 .padding(bottom = dimensionResource(R.dimen.padding_medium))
         )
         Text(text = stringResource(id = R.string.intro),
+            style = MaterialTheme.typography.labelLarge,
             modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
         )
         Column(verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
