@@ -42,18 +42,46 @@ import com.example.bookreadingapp.ui.NavBarItems
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Compact
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Expanded
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Medium
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 
 class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
+    //boolean variable that determines if bars should show or disappear
+    var barsVisible = mutableStateOf(true)
+
+    lateinit var toggleSystemBars: () -> Unit
+
+    @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        //create insets controller
+        val windowInsetsController =
+            WindowCompat.getInsetsController(window, window.decorView)
+        //set behavior to show bars on swipe
+        windowInsetsController.systemBarsBehavior =
+            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+
+        //callback function that hide/shows based on barsVisible
+        toggleSystemBars = {
+            if(barsVisible.value){
+                windowInsetsController.hide(WindowInsetsCompat.Type.systemBars())
+            }else{
+                windowInsetsController.show(WindowInsetsCompat.Type.systemBars())
+            }
+            barsVisible.value = !barsVisible.value
+        }
+
         enableEdgeToEdge()
         setContent {
             BookReadingAppTheme {
                 // https://developer.android.com/codelabs/jetpack-compose-theming#3
                 Surface(modifier = Modifier, tonalElevation = 5.dp) {
                     val windowSize = calculateWindowSizeClass(this)
-                    MainScreen(windowSizeClass = windowSize.widthSizeClass)
+                    MainScreen(windowSizeClass = windowSize.widthSizeClass, toggleSystemBars=toggleSystemBars, barsVisible = barsVisible.value)
             }
         }
     }
@@ -61,25 +89,26 @@ class MainActivity : ComponentActivity() {
 
 
     @Composable
-    fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeClass) {
+    fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeClass, toggleSystemBars: () -> Unit, barsVisible: Boolean) {
         val navController = rememberNavController()
         val factory = viewModelFactory { initializer { BookViewModel() } }
         val viewModel: BookViewModel = viewModel(factory = factory)
         Scaffold(
-            bottomBar = { if (windowSizeClass == Compact) {
+            bottomBar = { if (windowSizeClass == Compact && barsVisible) {
                 BottomNavigationBar(navController)
             }}
         ){ innerPadding ->
             Row(modifier = Modifier.padding(innerPadding)) {
-                if (windowSizeClass == Medium){
+                if (windowSizeClass == Medium && barsVisible){
                     NavigationRailComponent(navController = navController)
                 }
-                if (windowSizeClass == Expanded){
-                    PermanentNavigationDrawerComponent(viewModel = viewModel)
+                if (windowSizeClass == Expanded && barsVisible){
+                    PermanentNavigationDrawerComponent(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
                 }
                 NavigationHost(
                     viewModel = viewModel,
-                    navController = navController
+                    navController = navController,
+                    toggleSystemBars = toggleSystemBars
                 )
             }
         }
@@ -87,7 +116,7 @@ class MainActivity : ComponentActivity() {
     }
 
     @Composable
-    fun PermanentNavigationDrawerComponent(viewModel: BookViewModel) {
+    fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBars: () -> Unit) {
         val navController = rememberNavController()
         val backStackEntry by navController.currentBackStackEntryAsState()
         val currentRoutes = backStackEntry?.destination?.route
@@ -113,7 +142,7 @@ class MainActivity : ComponentActivity() {
             content = {
                 Box(modifier = Modifier.fillMaxSize()) {
                     //The call to NavigationHost is necessary to display the screen based on the route
-                    NavigationHost(navController = navController, viewModel = viewModel)            }
+                    NavigationHost(navController = navController, viewModel = viewModel, toggleSystemBars = toggleSystemBars)            }
             }
         )
     }
@@ -167,6 +196,7 @@ class MainActivity : ComponentActivity() {
     fun NavigationHost(
         navController: NavHostController,
         viewModel: BookViewModel,
+        toggleSystemBars: () -> Unit,
         modifier: Modifier = Modifier
     ) {
         NavHost(
@@ -181,10 +211,10 @@ class MainActivity : ComponentActivity() {
                 Download(navController = navController, viewModel = viewModel)
             }
             composable(NavRoutes.Table.route) {
-                TableOfContents(navController = navController, viewModel = viewModel)
+                TableOfContents(navController = navController, viewModel = viewModel, toggleSystemBars = toggleSystemBars)
             }
             composable(NavRoutes.Reading.route) {
-                ReadingScreen(viewModel = viewModel, onToggleImmersive = {})
+                ReadingScreen(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
             }
         }
 
@@ -195,11 +225,11 @@ class MainActivity : ComponentActivity() {
 fun GreetingPreview() {
     BookReadingAppTheme {
         val windowSize = calculateWindowSizeClass(this)
-        MainScreen(modifier = Modifier, windowSizeClass = windowSize.widthSizeClass)
+        MainScreen(modifier = Modifier, windowSizeClass = windowSize.widthSizeClass, toggleSystemBars = toggleSystemBars, barsVisible = barsVisible.value)
     }
 }}
 
-
+/*
 @Preview(showBackground = true)
 @Composable
 fun ReadingPreview() {
@@ -207,10 +237,10 @@ fun ReadingPreview() {
     BookReadingAppTheme {
         ReadingScreen(
             viewModel = viewModel,
-            onToggleImmersive = {}
+            toggleSystemBars = toggleSystemBars
         )
     }
 }
-
+*/
 
 

@@ -2,6 +2,7 @@ package com.example.bookreadingapp.screens
 
 import com.example.bookreadingapp.R
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.ui.Alignment
@@ -27,13 +28,17 @@ import com.example.bookreadingapp.ui.theme.BookReadingAppTheme
 @Composable
 fun TableOfContents(
     navController: NavController,
-    viewModel: BookViewModel
+    viewModel: BookViewModel,
+    toggleSystemBars: () -> Unit
 ) {
     val book = viewModel.currentBook
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(16.dp)
+            .clickable(onClick = toggleSystemBars)
+            .background(color = MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Image(
