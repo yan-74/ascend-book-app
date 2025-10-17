@@ -35,7 +35,7 @@ fun Home(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(dimensionResource(R.dimen.padding_medium))
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -44,14 +44,14 @@ fun Home(
             contentDescription = stringResource(R.string.app_logo),
             modifier = Modifier
                 .size(dimensionResource(R.dimen.logo_size))
-                .padding(bottom = 16.dp)
+                .padding(bottom = dimensionResource(R.dimen.padding_medium))
         )
         Text(
             text = stringResource(id = R.string.intro),
-            modifier = Modifier.padding(bottom = 24.dp)
+            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
         )
         Column(
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
             modifier = Modifier
                 .fillMaxSize()
         ) {
@@ -60,7 +60,7 @@ fun Home(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 8.dp)
+                        .padding(vertical = dimensionResource(R.dimen.padding_small))
                 ) {
                     Image(
                         painter = painterResource(id = book.imageResourceId),
@@ -72,7 +72,6 @@ fun Home(
                                 viewModel.changeCurrentBook(book);
                             }
                     )
-                    Spacer(modifier = Modifier.width(16.dp))
                     Text(text = "${stringResource(R.string.last_accessed)} ${10 / 14 / 2025}")
                 }
             }
@@ -81,7 +80,7 @@ fun Home(
         Button(
             onClick = { navController.navigate(NavRoutes.Download.route) },
             modifier = Modifier
-                .padding(top = 16.dp)
+                .padding(top = dimensionResource(R.dimen.padding_medium))
                 .fillMaxWidth()
         ) {
             Text(text = stringResource(R.string.add_book))
