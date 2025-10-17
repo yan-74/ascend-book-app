@@ -50,7 +50,6 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
     }
 }
 
-
 @Composable
 fun ChapterColumn(title: String, chapterNum: Int, chapterContent: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     // displays a single chapter page/column
