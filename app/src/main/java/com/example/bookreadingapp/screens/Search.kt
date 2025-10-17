@@ -16,19 +16,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.navigation.NavController
 import com.example.bookreadingapp.R
 import com.example.bookreadingapp.ui.theme.shapes
 
 
 @Composable
 fun SearchScreen() {
-    var searchedContent by rememberSaveable { mutableStateOf("") }
+    var searchedContent by rememberSaveable { mutableStateOf("") } // current input value
     Column(horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
         modifier = Modifier.fillMaxSize()
     ){
-        OutlinedTextField(
+        OutlinedTextField( // so users can input what content they want to search for
             value = searchedContent,
             onValueChange = { searchedContent = it },
             label = { Text(text = stringResource(R.string.search_for_content),
