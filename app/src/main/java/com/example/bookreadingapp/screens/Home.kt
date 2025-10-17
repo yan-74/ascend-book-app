@@ -53,7 +53,7 @@ fun Home(navController: NavController, viewModel: BookViewModel) {
                 modifier = Modifier.fillMaxWidth()
                     .padding(top = dimensionResource(R.dimen.padding_medium))
             ) {
-                Text(text = stringResource(R.string.add_book))
+                Text(text = stringResource(R.string.go_download))
             }
         }
     }

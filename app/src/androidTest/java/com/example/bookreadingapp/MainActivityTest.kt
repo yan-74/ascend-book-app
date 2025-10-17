@@ -36,10 +36,10 @@ class   MainActivityTest {
         // Home screen should appear automatically
         composeTestRule.onNodeWithText("Home").assertIsDisplayed()
 
-        // Tap on "Download"
-        composeTestRule.onNodeWithText("Download").performClick()
+        // Tap on "Add New Book"
+        composeTestRule.onNodeWithText("Download Book").performClick()
 
         // Verify Download screen
-        composeTestRule.onNodeWithText("Add Book").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Add New Book").assertIsDisplayed()
     }
 }
