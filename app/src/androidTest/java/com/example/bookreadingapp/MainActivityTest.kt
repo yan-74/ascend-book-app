@@ -39,7 +39,7 @@ class   MainActivityTest {
         composeTestRule.onNodeWithText("Home").assertIsDisplayed()
 
         // Tap on "Add New Book"
-        composeTestRule.onNodeWithTag("download_nav", useUnmergedTree = true).performClick()
+        composeTestRule.onNodeWithTag("button_tag", useUnmergedTree = true).performClick()
 
         // Wait for Compose to finish recomposing
         composeTestRule.waitForIdle()

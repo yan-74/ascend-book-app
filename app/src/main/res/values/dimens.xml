@@ -6,5 +6,8 @@
     <dimen name="padding_large">22dp</dimen>
     <dimen name="image_size">64dp</dimen>
     <dimen name="logo_size">110dp</dimen>
-    <dimen name="book_size">240dp</dimen>
+    <dimen name="book_height">280dp</dimen>
+    <dimen name="book_width">230dp</dimen>
+    <dimen name="none">0dp</dimen>
+    <dimen name="outline">1dp</dimen>
 </resources>
