@@ -50,6 +50,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.example.bookreadingapp.data.repository.FileRepository
 
 class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
@@ -99,6 +100,8 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
     val navController = rememberNavController()
     val factory = viewModelFactory { initializer { BookViewModel() } }
     val viewModel: BookViewModel = viewModel(factory = factory)
+    val fs = FileRepository(LocalContext.current)
+    fs.createFile("try", "try")
     Scaffold(
         //only show bottom bar if bool == true
         bottomBar = { if (windowSizeClass == Compact && barsVisible) {
