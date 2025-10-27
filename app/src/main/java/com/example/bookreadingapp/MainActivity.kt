@@ -107,7 +107,7 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
     val downloadViewModel : DownloadViewModel = viewModel(
         factory = viewModelFactory {
             initializer{
-                val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as BookReadingAppApp
+                val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as BookReadingApp
                 val repository = app.container.fileRepository
                 DownloadViewModel(repository)
             }
