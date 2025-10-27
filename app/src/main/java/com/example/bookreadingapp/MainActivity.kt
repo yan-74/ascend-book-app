@@ -51,6 +51,9 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.example.bookreadingapp.data.repository.FileRepository
+import com.example.bookreadingapp.ui.DownloadViewModel
+import androidx.lifecycle.ViewModelProvider
+
 
 class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
@@ -99,7 +102,18 @@ class MainActivity : ComponentActivity() {
 fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeClass, toggleSystemBars: () -> Unit, barsVisible: Boolean) {
     val navController = rememberNavController()
     val factory = viewModelFactory { initializer { BookViewModel() } }
-    val viewModel: BookViewModel = viewModel(factory = factory)
+    val bookViewModel: BookViewModel = viewModel(factory = factory)
+
+    val downloadViewModel : DownloadViewModel = viewModel(
+        factory = viewModelFactory {
+            initializer{
+                val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as BookReadingAppApp
+                val repository = app.container.fileRepository
+                DownloadViewModel(repository)
+            }
+        }
+    )
+
     val fs = FileRepository(LocalContext.current)
     fs.createFile("try", "try")
     Scaffold(
@@ -114,10 +128,10 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
                 NavigationRailComponent(navController = navController)
             }
             if (windowSizeClass == Expanded && barsVisible){
-                PermanentNavigationDrawerComponent(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
+                PermanentNavigationDrawerComponent(viewModel = bookViewModel, toggleSystemBars = toggleSystemBars)
             }
             NavigationHost(
-                viewModel = viewModel,
+                viewModel = bookViewModel,
                 navController = navController,
                 toggleSystemBars = toggleSystemBars
             )
