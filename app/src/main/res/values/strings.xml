@@ -11,4 +11,7 @@
     <string name="table_title">Table of Contents</string>
     <string name="back_button">Back to Home</string>
     <string name="chapter_number">Chapter %1$s</string>
+    <string name="animals" translatable="false">https://www.gutenberg.org/cache/epub/38315/pg38315-h.zip</string>
+    <string name="jekyll" translatable="false">https://www.gutenberg.org/cache/epub/43/pg43-h.zip</string>
+    <string name="franky" translatable="false">https://www.gutenberg.org/cache/epub/84/pg84-h.zips</string>
 </resources>
