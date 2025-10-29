@@ -31,12 +31,12 @@ class FileRepository(private val context: Context) {
             val response = client.newCall(request).execute()
 
             if (!response.isSuccessful || response.body == null) return false
-
             response.body!!.byteStream().use { inputStream ->
                 FileOutputStream(file).use { outputStream ->
                     copyStream(inputStream, outputStream)
                 }
             }
+            Log.d( "DownloadTest", "${file.listFiles()}")
             true
         } catch (e: IOException) {
             e.printStackTrace()
