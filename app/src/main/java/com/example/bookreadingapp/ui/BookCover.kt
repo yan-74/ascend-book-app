@@ -5,16 +5,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.bookreadingapp.R
 
 @Composable
-fun BookCover(photo: CoverImage, modifier: Modifier = Modifier) {
+// https://developer.android.com/codelabs/basic-android-kotlin-compose-load-images#2
+fun BookCover(coverPath: String, modifier: Modifier = Modifier) {
     AsyncImage(
         model = ImageRequest.Builder(context = LocalContext.current)
-            .data(photo.imgSrc)
+            .data(coverPath)
             .crossfade(true)
             .build(),
         error = painterResource(R.drawable.ic_broken_image),
