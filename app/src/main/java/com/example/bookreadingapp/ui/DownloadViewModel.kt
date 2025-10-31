@@ -19,11 +19,17 @@ class DownloadViewModel(private val repository: FileRepository) : ViewModel() {
     // Function to set up file download
     fun setupDownload(url: String) {
         viewModelScope.launch(Dispatchers.IO) {
-            val fileName = url.substringAfterLast("/")
-            val file = repository.createFile("DownloadedFiles", fileName)
+            //get clean book name
+            val bookName = url.substringAfterLast("/").substringBefore("-h.zip")
+            val directoryName = "DownloadedFiles/$bookName"
+            val fileName = "$bookName.zip"
+
+            val file = repository.createFile(directoryName, fileName)
 
             if (repository.downloadFile(url, file)) {
-                updateDirectoryContents("DownloadedFiles")
+                //ADD UNZIP FILE CODE HERE
+                updateDirectoryContents(directoryName)
+                Log.d("DownloadViewModel", "Downloaded $bookName")
             } else {
                 Log.e("DownloadViewModel", "Failed to download file")
             }
