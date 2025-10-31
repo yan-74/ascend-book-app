@@ -36,7 +36,7 @@ class FileRepository(private val context: Context) {
                     copyStream(inputStream, outputStream)
                 }
             }
-            Log.d( "DownloadTest", "${file.listFiles()}")
+            Log.d( "DownloadTest", "${file.absolutePath}")
             true
         } catch (e: IOException) {
             e.printStackTrace()
