@@ -8,6 +8,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import java.io.IOException
+import java.io.File
 
 class DownloadViewModel(private val repository: FileRepository) : ViewModel() {
 
@@ -24,17 +26,27 @@ class DownloadViewModel(private val repository: FileRepository) : ViewModel() {
             val directoryName = "DownloadedFiles/$bookName"
             val fileName = "$bookName.zip"
 
+            //create file for that book
             val file = repository.createFile(directoryName, fileName)
 
+            //download book into that file
             if (repository.downloadFile(url, file)) {
-                //ADD UNZIP FILE CODE HERE
-                updateDirectoryContents(directoryName)
-                Log.d("DownloadViewModel", "Downloaded $bookName")
+                Log.d("DownloadViewModel", "Downloaded $bookName to ${file.absolutePath}")
+
+                //unzip into same folder with zip file
+                val unzipFolder = file.parentFile
+                if(repository.unzipFile(file, unzipFolder)){
+                    Log.d("DownloadViewModel", "Unzipped ${file.name} to ${unzipFolder.absolutePath}")
+                    updateDirectoryContents(directoryName)
+                } else {
+                    Log.e("DownloadViewModel", "Failed to unzip ${file.name}")
+                }
             } else {
-                Log.e("DownloadViewModel", "Failed to download file")
+                Log.e("DownloadViewModel", "Failed to download ${file.name}")
             }
         }
     }
+
 
     private fun updateDirectoryContents(directoryName: String) {
         val contents = repository.listDirectoryContents(directoryName)
