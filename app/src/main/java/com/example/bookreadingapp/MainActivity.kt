@@ -45,12 +45,18 @@ import com.example.bookreadingapp.ui.NavBarItems
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Compact
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Expanded
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Medium
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.example.bookreadingapp.data.repository.FileRepository
+import com.example.bookreadingapp.ui.DownloadViewModel
+import androidx.lifecycle.ViewModelProvider
+
 
 class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
@@ -99,9 +105,36 @@ class MainActivity : ComponentActivity() {
 fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeClass, toggleSystemBars: () -> Unit, barsVisible: Boolean) {
     val navController = rememberNavController()
     val factory = viewModelFactory { initializer { BookViewModel() } }
-    val viewModel: BookViewModel = viewModel(factory = factory)
-    val fs = FileRepository(LocalContext.current)
-    fs.createFile("try", "try")
+    val bookViewModel: BookViewModel = viewModel(factory = factory)
+
+    val downloadViewModel : DownloadViewModel = viewModel(
+        factory = viewModelFactory {
+            initializer{
+                val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as BookReadingApp
+                val repository = app.container.fileRepository
+                DownloadViewModel(repository)
+            }
+        }
+    )
+    val directoryContents by downloadViewModel.directoryContents.collectAsState()
+
+    //val fs = FileRepository(LocalContext.current)
+    //fs.createFile("books", stringResource(R.string.animals)+"_file")
+    //fs.createFile("books", stringResource(R.string.jekyll)+"_file")
+    //fs.createFile("books", stringResource(R.string.franky)+"_file")
+
+    //put strings in variables since can't use stringResource inside LaunchedEffeect
+    val animalsUrl = stringResource(R.string.animals)
+    val jekyllUrl = stringResource(R.string.jekyll)
+    val frankyUrl = stringResource(R.string.franky)
+
+    //download three initial books to display
+    LaunchedEffect(Unit) {
+        downloadViewModel.setupDownload(animalsUrl)
+        downloadViewModel.setupDownload(jekyllUrl)
+        downloadViewModel.setupDownload(frankyUrl)
+    }
+
     Scaffold(
         //only show bottom bar if bool == true
         bottomBar = { if (windowSizeClass == Compact && barsVisible) {
@@ -114,10 +147,10 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
                 NavigationRailComponent(navController = navController)
             }
             if (windowSizeClass == Expanded && barsVisible){
-                PermanentNavigationDrawerComponent(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
+                PermanentNavigationDrawerComponent(viewModel = bookViewModel, toggleSystemBars = toggleSystemBars)
             }
             NavigationHost(
-                viewModel = viewModel,
+                viewModel = bookViewModel,
                 navController = navController,
                 toggleSystemBars = toggleSystemBars
             )

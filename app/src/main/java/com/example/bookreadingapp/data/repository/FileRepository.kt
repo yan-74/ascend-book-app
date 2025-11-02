@@ -31,12 +31,12 @@ class FileRepository(private val context: Context) {
             val response = client.newCall(request).execute()
 
             if (!response.isSuccessful || response.body == null) return false
-
             response.body!!.byteStream().use { inputStream ->
                 FileOutputStream(file).use { outputStream ->
                     copyStream(inputStream, outputStream)
                 }
             }
+            Log.d( "DownloadTest", "${file.absolutePath}")
             true
         } catch (e: IOException) {
             e.printStackTrace()
@@ -49,6 +49,22 @@ class FileRepository(private val context: Context) {
         var length: Int
         while (input.read(buffer).also { length = it } > 0) {
             output.write(buffer, 0, length)
+        }
+    }
+
+    //UNZIP UTILS OBJECT TAKEN FROM: https://gist.github.com/NitinPraksash9911/dea21ec4b8ae7df068f8f891187b6d1e
+    fun unzipFile(zipFile: File, outputDir: File): Boolean{
+        return try{
+            UnzipUtils.unzip(zipFile, outputDir.absolutePath)
+            Log.d("UnzipTest", "Successfully unzipped ${zipFile.name} to ${outputDir.absolutePath}")
+            true
+        } catch (e: IOException) {
+            e.printStackTrace()
+            Log.e("UnzipTest", "IOException while unzipping ${zipFile.name}: ${e.message}", e)
+            false
+        } catch (e: Exception) {
+            Log.e("UnzipTest", "Error while unzipping ${zipFile.name}: ${e.message}", e)
+            false
         }
     }
 
