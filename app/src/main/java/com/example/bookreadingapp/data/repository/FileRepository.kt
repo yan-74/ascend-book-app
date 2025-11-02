@@ -74,11 +74,11 @@ class FileRepository(private val context: Context) {
     }
 
 
-    fun getBookCoverImage(directory: File): File? {
+    fun findBookCover(directory: File): File? {
         directory.listFiles()?.forEach { file ->
             // https://developer.android.com/reference/java/io/File
             if (file.isDirectory) {
-                val result = getBookCoverImage(file)
+                val result = findBookCover(file)
                 if (result != null) {
                     return result
                 }

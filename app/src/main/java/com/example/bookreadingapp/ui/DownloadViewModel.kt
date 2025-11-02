@@ -13,10 +13,10 @@ import java.io.File
 
 class DownloadViewModel(private val repository: FileRepository) : ViewModel() {
 
-
     // Using StateFlow instead of LiveData
     private val _directoryContents = MutableStateFlow<List<String>>(emptyList())
     val directoryContents: StateFlow<List<String>> = _directoryContents
+
 
     // Function to set up file download
     fun setupDownload(url: String) {
@@ -38,6 +38,8 @@ class DownloadViewModel(private val repository: FileRepository) : ViewModel() {
                 if(repository.unzipFile(file, unzipFolder)){
                     Log.d("DownloadViewModel", "Unzipped ${file.name} to ${unzipFolder.absolutePath}")
                     updateDirectoryContents(directoryName)
+
+                    val coverImage = getBookCover(unzipFolder)
                 } else {
                     Log.e("DownloadViewModel", "Failed to unzip ${file.name}")
                 }
@@ -56,5 +58,17 @@ class DownloadViewModel(private val repository: FileRepository) : ViewModel() {
     fun confirmDeletion(directoryName: String) {
         repository.deleteDirectoryContents(directoryName)
         updateDirectoryContents(directoryName)
+    }
+
+
+    // to find book cover
+    private fun getBookCover(directory: File): File? {
+        val bookCover = repository.findBookCover(directory)
+        if (bookCover != null) {
+            Log.d("DownloadViewModel", "Found book cover: ${bookCover.absolutePath}")
+        } else {
+            Log.d("DownloadViewModel", "No book cover found in ${directory.absolutePath}")
+        }
+        return bookCover
     }
 }
