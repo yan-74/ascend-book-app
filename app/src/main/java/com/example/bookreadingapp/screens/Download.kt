@@ -17,6 +17,7 @@ import com.example.bookreadingapp.R
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.DownloadViewModel
 import androidx.compose.runtime.getValue
+import com.example.bookreadingapp.NavRoutes
 
 @Composable
 fun Download(navController: NavController, viewModel: BookViewModel, downloadViewModel: DownloadViewModel) {
@@ -39,9 +40,10 @@ fun Download(navController: NavController, viewModel: BookViewModel, downloadVie
             )
             Button(
                 onClick = {
-                    val input = viewModel.itemName.trim()
+                    val input = viewModel.itemName.trim() // to remove trailing spaces
                     downloadViewModel.setupDownload(input)
-                    viewModel.onItemNameChange("")
+                    viewModel.onItemNameChange("") // clears text field after adding
+                    navController.navigate(NavRoutes.Home.route)
                 },
                 modifier = Modifier
                     .padding(top = 16.dp)
