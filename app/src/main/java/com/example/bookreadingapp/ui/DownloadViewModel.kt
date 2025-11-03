@@ -4,14 +4,19 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.bookreadingapp.data.repository.FileRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import java.io.IOException
 import java.io.File
+import javax.inject.Inject
 
-class DownloadViewModel(private val repository: FileRepository) : ViewModel() {
+@HiltViewModel
+class DownloadViewModel @Inject constructor(
+    private val repository: FileRepository
+) : ViewModel() {
 
     // Using StateFlow instead of LiveData
     private val _directoryContents = MutableStateFlow<List<String>>(emptyList())

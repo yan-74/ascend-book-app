@@ -1,4 +1,8 @@
-package com.example.bookreadingapp.data
+package com.example.bookreadingapp.data.repository
+import com.example.bookreadingapp.data.Book
+import com.example.bookreadingapp.data.BookDao
+import com.example.bookreadingapp.data.Chapter
+import com.example.bookreadingapp.data.ChapterDao
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
@@ -16,7 +20,4 @@ class BookRepository @Inject constructor(
         bookDao.insertBook(newBook)
     }
 
-    suspend fun insertChapter(newChapter: Chapter){
-        chapterDao.insertChapter(newChapter)
-    }
 }
