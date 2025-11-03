@@ -1,9 +1,11 @@
 package com.example.bookreadingapp.ui
 
 import android.util.Log
+import androidx.compose.ui.util.unpackInt1
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.bookreadingapp.data.repository.FileRepository
+import com.example.bookreadingapp.data.utils.ParseUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -38,6 +40,9 @@ class DownloadViewModel(private val repository: FileRepository) : ViewModel() {
                 if(repository.unzipFile(file, unzipFolder)){
                     Log.d("DownloadViewModel", "Unzipped ${file.name} to ${unzipFolder.absolutePath}")
                     updateDirectoryContents(directoryName)
+                    Log.d("FileFinding", "File ${unzipFolder.listFiles().filter { it.absolutePath.contains(".html") }}")
+                    val book = ParseUtils().parseFile(File(unzipFolder.listFiles().filter { it.absolutePath.contains(".html") }.first().absolutePath));
+                    Log.d("Parsing", "${book.title}: ${book.chapterTitles}")
                 } else {
                     Log.e("DownloadViewModel", "Failed to unzip ${file.name}")
                 }

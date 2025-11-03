@@ -42,6 +42,7 @@ android {
 }
 
 dependencies {
+    implementation("org.jsoup:jsoup:1.14.3")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation ("androidx.compose.ui:ui-test-manifest")
