@@ -1,8 +1,8 @@
 package com.example.bookreadingapp.data.repository
 
 import android.util.Log
-import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.data.utils.ParseUtils
+import com.example.bookreadingapp.ui.BookItem
 
 class BookRepository(
     private val fileRepo: FileRepository,
@@ -10,7 +10,7 @@ class BookRepository(
     //take in database
 ) {
 
-    fun downloadAndSaveBook(url: String): Book? {
+    fun downloadAndSaveBook(url: String): BookItem? {
         val bookName = url.substringAfterLast("/").substringBefore("-h.zip")
         val directoryName = "DownloadedFiles/$bookName"
         val fileName = "$bookName.zip"

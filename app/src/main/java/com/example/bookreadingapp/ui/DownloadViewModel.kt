@@ -18,11 +18,17 @@ class DownloadViewModel(private val repository: BookRepository) : ViewModel() {
     //private val _downloadState = MutableStateFlow<DownloadState>(DownloadState.Idle)
     //val downloadState = _downloadState.asStateFlow()
 
+    //this books list is temporary, should be saved in db
+    private val _books = MutableStateFlow<List<BookItem>>(emptyList())
+    val books: StateFlow<List<BookItem>> = _books
+
     // Function to set up file download
     fun setupDownload(url: String) {
         viewModelScope.launch(Dispatchers.IO) {
             //change download state to loading
             val book = repository.downloadAndSaveBook(url);
+            _books.value = _books.value + book!!
+
             //change download state to success or error
         }
     }

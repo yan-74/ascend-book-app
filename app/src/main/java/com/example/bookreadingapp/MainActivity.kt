@@ -147,10 +147,11 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
                 NavigationRailComponent(navController = navController)
             }
             if (windowSizeClass == Expanded && barsVisible){
-                PermanentNavigationDrawerComponent(viewModel = bookViewModel, toggleSystemBars = toggleSystemBars)
+                PermanentNavigationDrawerComponent(viewModel = bookViewModel, downloadViewModel = downloadViewModel, toggleSystemBars = toggleSystemBars)
             }
             NavigationHost(
                 viewModel = bookViewModel,
+                downloadViewModel = downloadViewModel,
                 navController = navController,
                 toggleSystemBars = toggleSystemBars
             )
@@ -159,7 +160,7 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
 }
 
 @Composable
-fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBars: () -> Unit) {
+fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBars: () -> Unit, downloadViewModel: DownloadViewModel) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoutes = backStackEntry?.destination?.route
@@ -202,7 +203,7 @@ fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBar
         content = {
             Box(modifier = Modifier.fillMaxSize()) {
                 //The call to NavigationHost is necessary to display the screen based on the route
-                NavigationHost(navController = navController, viewModel = viewModel, toggleSystemBars = toggleSystemBars)            }
+                NavigationHost(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel, toggleSystemBars = toggleSystemBars)            }
         }
     )
 }
@@ -291,6 +292,7 @@ fun BottomNavigationBar(navController: NavHostController) {
 fun NavigationHost(
     navController: NavHostController,
     viewModel: BookViewModel,
+    downloadViewModel: DownloadViewModel,
     toggleSystemBars: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -300,10 +302,10 @@ fun NavigationHost(
         modifier = modifier
     ) {
         composable(NavRoutes.Home.route) {
-            Home(navController = navController, viewModel = viewModel)
+            Home(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel)
         }
         composable(NavRoutes.Download.route) {
-            Download(navController = navController, viewModel = viewModel)
+            Download(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel)
         }
         //pass toggleBar callback function into Table and Reading screens
         composable(NavRoutes.Table.route) {

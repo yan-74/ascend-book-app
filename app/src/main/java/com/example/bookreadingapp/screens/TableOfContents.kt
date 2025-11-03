@@ -31,11 +31,7 @@ import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.theme.BookReadingAppTheme
 
 @Composable
-fun TableOfContents(
-    navController: NavController,
-    viewModel: BookViewModel,
-    toggleSystemBars: () -> Unit
-) {
+fun TableOfContents(navController: NavController, viewModel: BookViewModel, toggleSystemBars: () -> Unit) {
     //get current book from viewmodel to display chapters from
     val book = viewModel.currentBook
     Column(
@@ -58,10 +54,12 @@ fun TableOfContents(
             )
         )
         //callback function that navigates to reading screen on chapter click
-        ChapterList(book = book, onChapterClick = { chapterIndex ->
-            viewModel.currentChapterIndex = chapterIndex
-            navController.navigate(NavRoutes.Reading.route)
-        })
+        if (book != null) {
+            ChapterList(book = book, onChapterClick = { chapterIndex ->
+                viewModel.currentChapterIndex = chapterIndex
+                navController.navigate(NavRoutes.Reading.route)
+            })
+        }
     }
 }
 
@@ -76,7 +74,7 @@ fun ChapterList(book: BookItem, onChapterClick: (Int) -> Unit){
             .testTag("chaptersList")
     ) {
         //loops through all chapters in a book and displays them
-        for(i in book.chapters.indices){
+        for(i in book.chapterTitles.indices){
             Text(
                 text="Chapter ${i+1}",
                 modifier = Modifier.clickable { onChapterClick(i) }
