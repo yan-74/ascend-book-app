@@ -111,12 +111,12 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
         factory = viewModelFactory {
             initializer{
                 val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as BookReadingApp
-                val repository = app.container.fileRepository
+                val repository = app.container.bookRepository
                 DownloadViewModel(repository)
             }
         }
     )
-    val directoryContents by downloadViewModel.directoryContents.collectAsState()
+//    val directoryContents by downloadViewModel.directoryContents.collectAsState()
 
     //val fs = FileRepository(LocalContext.current)
     //fs.createFile("books", stringResource(R.string.animals)+"_file")
