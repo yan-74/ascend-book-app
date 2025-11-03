@@ -72,4 +72,21 @@ class FileRepository(private val context: Context) {
         val downloadFolder = File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), directoryName)
         downloadFolder.listFiles()?.forEach { it.delete() }
     }
+
+
+    fun findBookCover(directory: File): File? {
+        directory.listFiles()?.forEach { file ->
+            // https://developer.android.com/reference/java/io/File
+            if (file.isDirectory) {
+                val result = findBookCover(file)
+                if (result != null) {
+                    return result
+                }
+            // https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io/extension.html
+            } else if (file.extension in listOf("jpg", "png")) {
+                return file
+            }
+        }
+        return null
+    }
 }
