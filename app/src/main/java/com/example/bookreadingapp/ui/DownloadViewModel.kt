@@ -13,10 +13,12 @@ import java.io.File
 
 class DownloadViewModel(private val repository: FileRepository) : ViewModel() {
 
-
     // Using StateFlow instead of LiveData
     private val _directoryContents = MutableStateFlow<List<String>>(emptyList())
     val directoryContents: StateFlow<List<String>> = _directoryContents
+
+    private val _books = MutableStateFlow<List<BookItem>>(emptyList())
+    val books: StateFlow<List<BookItem>> = _books
 
     // Function to set up file download
     fun setupDownload(url: String) {
@@ -41,6 +43,16 @@ class DownloadViewModel(private val repository: FileRepository) : ViewModel() {
                 } else {
                     Log.e("DownloadViewModel", "Failed to unzip ${file.name}")
                 }
+
+                val coverImage = repository.findBookCover(unzipFolder)
+                val newBook = BookItem(
+                    title = bookName,
+                    bookCover = coverImage?.absolutePath.toString(),
+                    // placeholder chapters for now
+                    chapters = listOf("place holder pls work 1", "place holder pls work 2")
+                )
+                _books.value = _books.value + newBook
+
             } else {
                 Log.e("DownloadViewModel", "Failed to download ${file.name}")
             }
