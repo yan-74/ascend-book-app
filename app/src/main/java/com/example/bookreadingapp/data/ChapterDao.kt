@@ -10,5 +10,5 @@ interface ChapterDao {
     suspend fun insertChapter(chapter: Chapter)
 
     @Query("SELECT * FROM chapters WHERE bookId = :bookId")
-    suspend fun getChaptersForBook(bookId: Int): Flow<List<Chapter>>
+    fun getChaptersForBook(bookId: Int): Flow<List<Chapter>>
 }

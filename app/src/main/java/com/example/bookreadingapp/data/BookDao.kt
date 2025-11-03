@@ -10,5 +10,5 @@ interface BookDao {
     suspend fun insertBook(book: Book)
 
     @Query("SELECT * FROM books")
-    suspend fun getAllBooks(): Flow<List<Book>>
+    fun getAllBooks(): Flow<List<Book>>
 }
