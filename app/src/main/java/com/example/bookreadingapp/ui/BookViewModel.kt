@@ -8,11 +8,15 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import com.example.bookreadingapp.R
+import java.util.Date
 
 data class BookItem(
     val title: String,
+    val author: String,
+    val url: String,
+    var LastAccessed: Date,
     val bookCover: String,
-    val chapters: List<String>
+    val chapterTitles: List<String>
 )
 
 class BookViewModel : ViewModel() {

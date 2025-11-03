@@ -111,12 +111,12 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
         factory = viewModelFactory {
             initializer{
                 val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as BookReadingApp
-                val repository = app.container.fileRepository
+                val repository = app.container.bookRepository
                 DownloadViewModel(repository)
             }
         }
     )
-    val directoryContents by downloadViewModel.directoryContents.collectAsState()
+//    val directoryContents by downloadViewModel.directoryContents.collectAsState()
 
     //val fs = FileRepository(LocalContext.current)
     //fs.createFile("books", stringResource(R.string.animals)+"_file")
@@ -124,13 +124,13 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
     //fs.createFile("books", stringResource(R.string.franky)+"_file")
 
     //put strings in variables since can't use stringResource inside LaunchedEffeect
-    val animalsUrl = stringResource(R.string.animals)
+    val citiesUrl = stringResource(R.string.cities)
     val jekyllUrl = stringResource(R.string.jekyll)
     val frankyUrl = stringResource(R.string.franky)
 
     //download three initial books to display
     LaunchedEffect(Unit) {
-        downloadViewModel.setupDownload(animalsUrl)
+        downloadViewModel.setupDownload(citiesUrl)
         downloadViewModel.setupDownload(jekyllUrl)
         downloadViewModel.setupDownload(frankyUrl)
     }
