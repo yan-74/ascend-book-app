@@ -11,7 +11,10 @@ object ParseUtils {
         val document = Jsoup.parse(filePath, "UTF-8");
         val title = document.selectFirst("meta[name=\"dc.title\"]")!!.attr("content")
         val author = document.selectFirst("meta[name=\"dc.creator\"]")!!.attr("content")
-        val chapterTitles = document.select("div h2").map { it.text()};
+        var chapterTitles = document.select("div h2").map { it.text()};
+        if (chapterTitles.count() == 0){
+            chapterTitles = document.select("h2 a").filter { it.attr("id").count() > 0 }.map {it.parent()!!.text()}
+        }
         return Book(title, author, url, Date(), chapterTitles);
     }
 }

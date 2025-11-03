@@ -7,5 +7,6 @@ data class  Book(
     val author: String,
     val url: String,
     var LastAccessed: Date,
+    // chapterpaths: List<String>,
     val chapterTitles: List<String>
 )

@@ -124,15 +124,15 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
     //fs.createFile("books", stringResource(R.string.franky)+"_file")
 
     //put strings in variables since can't use stringResource inside LaunchedEffeect
-//    val citiesUrl = stringResource(R.string.cities)
+    val citiesUrl = stringResource(R.string.cities)
     val jekyllUrl = stringResource(R.string.jekyll)
-//    val frankyUrl = stringResource(R.string.franky)
+    val frankyUrl = stringResource(R.string.franky)
 
     //download three initial books to display
     LaunchedEffect(Unit) {
-//        downloadViewModel.setupDownload(citiesUrl)
+        downloadViewModel.setupDownload(citiesUrl)
         downloadViewModel.setupDownload(jekyllUrl)
-//        downloadViewModel.setupDownload(frankyUrl)
+        downloadViewModel.setupDownload(frankyUrl)
     }
 
     Scaffold(

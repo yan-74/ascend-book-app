@@ -32,7 +32,7 @@ class BookRepository(
         val mainHtml = unzipFolder.listFiles()
             ?.firstOrNull { it.name.endsWith(".html") } ?: return null
         val book = parser.parseFile(fileRepo, mainHtml, url)
-        Log.d("BookRepository", "Finished Parsing ${book.title}")
+        Log.d("BookRepository", "Finished Parsing ${book.title}: ${book.chapterTitles}")
 
         //insert book in db
 
