@@ -3,6 +3,7 @@ package com.example.bookreadingapp.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -14,12 +15,12 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.bookreadingapp.R
 import com.example.bookreadingapp.ui.BookViewModel
+import com.example.bookreadingapp.ui.DownloadViewModel
+import androidx.compose.runtime.getValue
 
 @Composable
-fun Download(
-    navController: NavController,
-    viewModel: BookViewModel
-) {
+fun Download(navController: NavController, viewModel: BookViewModel, downloadViewModel: DownloadViewModel) {
+    val books by downloadViewModel.books.collectAsState()
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -37,7 +38,11 @@ fun Download(
                 modifier = Modifier.testTag("UrlTextField")
             )
             Button(
-                onClick = {},
+                onClick = {
+                    val input = viewModel.itemName.trim()
+                    downloadViewModel.setupDownload(input)
+                    viewModel.onItemNameChange("")
+                },
                 modifier = Modifier
                     .padding(top = 16.dp)
                     .fillMaxWidth()

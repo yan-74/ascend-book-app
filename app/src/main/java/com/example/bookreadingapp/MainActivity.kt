@@ -305,7 +305,7 @@ fun NavigationHost(
             Home(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel)
         }
         composable(NavRoutes.Download.route) {
-            Download(navController = navController, viewModel = viewModel)
+            Download(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel)
         }
         //pass toggleBar callback function into Table and Reading screens
         composable(NavRoutes.Table.route) {
