@@ -41,9 +41,9 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
         // displays each chapter in a horizontally scrollable list
         itemsIndexed(viewModel.currentBook?.chapterTitles ?: emptyList()) { index, chapter ->
             ChapterColumn(
-                title = viewModel.currentBook?.title ?: "",
+                title = chapter,
                 chapterNum = index + 1,
-                chapterContent = chapter,
+                chapterContent = viewModel.currentBook?.chapters!!.get(index),
                 onClick = toggleSystemBars,
                 modifier = Modifier.fillParentMaxSize()
             )

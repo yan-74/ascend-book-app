@@ -127,12 +127,13 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
     val citiesUrl = stringResource(R.string.cities)
     val jekyllUrl = stringResource(R.string.jekyll)
     val frankyUrl = stringResource(R.string.franky)
-
+    val carltonUrl = stringResource(R.string.carlton)
     //download three initial books to display
     LaunchedEffect(Unit) {
         downloadViewModel.setupDownload(citiesUrl)
         downloadViewModel.setupDownload(jekyllUrl)
         downloadViewModel.setupDownload(frankyUrl)
+        downloadViewModel.setupDownload(carltonUrl)
     }
 
     Scaffold(
