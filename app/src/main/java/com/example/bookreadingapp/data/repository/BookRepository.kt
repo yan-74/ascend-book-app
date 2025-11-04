@@ -7,7 +7,7 @@ import javax.inject.Inject
 
 class BookRepository @Inject constructor(
     private val fileRepo: FileRepository,
-    private val parser: ParseUtils,
+//    private val parser: ParseUtils,
     private val dbRepo: BookDbRepository
     //take in database
 ) {
@@ -32,7 +32,7 @@ class BookRepository @Inject constructor(
 
         val mainHtml = unzipFolder.listFiles()
             ?.firstOrNull { it.name.endsWith(".html") } ?: return
-        val parsed = parser.parseFile(fileRepo, mainHtml, url)
+        val parsed = ParseUtils.parseFile(fileRepo, mainHtml, url)
         Log.d("BookRepository", "Finished Parsing ${parsed.book.bookName}")
 
         val bookId = dbRepo.insertBook(parsed.book)
