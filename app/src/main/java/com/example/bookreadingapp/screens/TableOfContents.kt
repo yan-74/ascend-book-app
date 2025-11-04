@@ -19,6 +19,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.font.FontWeight
@@ -26,7 +27,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 //import com.example.bookreadingapp.MainScreen
 import com.example.bookreadingapp.NavRoutes
-import com.example.bookreadingapp.ui.BookItem
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.theme.BookReadingAppTheme
 
@@ -34,6 +34,7 @@ import com.example.bookreadingapp.ui.theme.BookReadingAppTheme
 fun TableOfContents(navController: NavController, viewModel: BookViewModel, toggleSystemBars: () -> Unit) {
     //get current book from viewmodel to display chapters from
     val book = viewModel.currentBook
+    val chapters = viewModel.searchChapters.collectAsState(emptyList())
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -47,25 +48,30 @@ fun TableOfContents(navController: NavController, viewModel: BookViewModel, togg
         Text(
             text = stringResource(id = R.string.table_title),
             modifier = Modifier
-                .padding(bottom = dimensionResource(R.dimen.padding_large), top = dimensionResource(R.dimen.padding_large))
+                .padding(
+                    bottom = dimensionResource(R.dimen.padding_large),
+                    top = dimensionResource(R.dimen.padding_large)
+                )
                 .testTag("tableTitle"),
             style = MaterialTheme.typography.headlineMedium.copy(
                 fontWeight = FontWeight.ExtraBold
             )
         )
+        if (book != null && chapters.value.isEmpty()) { // fetches chapters when a book is selected and no chapters are loaded
+            viewModel.getChaptersForBook(book.id)
+        }
         //callback function that navigates to reading screen on chapter click
-        if (book != null) {
-            ChapterList(book = book, onChapterClick = { chapterIndex ->
+        ChapterList(chapterTitles = chapters.value.map { it.chapterTitle },
+                onChapterClick = { chapterIndex ->
                 viewModel.currentChapterIndex = chapterIndex
                 navController.navigate(NavRoutes.Reading.route)
-            })
-        }
+        })
     }
 }
 
 //list of all chapters in the book
 @Composable
-fun ChapterList(book: BookItem, onChapterClick: (Int) -> Unit){
+fun ChapterList(chapterTitles: List<String>, onChapterClick: (Int) -> Unit){
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -74,11 +80,12 @@ fun ChapterList(book: BookItem, onChapterClick: (Int) -> Unit){
             .testTag("chaptersList")
     ) {
         //loops through all chapters in a book and displays them
-        for((i, title) in book.chapterTitles.withIndex()){
+        chapterTitles.forEachIndexed { i, title ->
             Text(
                 text=title,
-                modifier = Modifier.clickable { onChapterClick(i) }
-                    .testTag("chapterItem_${i+1}")
+                modifier = Modifier
+                    .clickable { onChapterClick(i) }
+                    .testTag("chapterItem_${i + 1}")
             )
             Spacer(modifier = Modifier.width(dimensionResource(R.dimen.padding_medium)))
         }

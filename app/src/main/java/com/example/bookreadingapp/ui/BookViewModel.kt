@@ -2,6 +2,7 @@ package com.example.bookreadingapp.ui
 
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -44,6 +45,7 @@ class BookViewModel @Inject constructor(
     var input by mutableStateOf("")
         private set
 
+    var currentChapterIndex by mutableIntStateOf(0)
 
     init{
         // Collect all products continuously so UI always updates
