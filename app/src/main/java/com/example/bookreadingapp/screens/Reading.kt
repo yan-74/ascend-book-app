@@ -90,7 +90,7 @@ fun ChapterColumn(title: String, chapterNum: Int, chapterPath: String, onClick: 
                 )
                 .testTag("chapterTitle")
         )
-        Text(text = stringResource(R.string.chapter_number, chapterNum),
+        Text(text = stringResource(R.string.page_number, chapterNum),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier
                 .padding(bottom = dimensionResource(R.dimen.padding_large))
