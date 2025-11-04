@@ -109,7 +109,7 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
     val bookViewModel: BookViewModel = hiltViewModel()
     val downloadViewModel: DownloadViewModel = hiltViewModel()
 
-    val directoryContents by downloadViewModel.directoryContents.collectAsState()
+    //val directoryContents by downloadViewModel.directoryContents.collectAsState()
 
     //put strings in variables since can't use stringResource inside LaunchedEffeect
     val citiesUrl = stringResource(R.string.cities)

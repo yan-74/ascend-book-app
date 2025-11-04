@@ -6,32 +6,36 @@ import androidx.room.TypeConverter
 import java.util.Date
 
 @Entity(tableName = "books")
-class Book {
+data class Book (
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "bookId")
-    var id: Int = 0
+    var id: Int = 0,
 
     @ColumnInfo(name = "bookName")
-    var bookName: String = ""
+    var bookName: String = "",
 
     @ColumnInfo(name = "authorName")
-    var authorName: String = ""
+    var authorName: String = "",
 
     @ColumnInfo(name = "url")
-    var url: String = ""
+    var url: String = "",
 
     @ColumnInfo(name = "lastAccessed")
-    var lastAccessed: Date? = null
+    var lastAccessed: Date? = null,
 
-    constructor()
+    @ColumnInfo(name = "bookCoverPath")
+    var bookCoverPath: String = ""
 
-    constructor(bookName: String, authorName: String, url: String, lastAccessed: Date) {
+    /*constructor()
+
+    constructor(bookName: String, authorName: String, url: String, lastAccessed: Date, bookCoverPath: String) {
         this.bookName = bookName
         this.authorName = authorName
         this.url = url
         this.lastAccessed = lastAccessed
-    }
-}
+        this.bookCoverPath = bookCoverPath
+    }*/
+)
 
 //code taken from: https://stackoverflow.com/questions/50313525/room-using-date-field
 //I copy and pasted the first response then it turned the Java code to Kotlin code

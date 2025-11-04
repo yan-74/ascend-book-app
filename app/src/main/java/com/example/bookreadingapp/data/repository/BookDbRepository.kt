@@ -16,8 +16,11 @@ class BookDbRepository @Inject constructor(
         return chapterDao.getChaptersForBook(bookId)
     }
 
-    suspend fun insertBook(newBook: Book){
-        bookDao.insertBook(newBook)
+    suspend fun insertBook(newBook: Book): Long{
+        return bookDao.insertBook(newBook)
     }
 
+    suspend fun insertChapter(newChapter: Chapter) {
+        chapterDao.insertChapter(newChapter)
+    }
 }

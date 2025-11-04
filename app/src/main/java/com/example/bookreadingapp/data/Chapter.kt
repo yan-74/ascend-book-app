@@ -17,25 +17,25 @@ import androidx.room.PrimaryKey
         )
     ]
 )
-class Chapter {
+data class Chapter (
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "chapterId")
-    val chapterId: Int = 0
+    val chapterId: Int = 0,
 
     @ColumnInfo(name = "bookId")
-    var bookId: Int = 0
+    var bookId: Int = 0,
 
     @ColumnInfo(name = "chapterPath")
-    var chapterPath: String = ""
+    var chapterPath: String = "",
 
     @ColumnInfo(name = "chapterTitle")
     var chapterTitle: String = ""
 
-    constructor()
+    /*constructor()
 
     constructor(bookId: Int, chapterPath: String, chapterTitle: String) {
         this.bookId = bookId
         this.chapterPath = chapterPath
         this.chapterTitle = chapterTitle
-    }
-}
+    }*/
+)
