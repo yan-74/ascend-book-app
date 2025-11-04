@@ -16,7 +16,8 @@ data class BookItem(
     val url: String,
     var LastAccessed: Date,
     val bookCover: String,
-    val chapterTitles: List<String>
+    val chapterTitles: List<String>,
+    val chapters: List<String>
 )
 
 class BookViewModel : ViewModel() {
