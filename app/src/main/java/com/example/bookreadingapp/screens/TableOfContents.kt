@@ -74,9 +74,9 @@ fun ChapterList(book: BookItem, onChapterClick: (Int) -> Unit){
             .testTag("chaptersList")
     ) {
         //loops through all chapters in a book and displays them
-        for(i in book.chapterTitles.indices){
+        for((i, title) in book.chapterTitles.withIndex()){
             Text(
-                text="Chapter ${i+1}",
+                text=title,
                 modifier = Modifier.clickable { onChapterClick(i) }
                     .testTag("chapterItem_${i+1}")
             )

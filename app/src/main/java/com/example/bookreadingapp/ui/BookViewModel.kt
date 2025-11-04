@@ -22,6 +22,7 @@ import javax.inject.Inject
     val url: String,
     var LastAccessed: Date,
     val bookCover: String,
+    val chapterTitles: List<String>,
     val chapters: List<String>
 )*/
 
