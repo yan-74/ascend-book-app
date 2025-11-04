@@ -291,7 +291,7 @@ fun NavigationHost(
         modifier = modifier
     ) {
         composable(NavRoutes.Home.route) {
-            Home(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel)
+            Home(navController = navController, viewModel = viewModel)
         }
         composable(NavRoutes.Download.route) {
             Download(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel)

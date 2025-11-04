@@ -79,7 +79,7 @@ fun BookRow(book: Book, navController: NavController, viewModel: BookViewModel) 
                 navController.navigate(NavRoutes.Table.route)
             }
         )
-        Text(text = "${stringResource(R.string.last_accessed)} ${10 / 14 / 2025}",
+        Text(text = "${book.lastAccessed}",
             modifier = Modifier.padding(start = dimensionResource(R.dimen.none),
                 top = dimensionResource(R.dimen.none),
                 end = dimensionResource(R.dimen.padding_small),
