@@ -41,6 +41,10 @@ class BookViewModel @Inject constructor(
     var currentBook by mutableStateOf<Book?>(null)
         private set
 
+    var input by mutableStateOf("")
+        private set
+
+
     init{
         // Collect all products continuously so UI always updates
         viewModelScope.launch {
@@ -62,5 +66,9 @@ class BookViewModel @Inject constructor(
 
     fun insertBook(book: Book) = viewModelScope.launch {
         repository.insertBook(book)
+    }
+
+    fun onInputChange(newValue: String) {
+        input = newValue
     }
 }
