@@ -2,7 +2,7 @@ package com.example.bookreadingapp.di
 
 import android.content.Context
 import com.example.bookreadingapp.data.BookDao
-import com.example.bookreadingapp.data.repository.BookRepository
+import com.example.bookreadingapp.data.repository.BookDbRepository
 import com.example.bookreadingapp.data.BookRoomDatabase
 import com.example.bookreadingapp.data.ChapterDao
 import dagger.Module
@@ -42,7 +42,7 @@ object DatabaseModule {
     fun provideBookRepository(
         bookDao: BookDao,
         chapterDao: ChapterDao
-    ): BookRepository {
-        return BookRepository(bookDao, chapterDao)
+    ): BookDbRepository {
+        return BookDbRepository(bookDao, chapterDao)
     }
 }

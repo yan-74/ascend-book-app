@@ -1,10 +1,6 @@
 package com.example.bookreadingapp.di
 
 import android.content.Context
-import com.example.bookreadingapp.data.BookDao
-import com.example.bookreadingapp.data.BookRoomDatabase
-import com.example.bookreadingapp.data.ChapterDao
-import com.example.bookreadingapp.data.repository.BookRepository
 import com.example.bookreadingapp.data.repository.FileRepository
 import dagger.Module
 import dagger.Provides

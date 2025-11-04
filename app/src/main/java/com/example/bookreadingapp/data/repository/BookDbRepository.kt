@@ -6,7 +6,7 @@ import com.example.bookreadingapp.data.ChapterDao
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
-class BookRepository @Inject constructor(
+class BookDbRepository @Inject constructor(
     private val bookDao: BookDao,
     private val chapterDao: ChapterDao
 ){
