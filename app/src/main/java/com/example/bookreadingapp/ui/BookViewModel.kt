@@ -18,6 +18,9 @@ import javax.inject.Inject
 
 /*data class BookItem(
     val title: String,
+    val author: String,
+    val url: String,
+    var LastAccessed: Date,
     val bookCover: String,
     val chapters: List<String>
 )*/

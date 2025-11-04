@@ -39,7 +39,7 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
 
         // https://developer.android.com/develop/ui/compose/lists
         // displays each chapter in a horizontally scrollable list
-        itemsIndexed(viewModel.currentBook?.chapters ?: emptyList()) { index, chapter ->
+        itemsIndexed(viewModel.currentBook?.chapterTitles ?: emptyList()) { index, chapter ->
             ChapterColumn(
                 title = viewModel.currentBook?.title ?: "",
                 chapterNum = index + 1,

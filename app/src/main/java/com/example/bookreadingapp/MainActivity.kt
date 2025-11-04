@@ -112,13 +112,13 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
     val directoryContents by downloadViewModel.directoryContents.collectAsState()
 
     //put strings in variables since can't use stringResource inside LaunchedEffeect
-    val animalsUrl = stringResource(R.string.animals)
+    val citiesUrl = stringResource(R.string.cities)
     val jekyllUrl = stringResource(R.string.jekyll)
     val frankyUrl = stringResource(R.string.franky)
 
     //download three initial books to display
     LaunchedEffect(Unit) {
-        downloadViewModel.setupDownload(animalsUrl)
+        downloadViewModel.setupDownload(citiesUrl)
         downloadViewModel.setupDownload(jekyllUrl)
         downloadViewModel.setupDownload(frankyUrl)
     }
