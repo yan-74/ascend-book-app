@@ -52,6 +52,7 @@ fun Home(navController: NavController, viewModel: BookViewModel) {
         )
 
         if (isLoading) {
+            // https://developer.android.com/reference/com/google/android/material/progressindicator/CircularProgressIndicator
             CircularProgressIndicator(modifier = Modifier.size(70.dp))
         }
         Column(

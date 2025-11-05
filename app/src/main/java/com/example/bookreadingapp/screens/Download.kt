@@ -25,6 +25,7 @@ fun Download(viewModel: BookViewModel, downloadViewModel: DownloadViewModel) {
     val message = downloadViewModel.progressMessage.value
     val isDownloading = downloadViewModel.isDownloading.value
 
+    // https://developer.android.com/develop/ui/compose/side-effects
     LaunchedEffect(Unit) { // resets ui state
         downloadViewModel.progressMessage.value = ""
         downloadViewModel.isDownloading.value = false
@@ -40,6 +41,7 @@ fun Download(viewModel: BookViewModel, downloadViewModel: DownloadViewModel) {
                 modifier = Modifier.testTag("DownloadColumn")
             ) {
                 if (isDownloading) {
+                    // https://developer.android.com/reference/com/google/android/material/progressindicator/CircularProgressIndicator
                     CircularProgressIndicator(modifier = Modifier.size(70.dp))
                     LaunchedEffect(message) {
                         if (message.isNotBlank()) {
