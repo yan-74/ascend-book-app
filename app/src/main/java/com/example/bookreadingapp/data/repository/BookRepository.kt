@@ -13,20 +13,27 @@ class BookRepository @Inject constructor(
 ) {
     suspend fun downloadAndSaveBook(url: String) {
         val bookName = url.substringAfterLast("/").substringBefore("-h.zip")
+
+        val existingBook = dbRepo.findBook(bookName)
+        if (existingBook != null) { // makes sure only one copy of a book can exist
+            Log.d("BookRepository", "Book $bookName already exists in the db!!")
+            return
+        }
+
         val directoryName = "DownloadedFiles/$bookName"
         val fileName = "$bookName.zip"
 
         val file = fileRepo.createFile(directoryName, fileName)
         if (!fileRepo.downloadFile(url, file)) {
             Log.e("BookRepository", "Failed to download ${file.name}")
-            return;
+            return
         }
         Log.d("BookRepository", "Downloaded $bookName to ${file.absolutePath}");
 
         val unzipFolder = file.parentFile
         if (!fileRepo.unzipFile(file, unzipFolder)){
             Log.e("BookRepository", "Failed to unzip ${file.name}");
-            return;
+            return
         }
         Log.d("BookRepository", "Unzipped ${file.name} to ${unzipFolder!!.absolutePath}")
 
