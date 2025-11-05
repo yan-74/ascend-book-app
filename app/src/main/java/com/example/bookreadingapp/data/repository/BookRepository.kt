@@ -5,13 +5,17 @@ import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.data.utils.ParseUtils
 import javax.inject.Inject
 
+interface IBookRepository{
+    suspend fun downloadAndSaveBook(url: String)
+}
+
 class BookRepository @Inject constructor(
     private val fileRepo: FileRepository,
 //    private val parser: ParseUtils,
-    private val dbRepo: BookDbRepository
+    private val dbRepo: IBookDbRepository
     //take in database
-) {
-    suspend fun downloadAndSaveBook(url: String) {
+) : IBookRepository {
+    override suspend fun downloadAndSaveBook(url: String) {
         val bookName = url.substringAfterLast("/").substringBefore("-h.zip")
         val directoryName = "DownloadedFiles/$bookName"
         val fileName = "$bookName.zip"

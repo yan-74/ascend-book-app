@@ -6,6 +6,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.bookreadingapp.data.repository.BookRepository
 import com.example.bookreadingapp.data.repository.FileRepository
+import com.example.bookreadingapp.data.repository.IBookDbRepository
+import com.example.bookreadingapp.data.repository.IBookRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,7 +19,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class DownloadViewModel @Inject constructor(
-    private val repository: BookRepository
+    private val repository: IBookRepository
 ) : ViewModel() {
 
     //add enum like things that track download state. ie:
