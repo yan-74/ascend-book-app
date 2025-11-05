@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -21,9 +22,13 @@ import androidx.compose.runtime.getValue
 @Composable
 fun Download(viewModel: BookViewModel, downloadViewModel: DownloadViewModel) {
     val snackbarHostState = remember { SnackbarHostState() }
-    val message by downloadViewModel.progressMessage
-    val isDownloading by downloadViewModel.isDownloading
+    val message = downloadViewModel.progressMessage.value
+    val isDownloading = downloadViewModel.isDownloading.value
 
+    LaunchedEffect(Unit) { // resets ui state
+        downloadViewModel.progressMessage.value = ""
+        downloadViewModel.isDownloading.value = false
+    }
     Scaffold( // https://developer.android.com/develop/ui/compose/components/snackbar
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) { padding ->
@@ -35,12 +40,15 @@ fun Download(viewModel: BookViewModel, downloadViewModel: DownloadViewModel) {
                 modifier = Modifier.testTag("DownloadColumn")
             ) {
                 if (isDownloading) {
-                    // https://developer.android.com/reference/com/google/android/material/progressindicator/CircularProgressIndicator
                     CircularProgressIndicator(modifier = Modifier.size(70.dp))
                     LaunchedEffect(message) {
-                        snackbarHostState.showSnackbar(message)
+                        if (message.isNotBlank()) {
+                            snackbarHostState.showSnackbar(message)
+                        }
                     }
-                    Text(text = message)
+                    if (message.isNotBlank()) {
+                        Text(text = message)
+                    }
                 }
                 CustomTextField(
                     title = stringResource(R.string.set_url),

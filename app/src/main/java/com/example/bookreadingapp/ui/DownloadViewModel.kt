@@ -1,22 +1,17 @@
 package com.example.bookreadingapp.ui
 
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.bookreadingapp.data.repository.BookRepository
+import com.example.bookreadingapp.data.repository.IBookRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
 class DownloadViewModel @Inject constructor(
-    private val repository: BookRepository
+    private val repository: IBookRepository
 ) : ViewModel() {
 
     //add enum like things that track download state. ie:
@@ -24,6 +19,7 @@ class DownloadViewModel @Inject constructor(
     //val downloadState = _downloadState.asStateFlow()
 
     var progressMessage = mutableStateOf("")
+        private set
 
     var isDownloading = mutableStateOf(false)
         private set

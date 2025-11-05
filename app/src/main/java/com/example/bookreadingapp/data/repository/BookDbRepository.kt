@@ -6,25 +6,33 @@ import com.example.bookreadingapp.data.ChapterDao
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
+interface IBookDbRepository{
+    val allBooks: Flow<List<Book>>
+    fun getAllChapters(bookId: Int): Flow<List<Chapter>>
+    suspend fun insertBook(newBook: Book): Long
+    suspend fun insertChapter(newChapter: Chapter)
+    suspend fun findBook(bookName: String): Book?
+}
+
 class BookDbRepository @Inject constructor(
     private val bookDao: BookDao,
     private val chapterDao: ChapterDao
-){
-    val allBooks: Flow<List<Book>> = bookDao.getAllBooks()
+) : IBookDbRepository {
+    override val allBooks: Flow<List<Book>> = bookDao.getAllBooks()
 
-    fun getAllChapters(bookId: Int): Flow<List<Chapter>>{
+    override fun getAllChapters(bookId: Int): Flow<List<Chapter>>{
         return chapterDao.getChaptersForBook(bookId)
     }
 
-    suspend fun insertBook(newBook: Book): Long{
+    override suspend fun insertBook(newBook: Book): Long{
         return bookDao.insertBook(newBook)
     }
 
-    suspend fun insertChapter(newChapter: Chapter) {
+    override suspend fun insertChapter(newChapter: Chapter) {
         chapterDao.insertChapter(newChapter)
     }
 
-    suspend fun findBook(bookName: String): Book? {
+    override suspend fun findBook(bookName: String): Book? {
         return bookDao.findBook(bookName)
     }
 }

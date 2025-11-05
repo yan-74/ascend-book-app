@@ -21,8 +21,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class BookViewModel @Inject constructor(
-    private val repository: BookDbRepository,
-    private val bookRepo: BookRepository
+    private val repository: BookDbRepository
 ): ViewModel() {
     //expose latest list of all books
     private val _allBooks = MutableStateFlow<List<Book>>(emptyList())
@@ -47,7 +46,7 @@ class BookViewModel @Inject constructor(
         viewModelScope.launch {
             repository.allBooks.collect { books ->
                 _allBooks.value = books
-                if (books.size >= 3) {
+                if (books.size > 3) {
                     _isLoading.value = false
                 }
             }
@@ -70,11 +69,5 @@ class BookViewModel @Inject constructor(
 
     fun onInputChange(newValue: String) {
         input = newValue
-    }
-
-    fun downloadBook(url: String, showProgress: (String) -> Unit = {}) {
-        viewModelScope.launch {
-            bookRepo.downloadAndSaveBook(url, showProgress)
-        }
     }
 }

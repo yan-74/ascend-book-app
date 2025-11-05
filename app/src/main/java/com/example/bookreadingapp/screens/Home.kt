@@ -82,6 +82,7 @@ fun BookRow(book: Book, navController: NavController, viewModel: BookViewModel) 
                 color = MaterialTheme.colorScheme.outline,
                 shape = shapes.medium
             )
+            .testTag("book_tag")
     ) {
         BookCover(coverPath = book.bookCoverPath,
             modifier = Modifier.clickable {

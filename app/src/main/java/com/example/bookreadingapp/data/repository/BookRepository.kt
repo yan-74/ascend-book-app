@@ -6,13 +6,17 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
 
+interface IBookRepository{
+    suspend fun downloadAndSaveBook(url: String, showProgress: (String) -> Unit = {})
+}
+
 class BookRepository @Inject constructor(
     private val fileRepo: FileRepository,
 //    private val parser: ParseUtils,
-    private val dbRepo: BookDbRepository
+    private val dbRepo: IBookDbRepository
     //take in database
-) {
-    suspend fun downloadAndSaveBook(url: String, showProgress: (String) -> Unit = {}) {
+) : IBookRepository {
+    override suspend fun downloadAndSaveBook(url: String, showProgress: (String) -> Unit) {
         val bookName = url.substringAfterLast("/").substringBefore("-h.zip")
         showProgress("Downloading $bookName..!")
 

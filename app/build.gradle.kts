@@ -18,7 +18,7 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "com.example.bookreadingapp.HiltTestRunner"
     }
 
     ksp {
@@ -53,11 +53,14 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation ("androidx.compose.ui:ui-test-manifest")
-    implementation("com.google.dagger:hilt-android:2.52")
-    ksp("com.google.dagger:hilt-android-compiler:2.54")
-    //kapt("com.google.dagger:hilt-android-compiler:2.54")
+
+    implementation("com.google.dagger:hilt-android:2.54")
+    //ksp("com.google.dagger:hilt-android-compiler:2.54")
+    kapt("com.google.dagger:hilt-android-compiler:2.54")
+
     androidTestImplementation("com.google.dagger:hilt-android-testing:2.54")
-    kaptAndroidTest("com.google.dagger:hilt-compiler:2.54")
+    kaptAndroidTest("com.google.dagger:hilt-android-compiler:2.54")
+
     implementation("androidx.compose.ui:ui-text-google-fonts:1.9.3")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")
     implementation ("androidx.navigation:navigation-compose:2.9.4")

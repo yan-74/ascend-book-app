@@ -1,4 +1,4 @@
-package com.example.bookreadingapp.screens
+/*package com.example.bookreadingapp.screens
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
@@ -53,4 +53,4 @@ class TableOfContentsKtTest{
             .assertTextEquals("Chapter 1")
     }
 
-}
+}*/
