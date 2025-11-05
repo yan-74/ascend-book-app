@@ -10,7 +10,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.data.Chapter
 import com.example.bookreadingapp.data.repository.BookDbRepository
-import com.example.bookreadingapp.data.repository.IBookDbRepository
+import com.example.bookreadingapp.data.repository.BookRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -18,19 +18,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/*data class BookItem(
-    val title: String,
-    val author: String,
-    val url: String,
-    var LastAccessed: Date,
-    val bookCover: String,
-    val chapterTitles: List<String>,
-    val chapters: List<String>
-)*/
 
 @HiltViewModel
 class BookViewModel @Inject constructor(
-    private val repository: IBookDbRepository
+    private val repository: BookDbRepository
 ): ViewModel() {
     //expose latest list of all books
     private val _allBooks = MutableStateFlow<List<Book>>(emptyList())
@@ -47,12 +38,17 @@ class BookViewModel @Inject constructor(
         private set
 
     var currentChapterIndex by mutableIntStateOf(0)
+    private val _isLoading = MutableStateFlow(true)
+    val isLoading: StateFlow<Boolean> = _isLoading
 
     init{
         // Collect all products continuously so UI always updates
         viewModelScope.launch {
             repository.allBooks.collect { books ->
                 _allBooks.value = books
+                if (books.size > 3) {
+                    _isLoading.value = false
+                }
             }
         }
     }

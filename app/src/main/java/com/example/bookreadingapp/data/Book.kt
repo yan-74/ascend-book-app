@@ -30,15 +30,6 @@ data class Book (
     @ColumnInfo(name = "bookCoverPath")
     var bookCoverPath: String = ""
 
-    /*constructor()
-
-    constructor(bookName: String, authorName: String, url: String, lastAccessed: Date, bookCoverPath: String) {
-        this.bookName = bookName
-        this.authorName = authorName
-        this.url = url
-        this.lastAccessed = lastAccessed
-        this.bookCoverPath = bookCoverPath
-    }*/
 )
 
 //code taken from: https://stackoverflow.com/questions/50313525/room-using-date-field

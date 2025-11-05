@@ -4,6 +4,7 @@ import android.util.Log
 import com.example.bookreadingapp.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -64,7 +65,7 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
 fun ChapterColumn(title: String, chapterNum: Int, chapterPath: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     var chapterContent by remember { mutableStateOf("") }
     LaunchedEffect(chapterPath) { // week 10 slides
-        try {
+        try { // reads the chapter content
             // https://www.baeldung.com/kotlin/read-file
             chapterContent = File(chapterPath).readText(Charsets.UTF_8)
         } catch (e: IOException) {
@@ -74,6 +75,7 @@ fun ChapterColumn(title: String, chapterNum: Int, chapterPath: String, onClick: 
     }
     // displays a single chapter page/column
     Column(horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.SpaceEvenly,
         modifier = modifier
             .padding(horizontal = dimensionResource(R.dimen.padding_small))
             .verticalScroll(rememberScrollState())
@@ -83,25 +85,23 @@ fun ChapterColumn(title: String, chapterNum: Int, chapterPath: String, onClick: 
     ) {
         Text(text = title,
             style = MaterialTheme.typography.displaySmall,
-            modifier = Modifier
-                .padding(
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(
                     top = dimensionResource(R.dimen.screen_top),
                     bottom = dimensionResource(R.dimen.padding_medium)
-                )
+            )
                 .testTag("chapterTitle")
         )
-        Text(text = stringResource(R.string.chapter_number, chapterNum),
+        Text(text = stringResource(R.string.page_number, chapterNum),
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier
-                .padding(bottom = dimensionResource(R.dimen.padding_large))
+            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
                 .testTag("chapterNumber")
         )
         Text(text = chapterContent,
             style = MaterialTheme.typography.bodyLarge,
             // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextAlign
             textAlign = TextAlign.Justify,
-            modifier = Modifier
-                .fillMaxWidth()
+            modifier = Modifier.fillMaxWidth()
                 .padding(horizontal = dimensionResource(R.dimen.padding_medium))
                 .testTag("chapterContent")
         )

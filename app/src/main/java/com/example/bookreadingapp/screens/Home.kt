@@ -14,12 +14,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.unit.dp
 import com.example.bookreadingapp.NavRoutes
 import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.ui.BookCover
@@ -30,6 +33,7 @@ import com.example.bookreadingapp.ui.theme.shapes
 @Composable
 fun Home(navController: NavController, viewModel: BookViewModel) {
     val downloadedBooks = viewModel.allBooks.collectAsState().value
+    val isLoading = viewModel.isLoading.collectAsState().value
 
     Column(modifier = Modifier.fillMaxSize()
             .padding(dimensionResource(R.dimen.padding_medium))
@@ -46,14 +50,21 @@ fun Home(navController: NavController, viewModel: BookViewModel) {
             modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
                 .testTag("intro_tag")
         )
-        Column(verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
+
+        if (isLoading) {
+            // https://developer.android.com/reference/com/google/android/material/progressindicator/CircularProgressIndicator
+            CircularProgressIndicator(modifier = Modifier.size(70.dp))
+        }
+        Column(
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),
             modifier = Modifier.fillMaxSize()
                 .padding(top = dimensionResource(R.dimen.padding_medium))
         ) {
             downloadedBooks.forEach { book ->
                 BookRow(book = book, navController = navController, viewModel = viewModel)
             }
-            Button(onClick = { navController.navigate(NavRoutes.Download.route) },
+            Button(
+                onClick = { navController.navigate(NavRoutes.Download.route) },
                 modifier = Modifier.fillMaxWidth()
                     .padding(top = dimensionResource(R.dimen.padding_medium))
                     .testTag("button_tag")
