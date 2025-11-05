@@ -7,6 +7,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -39,12 +40,16 @@ class   MainActivityTest {
         composeTestRule.onNodeWithText("Home").assertIsDisplayed()
 
         // Tap on "Add New Book"
-        composeTestRule.onNodeWithTag("button_tag", useUnmergedTree = true).performClick()
+        composeTestRule.onNodeWithTag("button_tag", useUnmergedTree = true)
+            .performScrollTo()
+            .performClick()
 
         // Wait for Compose to finish recomposing
         composeTestRule.waitForIdle()
 
         // Verify Download screen
-        composeTestRule.onNodeWithTag("download_button", useUnmergedTree = true).assertIsDisplayed()
+        composeTestRule.onNodeWithTag("AddBookButton", useUnmergedTree = true)
+            .assertExists()
+            .assertIsDisplayed()
     }
 }

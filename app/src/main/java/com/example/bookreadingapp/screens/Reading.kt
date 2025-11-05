@@ -1,5 +1,6 @@
 package com.example.bookreadingapp.screens
 
+import android.util.Log
 import com.example.bookreadingapp.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -19,30 +20,39 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.example.bookreadingapp.ui.BookViewModel
+import java.io.File
+import java.io.IOException
 
 
 @Composable
 // https://developer.android.com/develop/ui/views/layout/immersive#kotlin
 fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
+    val chapters = viewModel.searchChapters.collectAsState(emptyList())
     // https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary#LazyRow(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,kotlin.Function1)
     val lazyListState = rememberLazyListState(
         // makes it so that users start reading from the chapter chosen in the table of contents
         initialFirstVisibleItemIndex = viewModel.currentChapterIndex
     )
     LazyRow(state = lazyListState,
-        modifier = Modifier
-            .fillMaxSize()
+        modifier = Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.secondary)) {
 
         // https://developer.android.com/develop/ui/compose/lists
         // displays each chapter in a horizontally scrollable list
-        itemsIndexed(viewModel.currentBook.chapters) { index, chapter ->
-            ChapterColumn(title = viewModel.currentBook.title,
+        itemsIndexed(chapters.value) { index, chapter ->
+            ChapterColumn(
+                title = chapter.chapterTitle,
                 chapterNum = index + 1,
-                chapterContent = chapter,
+                chapterPath = chapter.chapterPath,
                 onClick = toggleSystemBars,
                 modifier = Modifier.fillParentMaxSize()
             )
@@ -51,7 +61,17 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
 }
 
 @Composable
-fun ChapterColumn(title: String, chapterNum: Int, chapterContent: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun ChapterColumn(title: String, chapterNum: Int, chapterPath: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    var chapterContent by remember { mutableStateOf("") }
+    LaunchedEffect(chapterPath) { // week 10 slides
+        try {
+            // https://www.baeldung.com/kotlin/read-file
+            chapterContent = File(chapterPath).readText(Charsets.UTF_8)
+        } catch (e: IOException) {
+            Log.e("ReadingScreen", "Failed to read content from $chapterPath", e)
+            chapterContent = "Error loading content :("
+        }
+    }
     // displays a single chapter page/column
     Column(horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier
@@ -61,7 +81,7 @@ fun ChapterColumn(title: String, chapterNum: Int, chapterContent: String, onClic
             // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
             .clickable(onClick = onClick)
     ) {
-        Text(text = title, // to change when actual parsing is done!
+        Text(text = title,
             style = MaterialTheme.typography.displaySmall,
             modifier = Modifier
                 .padding(
@@ -76,7 +96,7 @@ fun ChapterColumn(title: String, chapterNum: Int, chapterContent: String, onClic
                 .padding(bottom = dimensionResource(R.dimen.padding_large))
                 .testTag("chapterNumber")
         )
-        Text(text = chapterContent, // also to be changed
+        Text(text = chapterContent,
             style = MaterialTheme.typography.bodyLarge,
             // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextAlign
             textAlign = TextAlign.Justify,

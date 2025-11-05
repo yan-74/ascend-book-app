@@ -5,14 +5,7 @@
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-<<<<<<< HEAD
-      <SelectionState runConfigName="testNavigation_HomeToDownload()">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
       <SelectionState runConfigName="MainActivityTest">
-=======
-      <SelectionState runConfigName="HomeKtTest">
->>>>>>> 0f16a079b9f553e0533adda6866e5e236f6b49e2
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>

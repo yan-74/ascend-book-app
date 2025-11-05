@@ -14,36 +14,37 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.bookreadingapp.R
 import com.example.bookreadingapp.ui.BookViewModel
+import com.example.bookreadingapp.ui.DownloadViewModel
+import com.example.bookreadingapp.NavRoutes
 
 @Composable
-fun Download(
-    navController: NavController,
-    viewModel: BookViewModel
-) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
+fun Download(navController: NavController, viewModel: BookViewModel, downloadViewModel: DownloadViewModel) {
+    Box(modifier = Modifier.fillMaxSize()
             .testTag("DownloadScreen"),
         contentAlignment = Alignment.Center
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
+        Column(horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.testTag("DownloadColumn")
         ) {
             CustomTextField(
                 title = stringResource(R.string.set_url),
-                textState = viewModel.itemName,
-                onTextChange = viewModel.onItemNameChange,
+                textState = viewModel.input,
+                onTextChange = { newText -> viewModel.onInputChange(newText) },
                 modifier = Modifier.testTag("UrlTextField")
             )
             Button(
-                onClick = {},
+                onClick = {
+                    val input = viewModel.input.trim() // to remove trailing spaces
+                    downloadViewModel.setupDownload(input)
+                    viewModel.onInputChange("") // clears text field after adding
+                    navController.navigate(NavRoutes.Home.route)
+                },
                 modifier = Modifier
                     .padding(top = 16.dp)
                     .fillMaxWidth()
                     .testTag("AddBookButton")
             ) {
-                Text(text = stringResource(R.string.add_book), modifier = Modifier.testTag("download_button"))
+                Text(text = stringResource(R.string.add_book))
             }
         }
     }
