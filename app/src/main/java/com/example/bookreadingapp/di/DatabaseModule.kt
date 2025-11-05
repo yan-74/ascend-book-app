@@ -5,6 +5,7 @@ import com.example.bookreadingapp.data.BookDao
 import com.example.bookreadingapp.data.repository.BookDbRepository
 import com.example.bookreadingapp.data.BookRoomDatabase
 import com.example.bookreadingapp.data.ChapterDao
+import com.example.bookreadingapp.data.repository.IBookDbRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -42,7 +43,7 @@ object DatabaseModule {
     fun provideBookRepository(
         bookDao: BookDao,
         chapterDao: ChapterDao
-    ): BookDbRepository {
+    ): IBookDbRepository {
         return BookDbRepository(bookDao, chapterDao)
     }
 }
