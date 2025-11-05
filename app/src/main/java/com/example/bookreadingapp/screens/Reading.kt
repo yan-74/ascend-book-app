@@ -83,25 +83,23 @@ fun ChapterColumn(title: String, chapterNum: Int, chapterPath: String, onClick: 
     ) {
         Text(text = title,
             style = MaterialTheme.typography.displaySmall,
-            modifier = Modifier
-                .padding(
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(
                     top = dimensionResource(R.dimen.screen_top),
                     bottom = dimensionResource(R.dimen.padding_medium)
-                )
+            )
                 .testTag("chapterTitle")
         )
         Text(text = stringResource(R.string.page_number, chapterNum),
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier
-                .padding(bottom = dimensionResource(R.dimen.padding_large))
+            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
                 .testTag("chapterNumber")
         )
         Text(text = chapterContent,
             style = MaterialTheme.typography.bodyLarge,
             // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextAlign
             textAlign = TextAlign.Justify,
-            modifier = Modifier
-                .fillMaxWidth()
+            modifier = Modifier.fillMaxWidth()
                 .padding(horizontal = dimensionResource(R.dimen.padding_medium))
                 .testTag("chapterContent")
         )

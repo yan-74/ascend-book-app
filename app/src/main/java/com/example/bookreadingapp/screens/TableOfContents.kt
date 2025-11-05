@@ -23,6 +23,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 //import com.example.bookreadingapp.MainScreen
@@ -35,9 +36,7 @@ fun TableOfContents(navController: NavController, viewModel: BookViewModel, togg
     //get current book from viewmodel to display chapters from
     val book = viewModel.currentBook
     val chapters = viewModel.searchChapters.collectAsState(emptyList())
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
+    Column(modifier = Modifier.fillMaxSize()
             .padding(dimensionResource(R.dimen.padding_medium))
             .verticalScroll(rememberScrollState())
             //when screen is tapped/clicked, call toggleBars callback which hides bars
@@ -45,11 +44,9 @@ fun TableOfContents(navController: NavController, viewModel: BookViewModel, togg
             .background(color = MaterialTheme.colorScheme.background),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(
-            text = stringResource(id = R.string.table_title),
+        Text(text = stringResource(id = R.string.table_title),
             modifier = Modifier
-                .padding(
-                    bottom = dimensionResource(R.dimen.padding_large),
+                .padding(bottom = dimensionResource(R.dimen.padding_large),
                     top = dimensionResource(R.dimen.padding_large)
                 )
                 .testTag("tableTitle"),
@@ -75,14 +72,14 @@ fun ChapterList(chapterTitles: List<String>, onChapterClick: (Int) -> Unit){
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
-        modifier = Modifier
-            .fillMaxWidth()
+        modifier = Modifier.fillMaxWidth()
+            .padding(horizontal = dimensionResource(R.dimen.padding_small))
             .testTag("chaptersList")
     ) {
         //loops through all chapters in a book and displays them
         chapterTitles.forEachIndexed { i, title ->
-            Text(
-                text=title,
+            Text(text=title,
+                textAlign = TextAlign.Center,
                 modifier = Modifier
                     .clickable { onChapterClick(i) }
                     .testTag("chapterItem_${i + 1}")
