@@ -5,8 +5,9 @@ import com.example.bookreadingapp.data.Chapter
 import com.example.bookreadingapp.data.repository.IBookDbRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
+import javax.inject.Inject
 
-class FakeBookDbRepository : IBookDbRepository {
+class FakeBookDbRepository @Inject constructor() : IBookDbRepository {
     private val fakeBooks = listOf(
         Book(id = 1, bookName = "test1", authorName = "Author1", url = "", lastAccessed = null, bookCoverPath = ""),
         Book(id = 2, bookName = "test2", authorName = "Author2", url = "", lastAccessed = null, bookCoverPath = "")
