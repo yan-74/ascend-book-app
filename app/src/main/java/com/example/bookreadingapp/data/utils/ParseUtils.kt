@@ -100,7 +100,7 @@ object ParseUtils {
             bookName = title,
             authorName = author,
             url = url,
-            lastAccessed = Date(),
+            lastAccessed = null,
             bookCoverPath = coverImage?.absolutePath.toString()
         )
 

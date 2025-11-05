@@ -28,12 +28,18 @@ import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.ui.BookCover
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.theme.shapes
+import java.text.DateFormat
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Date
+import java.util.Locale
 
 
 @Composable
 fun Home(navController: NavController, viewModel: BookViewModel) {
     val downloadedBooks = viewModel.allBooks.collectAsState().value
     val isLoading = viewModel.isLoading.collectAsState().value
+    val locale = Locale.getDefault()
 
     Column(modifier = Modifier.fillMaxSize()
             .padding(dimensionResource(R.dimen.padding_medium))
@@ -61,7 +67,7 @@ fun Home(navController: NavController, viewModel: BookViewModel) {
                 .padding(top = dimensionResource(R.dimen.padding_medium))
         ) {
             downloadedBooks.forEach { book ->
-                BookRow(book = book, navController = navController, viewModel = viewModel)
+                BookRow(locale = locale, book = book, navController = navController, viewModel = viewModel)
             }
             Button(
                 onClick = { navController.navigate(NavRoutes.Download.route) },
@@ -74,9 +80,19 @@ fun Home(navController: NavController, viewModel: BookViewModel) {
 }
 
 @Composable
-fun BookRow(book: Book, navController: NavController, viewModel: BookViewModel) {
-    // https://kotlinlang.org/docs/keyword-reference.html#operators-and-special-symbols
-    val dateToShow = book.lastAccessed ?: book.dateAdded
+fun BookRow(locale: Locale, book: Book, navController: NavController, viewModel: BookViewModel) {
+    val dateToShow: Date
+    val labelText: String
+    if (book.lastAccessed == null) {
+        dateToShow = book.dateAdded
+        labelText = "Date Added:"
+    } else {
+        dateToShow = book.lastAccessed!! // https://kotlinlang.org/docs/keyword-reference.html#operators-and-special-symbols
+        labelText = "Last Accessed:"
+    }
+    // https://gitlab.com/crdavis/numberdatecurrencyinternationalization/-/blob/master/app/src/main/java/com/example/numberdatecurrencyinternationalization/MainActivity.kt?ref_type=heads
+    val dateFormatter = DateFormat.getDateInstance(DateFormat.MEDIUM, locale)
+    val formattedDate = dateFormatter.format(dateToShow)
 
     Row(verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth()
@@ -94,11 +110,17 @@ fun BookRow(book: Book, navController: NavController, viewModel: BookViewModel) 
                 navController.navigate(NavRoutes.Table.route)
             }
         )
-        Text(text = "${book.lastAccessed}",
-            modifier = Modifier.padding(start = dimensionResource(R.dimen.none),
-                top = dimensionResource(R.dimen.none),
-                end = dimensionResource(R.dimen.padding_small),
-                bottom = dimensionResource(R.dimen.none))
-        )
+        Column {
+            Text(text = labelText, style = MaterialTheme.typography.labelLarge)
+            Text(
+                text = formattedDate,
+                modifier = Modifier.padding(
+                    start = dimensionResource(R.dimen.none),
+                    top = dimensionResource(R.dimen.none),
+                    end = dimensionResource(R.dimen.padding_small),
+                    bottom = dimensionResource(R.dimen.none)
+                )
+            )
+        }
     }
 }

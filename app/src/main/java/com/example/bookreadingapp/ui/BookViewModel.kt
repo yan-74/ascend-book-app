@@ -61,6 +61,11 @@ class BookViewModel @Inject constructor(
 
     fun selectBook(book: Book) {
         currentBook = book
+        viewModelScope.launch {
+            // changes lastAccessed to current date when a book is selected
+            val updatedBook = book.copy(lastAccessed = java.util.Date())
+            repository.updateBook(updatedBook) // update in db to reflect the change !
+        }
     }
 
     fun insertBook(book: Book) = viewModelScope.launch {
