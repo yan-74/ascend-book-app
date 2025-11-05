@@ -12,4 +12,8 @@ interface BookDao {
 
     @Query("SELECT * FROM books")
     fun getAllBooks(): Flow<List<Book>>
+
+    // https://developer.android.com/training/data-storage/room/accessing-data
+    @Query("SELECT * FROM books WHERE bookName = :bookName LIMIT 1")
+    suspend fun findBook(bookName: String): Book?
 }
