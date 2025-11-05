@@ -1,0 +1,90 @@
+package com.example.bookreadingapp.screens
+
+import com.example.bookreadingapp.R
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import com.example.bookreadingapp.ui.BookViewModel
+
+
+@Composable
+// https://developer.android.com/develop/ui/views/layout/immersive#kotlin
+fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
+    // https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary#LazyRow(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,kotlin.Function1)
+    val lazyListState = rememberLazyListState(
+        // makes it so that users start reading from the chapter chosen in the table of contents
+        initialFirstVisibleItemIndex = viewModel.currentChapterIndex
+    )
+    LazyRow(state = lazyListState,
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.secondary)) {
+
+        // https://developer.android.com/develop/ui/compose/lists
+        // displays each chapter in a horizontally scrollable list
+        itemsIndexed(viewModel.currentBook.chapters) { index, chapter ->
+            ChapterColumn(title = viewModel.currentBook.title,
+                chapterNum = index + 1,
+                chapterContent = chapter,
+                onClick = toggleSystemBars,
+                modifier = Modifier.fillParentMaxSize()
+            )
+        }
+    }
+}
+
+@Composable
+fun ChapterColumn(title: String, chapterNum: Int, chapterContent: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    // displays a single chapter page/column
+    Column(horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+            .padding(horizontal = dimensionResource(R.dimen.padding_small))
+            .verticalScroll(rememberScrollState())
+            .background(color = MaterialTheme.colorScheme.background)
+            // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
+            .clickable(onClick = onClick)
+    ) {
+        Text(text = title, // to change when actual parsing is done!
+            style = MaterialTheme.typography.displaySmall,
+            modifier = Modifier
+                .padding(
+                    top = dimensionResource(R.dimen.screen_top),
+                    bottom = dimensionResource(R.dimen.padding_medium)
+                )
+                .testTag("chapterTitle")
+        )
+        Text(text = stringResource(R.string.chapter_number, chapterNum),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier
+                .padding(bottom = dimensionResource(R.dimen.padding_large))
+                .testTag("chapterNumber")
+        )
+        Text(text = chapterContent, // also to be changed
+            style = MaterialTheme.typography.bodyLarge,
+            // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextAlign
+            textAlign = TextAlign.Justify,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = dimensionResource(R.dimen.padding_medium))
+                .testTag("chapterContent")
+        )
+    }
+}
+
