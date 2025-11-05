@@ -3,9 +3,13 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import androidx.room.TypeConverter
+import androidx.room.Index
 import java.util.Date
 
-@Entity(tableName = "books")
+@Entity(tableName = "books",
+    // https://developer.android.com/training/data-storage/room/defining-data
+    indices = [Index(value = ["bookName"],
+        unique = true)]) // prevents a table from having two rows that contain the same set of values
 data class Book (
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "bookId")
