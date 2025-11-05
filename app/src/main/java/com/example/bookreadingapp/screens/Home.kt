@@ -75,6 +75,9 @@ fun Home(navController: NavController, viewModel: BookViewModel) {
 
 @Composable
 fun BookRow(book: Book, navController: NavController, viewModel: BookViewModel) {
+    // https://kotlinlang.org/docs/keyword-reference.html#operators-and-special-symbols
+    val dateToShow = book.lastAccessed ?: book.dateAdded
+
     Row(verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth()
             .padding(vertical = dimensionResource(R.dimen.padding_small))

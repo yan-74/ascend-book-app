@@ -27,6 +27,9 @@ data class Book (
     @ColumnInfo(name = "lastAccessed")
     var lastAccessed: Date? = null,
 
+    @ColumnInfo(name = "dateAdded")
+    var dateAdded: Date = Date(),
+
     @ColumnInfo(name = "bookCoverPath")
     var bookCoverPath: String = ""
 
