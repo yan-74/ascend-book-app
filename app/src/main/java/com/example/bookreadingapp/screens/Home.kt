@@ -21,15 +21,15 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.dimensionResource
 import com.example.bookreadingapp.NavRoutes
+import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.ui.BookCover
-import com.example.bookreadingapp.ui.BookItem
 import com.example.bookreadingapp.ui.BookViewModel
-import com.example.bookreadingapp.ui.DownloadViewModel
 import com.example.bookreadingapp.ui.theme.shapes
 
+
 @Composable
-fun Home(navController: NavController, viewModel: BookViewModel, downloadViewModel: DownloadViewModel) {
-    val downloadedBooks = downloadViewModel.books.collectAsState().value
+fun Home(navController: NavController, viewModel: BookViewModel) {
+    val downloadedBooks = viewModel.allBooks.collectAsState().value
 
     Column(modifier = Modifier.fillMaxSize()
             .padding(dimensionResource(R.dimen.padding_medium))
@@ -63,7 +63,7 @@ fun Home(navController: NavController, viewModel: BookViewModel, downloadViewMod
 }
 
 @Composable
-fun BookRow(book: BookItem, navController: NavController, viewModel: BookViewModel) {
+fun BookRow(book: Book, navController: NavController, viewModel: BookViewModel) {
     Row(verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth()
             .padding(vertical = dimensionResource(R.dimen.padding_small))
@@ -73,13 +73,13 @@ fun BookRow(book: BookItem, navController: NavController, viewModel: BookViewMod
                 shape = shapes.medium
             )
     ) {
-        BookCover(coverPath = book.bookCover,
+        BookCover(coverPath = book.bookCoverPath,
             modifier = Modifier.clickable {
-                viewModel.changeCurrentBook(book)
+                viewModel.selectBook(book)
                 navController.navigate(NavRoutes.Table.route)
             }
         )
-        Text(text = "${stringResource(R.string.last_accessed)} ${10 / 14 / 2025}",
+        Text(text = "${book.lastAccessed}",
             modifier = Modifier.padding(start = dimensionResource(R.dimen.none),
                 top = dimensionResource(R.dimen.none),
                 end = dimensionResource(R.dimen.padding_small),

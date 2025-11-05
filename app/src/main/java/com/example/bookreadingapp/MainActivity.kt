@@ -56,8 +56,10 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.example.bookreadingapp.data.repository.FileRepository
 import com.example.bookreadingapp.ui.DownloadViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
-
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     //boolean variable that determines if bars should show or disappear
@@ -104,24 +106,10 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeClass, toggleSystemBars: () -> Unit, barsVisible: Boolean) {
     val navController = rememberNavController()
-    val factory = viewModelFactory { initializer { BookViewModel() } }
-    val bookViewModel: BookViewModel = viewModel(factory = factory)
+    val bookViewModel: BookViewModel = hiltViewModel()
+    val downloadViewModel: DownloadViewModel = hiltViewModel()
 
-    val downloadViewModel : DownloadViewModel = viewModel(
-        factory = viewModelFactory {
-            initializer{
-                val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as BookReadingApp
-                val repository = app.container.bookRepository
-                DownloadViewModel(repository)
-            }
-        }
-    )
-//    val directoryContents by downloadViewModel.directoryContents.collectAsState()
-
-    //val fs = FileRepository(LocalContext.current)
-    //fs.createFile("books", stringResource(R.string.animals)+"_file")
-    //fs.createFile("books", stringResource(R.string.jekyll)+"_file")
-    //fs.createFile("books", stringResource(R.string.franky)+"_file")
+    //val directoryContents by downloadViewModel.directoryContents.collectAsState()
 
     //put strings in variables since can't use stringResource inside LaunchedEffeect
     val citiesUrl = stringResource(R.string.cities)
@@ -303,7 +291,7 @@ fun NavigationHost(
         modifier = modifier
     ) {
         composable(NavRoutes.Home.route) {
-            Home(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel)
+            Home(navController = navController, viewModel = viewModel)
         }
         composable(NavRoutes.Download.route) {
             Download(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel)

@@ -1,8 +1,10 @@
 package com.example.bookreadingapp.data.utils
 
+import com.example.bookreadingapp.data.Book
+import com.example.bookreadingapp.data.Chapter
+import com.example.bookreadingapp.data.ParsedBook
 import android.util.Log
 import com.example.bookreadingapp.data.repository.FileRepository
-import com.example.bookreadingapp.ui.BookItem
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 import java.io.File
@@ -11,7 +13,7 @@ import java.util.Date
 
 // in the end it won't depend on the bookitem but the database insert method
 object ParseUtils {
-    fun parseFile(repo: FileRepository, filePath: File, url: String): BookItem{
+    fun parseFile(repo: FileRepository, filePath: File, url: String): ParsedBook{
         val document = Jsoup.parse(filePath, "UTF-8");
         val title = document.selectFirst("meta[name=\"dc.title\"]")!!.attr("content")
         val author = document.selectFirst("meta[name=\"dc.creator\"]")!!.attr("content")
@@ -94,6 +96,22 @@ object ParseUtils {
 
         val coverImage = repo.findBookCover(filePath.parentFile)
 
-        return BookItem(title, author, url, Date(), coverImage?.absolutePath.toString(), chapterTitles, chapterPaths);
+        val book = Book(
+            bookName = title,
+            authorName = author,
+            url = url,
+            lastAccessed = Date(),
+            bookCoverPath = coverImage?.absolutePath.toString()
+        )
+
+        val bookChapters = chapterTitles.mapIndexed{ index, chapterTitle ->
+            Chapter(
+                //placeholder
+                bookId = 0,
+                chapterPath = chapterPaths.getOrNull(index).orEmpty(),
+                chapterTitle = chapterTitle
+            )
+        }
+        return ParsedBook(book, bookChapters)
     }
 }
