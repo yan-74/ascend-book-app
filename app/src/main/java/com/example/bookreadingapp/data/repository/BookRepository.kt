@@ -14,8 +14,8 @@ class BookRepository @Inject constructor(
 //    private val parser: ParseUtils,
     private val dbRepo: IBookDbRepository
     //take in database
-) {
-    suspend fun downloadAndSaveBook(url: String) {
+) : IBookRepository {
+    override suspend fun downloadAndSaveBook(url: String) {
         val bookName = url.substringAfterLast("/").substringBefore("-h.zip")
         val directoryName = "DownloadedFiles/$bookName"
         val fileName = "$bookName.zip"

@@ -18,7 +18,7 @@ android {
         versionCode = 1
         versionName = "1.0"
 
-        testInstrumentationRunner = "com.example.android.dagger.HiltTestRunner"
+        testInstrumentationRunner = "com.example.bookreadingapp.HiltTestRunner"
     }
 
     ksp {
@@ -59,7 +59,7 @@ dependencies {
     kapt("com.google.dagger:hilt-android-compiler:2.54")
 
     androidTestImplementation("com.google.dagger:hilt-android-testing:2.54")
-    kaptAndroidTest("com.google.dagger:hilt-compiler:2.54")
+    kaptAndroidTest("com.google.dagger:hilt-android-compiler:2.54")
 
     implementation("androidx.compose.ui:ui-text-google-fonts:1.9.3")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")

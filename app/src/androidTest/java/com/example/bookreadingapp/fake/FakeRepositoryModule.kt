@@ -4,7 +4,7 @@ import com.example.bookreadingapp.data.repository.BookDbRepository
 import com.example.bookreadingapp.data.repository.IBookDbRepository
 import com.example.bookreadingapp.data.repository.IBookRepository
 import com.example.bookreadingapp.di.DatabaseModule
-import com.example.bookreadingapp.di.RepositoryModule
+import com.example.bookreadingapp.di.BookRepositoryModule
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -17,18 +17,12 @@ import javax.inject.Singleton
 @Module
 @TestInstallIn(
     components = [SingletonComponent::class],
-    replaces = [DatabaseModule::class]
+    replaces = [DatabaseModule::class, BookRepositoryModule::class]
 )
-abstract class FakeRepositoryModule {
-    @Binds
-    @Singleton
-    abstract fun bindFakeBookDbRepository(
-        fakeRepo: FakeBookDbRepository
-    ) : IBookDbRepository
+object FakeRepositoryModule {
+    @Provides
+    fun bindFakeBookDbRepository() : IBookDbRepository = FakeBookDbRepository()
 
-    @Binds
-    @Singleton
-    abstract fun bindFakeRepository(
-        fakeRepo: FakeBookRepository
-    ) : IBookRepository
+    @Provides
+    fun bindFakeBookRepository(db: IBookDbRepository) : IBookRepository = FakeBookRepository(db)
 }

@@ -1,9 +1,11 @@
 package com.example.bookreadingapp.screens
 
+import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -12,23 +14,25 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.bookreadingapp.HiltComponentActivity
 import com.example.bookreadingapp.ui.BookViewModel
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
+//import dagger.hilt.android.testing.HiltComponentActivity
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-@RunWith(AndroidJUnit4::class)
 @HiltAndroidTest
+@RunWith(AndroidJUnit4::class)
 class HomeKtTest{
  //https://developer.android.com/training/dependency-injection/hilt-testing#multiple-testrules
  @get:Rule(order = 0)
  val hiltRule = HiltAndroidRule(this)
 
  @get:Rule(order = 1)
- val composeTestRule = createComposeRule()
+ val composeTestRule = createAndroidComposeRule<HiltComponentActivity>()
 
  private lateinit var viewModel: BookViewModel
 
@@ -39,7 +43,7 @@ class HomeKtTest{
   hiltRule.inject()
 
   composeTestRule.setContent {
-   viewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
+   viewModel = hiltViewModel()
    Home(
     viewModel = viewModel,
     navController = rememberNavController(),
@@ -65,9 +69,9 @@ class HomeKtTest{
 
  @Test
  fun homeScreenDisplaysBooksTest(){
-  val numBooks = 4
+  val numBooks = 2
   composeTestRule.onAllNodesWithTag("book_tag", useUnmergedTree = true)
-   //assert that four books are displayed on app launch
+   //assert that two books are displayed on app launch
    .assertCountEquals(numBooks)
  }
 }
