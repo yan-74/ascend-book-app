@@ -1,7 +1,6 @@
 package com.example.bookreadingapp.data.repository
 
 import android.util.Log
-import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.data.utils.ParseUtils
 import javax.inject.Inject
 
@@ -11,11 +10,12 @@ class BookRepository @Inject constructor(
     private val dbRepo: BookDbRepository
     //take in database
 ) {
-    suspend fun downloadAndSaveBook(url: String) {
+    suspend fun downloadAndSaveBook(url: String, showProgress: (String) -> Unit = {}) {
         val bookName = url.substringAfterLast("/").substringBefore("-h.zip")
+        showProgress("Downloading $bookName..!")
+
         val directoryName = "DownloadedFiles/$bookName"
         val fileName = "$bookName.zip"
-
         val file = fileRepo.createFile(directoryName, fileName)
         if (!fileRepo.downloadFile(url, file)) {
             Log.e("BookRepository", "Failed to download ${file.name}")
@@ -23,15 +23,19 @@ class BookRepository @Inject constructor(
         }
         Log.d("BookRepository", "Downloaded $bookName to ${file.absolutePath}");
 
+        showProgress("Unzipping $bookName..")
         val unzipFolder = file.parentFile
         if (!fileRepo.unzipFile(file, unzipFolder)){
             Log.e("BookRepository", "Failed to unzip ${file.name}");
             return
         }
         Log.d("BookRepository", "Unzipped ${file.name} to ${unzipFolder!!.absolutePath}")
+        showProgress("Unzipped ${file.name} to ${unzipFolder.absolutePath}")
 
         val mainHtml = unzipFolder.listFiles()
             ?.firstOrNull { it.name.endsWith(".html") } ?: return
+
+        showProgress("Parsing $bookName..")
         val parsed = ParseUtils.parseFile(fileRepo, mainHtml, url)
         Log.d("BookRepository", "Finished Parsing ${parsed.book.bookName}")
 
@@ -42,9 +46,14 @@ class BookRepository @Inject constructor(
             return
         }
         Log.d("BookRepository", "Inserted Book with id: $bookId")
+        showProgress("Inserted Book with id: $bookId")
+
+        showProgress("Populating database for $bookName...")
         parsed.chapters.forEach{ chapter ->
             dbRepo.insertChapter(chapter.copy(bookId = bookId.toInt()))
         }
         Log.d("BookRepository", "Inserted ${parsed.chapters.size} chapters for $bookName")
+
+        showProgress("Downloading $bookName is complete!! :)")
     }
 }

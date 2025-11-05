@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.data.Chapter
 import com.example.bookreadingapp.data.repository.BookDbRepository
+import com.example.bookreadingapp.data.repository.BookRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
