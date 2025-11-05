@@ -23,8 +23,7 @@ class DownloadViewModel @Inject constructor(
     //private val _downloadState = MutableStateFlow<DownloadState>(DownloadState.Idle)
     //val downloadState = _downloadState.asStateFlow()
 
-    private val _progressMessage = MutableStateFlow("")
-    var progressMessage: StateFlow<String> = _progressMessage.asStateFlow()
+    var progressMessage = mutableStateOf("")
 
     var isDownloading = mutableStateOf(false)
         private set
@@ -35,7 +34,7 @@ class DownloadViewModel @Inject constructor(
             //change download state to loading
             isDownloading.value = true
             repository.downloadAndSaveBook(url) { message ->
-                _progressMessage.value = message // update state with progress
+                progressMessage.value = message // update state with progress
             }
             //change download state to success or error
             isDownloading.value = false

@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -14,17 +13,15 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
 import com.example.bookreadingapp.R
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.DownloadViewModel
 import androidx.compose.runtime.getValue
-import com.example.bookreadingapp.NavRoutes
 
 @Composable
-fun Download(navController: NavController, viewModel: BookViewModel, downloadViewModel: DownloadViewModel) {
+fun Download(viewModel: BookViewModel, downloadViewModel: DownloadViewModel) {
     val snackbarHostState = remember { SnackbarHostState() }
-    val message by downloadViewModel.progressMessage.collectAsState()
+    val message by downloadViewModel.progressMessage
     val isDownloading by downloadViewModel.isDownloading
 
     Scaffold( // https://developer.android.com/develop/ui/compose/components/snackbar

@@ -2,6 +2,8 @@ package com.example.bookreadingapp.data.repository
 
 import android.util.Log
 import com.example.bookreadingapp.data.utils.ParseUtils
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
 
 class BookRepository @Inject constructor(
@@ -25,7 +27,7 @@ class BookRepository @Inject constructor(
 
         showProgress("Unzipping $bookName..")
         val unzipFolder = file.parentFile
-        if (!fileRepo.unzipFile(file, unzipFolder)){
+        if (!fileRepo.unzipFile(file, unzipFolder)) {
             Log.e("BookRepository", "Failed to unzip ${file.name}");
             return
         }
@@ -49,7 +51,7 @@ class BookRepository @Inject constructor(
         showProgress("Inserted Book with id: $bookId")
 
         showProgress("Populating database for $bookName...")
-        parsed.chapters.forEach{ chapter ->
+        parsed.chapters.forEach { chapter ->
             dbRepo.insertChapter(chapter.copy(bookId = bookId.toInt()))
         }
         Log.d("BookRepository", "Inserted ${parsed.chapters.size} chapters for $bookName")

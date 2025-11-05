@@ -18,19 +18,11 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/*data class BookItem(
-    val title: String,
-    val author: String,
-    val url: String,
-    var LastAccessed: Date,
-    val bookCover: String,
-    val chapterTitles: List<String>,
-    val chapters: List<String>
-)*/
 
 @HiltViewModel
 class BookViewModel @Inject constructor(
-    private val repository: BookDbRepository
+    private val repository: BookDbRepository,
+    private val bookRepo: BookRepository
 ): ViewModel() {
     //expose latest list of all books
     private val _allBooks = MutableStateFlow<List<Book>>(emptyList())
@@ -47,12 +39,17 @@ class BookViewModel @Inject constructor(
         private set
 
     var currentChapterIndex by mutableIntStateOf(0)
+    private val _isLoading = MutableStateFlow(true)
+    val isLoading: StateFlow<Boolean> = _isLoading
 
     init{
         // Collect all products continuously so UI always updates
         viewModelScope.launch {
             repository.allBooks.collect { books ->
                 _allBooks.value = books
+                if (books.size >= 3) {
+                    _isLoading.value = false
+                }
             }
         }
     }
@@ -73,5 +70,11 @@ class BookViewModel @Inject constructor(
 
     fun onInputChange(newValue: String) {
         input = newValue
+    }
+
+    fun downloadBook(url: String, showProgress: (String) -> Unit = {}) {
+        viewModelScope.launch {
+            bookRepo.downloadAndSaveBook(url, showProgress)
+        }
     }
 }
