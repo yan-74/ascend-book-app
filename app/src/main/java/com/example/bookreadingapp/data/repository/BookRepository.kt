@@ -13,13 +13,6 @@ class BookRepository @Inject constructor(
 ) {
     suspend fun downloadAndSaveBook(url: String) {
         val bookName = url.substringAfterLast("/").substringBefore("-h.zip")
-
-        val existingBook = dbRepo.findBook(bookName)
-        if (existingBook != null) { // makes sure only one copy of a book can exist
-            Log.d("BookRepository", "Book $bookName already exists in the db!!")
-            return
-        }
-
         val directoryName = "DownloadedFiles/$bookName"
         val fileName = "$bookName.zip"
 
