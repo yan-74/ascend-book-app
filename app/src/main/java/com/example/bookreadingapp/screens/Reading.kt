@@ -4,6 +4,7 @@ import android.util.Log
 import com.example.bookreadingapp.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -64,7 +65,7 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
 fun ChapterColumn(title: String, chapterNum: Int, chapterPath: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     var chapterContent by remember { mutableStateOf("") }
     LaunchedEffect(chapterPath) { // week 10 slides
-        try {
+        try { // reads the chapter content
             // https://www.baeldung.com/kotlin/read-file
             chapterContent = File(chapterPath).readText(Charsets.UTF_8)
         } catch (e: IOException) {
@@ -74,6 +75,7 @@ fun ChapterColumn(title: String, chapterNum: Int, chapterPath: String, onClick: 
     }
     // displays a single chapter page/column
     Column(horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.SpaceEvenly,
         modifier = modifier
             .padding(horizontal = dimensionResource(R.dimen.padding_small))
             .verticalScroll(rememberScrollState())
