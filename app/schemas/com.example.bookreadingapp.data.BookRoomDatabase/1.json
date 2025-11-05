@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "d49bd1948ef6f6b8808b0ffd8de86d47",
+    "identityHash": "76c14a3a3f2073aaf17340ba081b37bb",
     "entities": [
       {
         "tableName": "books",
@@ -51,7 +51,17 @@
             "bookId"
           ]
         },
-        "indices": [],
+        "indices": [
+          {
+            "name": "index_books_bookName",
+            "unique": true,
+            "columnNames": [
+              "bookName"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_books_bookName` ON `${TABLE_NAME}` (`bookName`)"
+          }
+        ],
         "foreignKeys": []
       },
       {
@@ -108,7 +118,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd49bd1948ef6f6b8808b0ffd8de86d47')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '76c14a3a3f2073aaf17340ba081b37bb')"
     ]
   }
 }

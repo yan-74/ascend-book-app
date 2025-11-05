@@ -23,4 +23,8 @@ class BookDbRepository @Inject constructor(
     suspend fun insertChapter(newChapter: Chapter) {
         chapterDao.insertChapter(newChapter)
     }
+
+    suspend fun findBook(bookName: String): Book? {
+        return bookDao.findBook(bookName)
+    }
 }

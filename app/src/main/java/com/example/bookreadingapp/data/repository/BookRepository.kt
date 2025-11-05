@@ -19,14 +19,14 @@ class BookRepository @Inject constructor(
         val file = fileRepo.createFile(directoryName, fileName)
         if (!fileRepo.downloadFile(url, file)) {
             Log.e("BookRepository", "Failed to download ${file.name}")
-            return;
+            return
         }
         Log.d("BookRepository", "Downloaded $bookName to ${file.absolutePath}");
 
         val unzipFolder = file.parentFile
         if (!fileRepo.unzipFile(file, unzipFolder)){
             Log.e("BookRepository", "Failed to unzip ${file.name}");
-            return;
+            return
         }
         Log.d("BookRepository", "Unzipped ${file.name} to ${unzipFolder!!.absolutePath}")
 
@@ -36,6 +36,11 @@ class BookRepository @Inject constructor(
         Log.d("BookRepository", "Finished Parsing ${parsed.book.bookName}")
 
         val bookId = dbRepo.insertBook(parsed.book)
+        // https://developer.android.com/reference/androidx/room/OnConflictStrategy#IGNORE()
+        if (bookId.toInt() == -1) { // makes sure only one copy of a book can exist
+            Log.d("BookRepository", "Book already exists in the db!!")
+            return
+        }
         Log.d("BookRepository", "Inserted Book with id: $bookId")
         parsed.chapters.forEach{ chapter ->
             dbRepo.insertChapter(chapter.copy(bookId = bookId.toInt()))
