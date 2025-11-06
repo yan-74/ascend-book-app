@@ -15,6 +15,17 @@ object NavBarItems {
             title = "Downloads",
             image = Icons.Filled.Download,
             route = NavRoutes.Download.route
+        ),
+        BarItem(
+            title = "Chapters",
+            image = Icons.Filled.ViewHeadline,
+            route = NavRoutes.Table.route
+        ),
+        BarItem(
+            title = "Page",
+            image = Icons.Filled.Book,
+            route = NavRoutes.Reading.route
         )
+
     )
 }
