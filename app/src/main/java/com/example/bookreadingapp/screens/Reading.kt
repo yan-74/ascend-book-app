@@ -1,6 +1,6 @@
 package com.example.bookreadingapp.screens
 
-import android.annotation.SuppressLint
+
 import android.content.Context
 import android.util.Log
 import android.view.MotionEvent
