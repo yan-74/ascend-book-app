@@ -35,8 +35,11 @@ import java.io.File
 import java.io.IOException
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 
 @Composable
@@ -113,8 +116,10 @@ fun ChapterColumn(title: String, chapterNum: Int, chapterPath: String, onClick: 
 @Composable
 fun LocalHtmlWebView(chapterPath: String, onClick: () -> Unit) {
     val context = LocalContext.current
-    val html = remember(chapterPath) {
-        File(chapterPath).readText(Charsets.UTF_8)
+    val html by produceState(initialValue = "") {
+        value = withContext(Dispatchers.IO) {
+            File(chapterPath).readText(Charsets.UTF_8)
+        }
     }
 
     AndroidView(
