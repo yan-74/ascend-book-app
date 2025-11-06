@@ -1,20 +1,18 @@
 package com.example.bookreadingapp.data.repository
 
 import android.util.Log
-import com.example.bookreadingapp.data.utils.ParseUtils
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
+import com.example.bookreadingapp.data.utils.IParseUtils
 
+// interface to mock it during tests
 interface IBookRepository{
     suspend fun downloadAndSaveBook(url: String, showProgress: (String) -> Unit = {})
 }
 
 class BookRepository @Inject constructor(
-    private val fileRepo: FileRepository,
-//    private val parser: ParseUtils,
-    private val dbRepo: IBookDbRepository
-    //take in database
+    private val fileRepo: IFileRepository,
+    private val dbRepo: IBookDbRepository,
+    private val parseUtils: IParseUtils
 ) : IBookRepository {
     override suspend fun downloadAndSaveBook(url: String, showProgress: (String) -> Unit) {
         val bookName = url.substringAfterLast("/").substringBefore("-h.zip")
@@ -42,12 +40,11 @@ class BookRepository @Inject constructor(
             ?.firstOrNull { it.name.endsWith(".html") } ?: return
 
         showProgress("Parsing $bookName..")
-        val parsed = ParseUtils.parseFile(fileRepo, mainHtml, url)
+        val parsed = parseUtils.parseFile(fileRepo, mainHtml, url)
         Log.d("BookRepository", "Finished Parsing ${parsed.book.bookName}")
 
         val bookId = dbRepo.insertBook(parsed.book)
-        // https://developer.android.com/reference/androidx/room/OnConflictStrategy#IGNORE()
-        if (bookId.toInt() == -1) { // makes sure only one copy of a book can exist
+        if (bookId.toInt() == -1) {
             Log.d("BookRepository", "Book already exists in the db!!")
             return
         }
