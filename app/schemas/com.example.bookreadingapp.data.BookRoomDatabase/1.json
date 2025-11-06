@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "76c14a3a3f2073aaf17340ba081b37bb",
+    "identityHash": "64eed509c23f4550c2691a92ff756149",
     "entities": [
       {
         "tableName": "books",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`bookId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `bookName` TEXT NOT NULL, `authorName` TEXT NOT NULL, `url` TEXT NOT NULL, `lastAccessed` INTEGER, `bookCoverPath` TEXT NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`bookId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `bookName` TEXT NOT NULL, `authorName` TEXT NOT NULL, `url` TEXT NOT NULL, `lastAccessed` INTEGER, `dateAdded` INTEGER NOT NULL, `bookCoverPath` TEXT NOT NULL)",
         "fields": [
           {
             "fieldPath": "id",
@@ -39,6 +39,12 @@
             "notNull": false
           },
           {
+            "fieldPath": "dateAdded",
+            "columnName": "dateAdded",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
             "fieldPath": "bookCoverPath",
             "columnName": "bookCoverPath",
             "affinity": "TEXT",
@@ -66,7 +72,7 @@
       },
       {
         "tableName": "chapters",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`chapterId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `bookId` INTEGER NOT NULL, `chapterPath` TEXT NOT NULL, `chapterTitle` TEXT NOT NULL, FOREIGN KEY(`bookId`) REFERENCES `books`(`bookId`) ON UPDATE CASCADE ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`chapterId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `bookId` INTEGER NOT NULL, `chapterPath` TEXT NOT NULL, `chapterTitle` TEXT NOT NULL, `lastScrollPosition` INTEGER NOT NULL, FOREIGN KEY(`bookId`) REFERENCES `books`(`bookId`) ON UPDATE CASCADE ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "chapterId",
@@ -90,6 +96,12 @@
             "fieldPath": "chapterTitle",
             "columnName": "chapterTitle",
             "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastScrollPosition",
+            "columnName": "lastScrollPosition",
+            "affinity": "INTEGER",
             "notNull": true
           }
         ],
@@ -118,7 +130,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '76c14a3a3f2073aaf17340ba081b37bb')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '64eed509c23f4550c2691a92ff756149')"
     ]
   }
 }

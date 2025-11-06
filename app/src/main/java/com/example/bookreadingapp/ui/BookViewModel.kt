@@ -1,6 +1,5 @@
 package com.example.bookreadingapp.ui
 
-
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -9,8 +8,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.data.Chapter
-import com.example.bookreadingapp.data.repository.BookDbRepository
-import com.example.bookreadingapp.data.repository.BookRepository
 import com.example.bookreadingapp.data.repository.IBookDbRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -39,10 +36,13 @@ class BookViewModel @Inject constructor(
         private set
 
     var currentChapterIndex by mutableIntStateOf(0)
+
+    private val _chapterScrollPositions = mutableMapOf<String, Int>()
+
     private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading
 
-    init{
+    init {
         // Collect all products continuously so UI always updates
         viewModelScope.launch {
             repository.allBooks.collect { books ->
@@ -54,21 +54,34 @@ class BookViewModel @Inject constructor(
         }
     }
 
-    fun getChaptersForBook(bookId: Int) = viewModelScope.launch {
-        repository.getAllChapters(bookId).collect { chapters ->
-            _searchChapters.value = chapters
-        }
-    }
-
     fun selectBook(book: Book) {
         currentBook = book
-    }
-
-    fun insertBook(book: Book) = viewModelScope.launch {
-        repository.insertBook(book)
+        currentChapterIndex = 0
+        _searchChapters.value = emptyList()
+        viewModelScope.launch {
+            repository.getAllChapters(book.id).collect { chapters ->
+                _searchChapters.value = chapters
+            }
+            // changes lastAccessed to current date when a book is selected
+            val updatedBook = book.copy(lastAccessed = java.util.Date())
+            repository.updateBook(updatedBook) // update in db to reflect the change !
+        }
     }
 
     fun onInputChange(newValue: String) {
         input = newValue
     }
+
+    fun getChapterScroll(chapterPath: String): Int {
+        return _chapterScrollPositions[chapterPath] ?: 0
+    }
+
+    fun saveChapterScroll(chapterPath: String, scroll: Int) {
+        _chapterScrollPositions[chapterPath] = scroll
+    }
+
+    fun selectChapter(index: Int) {
+        currentChapterIndex = index
+    }
+
 }

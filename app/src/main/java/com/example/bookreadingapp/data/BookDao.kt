@@ -4,6 +4,7 @@ import androidx.room.Insert
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 import androidx.room.OnConflictStrategy
+import androidx.room.Update
 
 @Dao
 interface BookDao {
@@ -19,4 +20,7 @@ interface BookDao {
     // https://developer.android.com/training/data-storage/room/accessing-data
     @Query("SELECT * FROM books WHERE bookName = :bookName LIMIT 1")
     suspend fun findBook(bookName: String): Book?
+
+    @Update
+    suspend fun updateBook(book: Book)
 }
