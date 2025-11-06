@@ -12,8 +12,8 @@ object NavBarItems {
             route = NavRoutes.Home.route
         ),
         BarItem(
-            title = "Downloads",
-            image = Icons.Filled.Download,
+            title = "Add Book",
+            image = Icons.Filled.Add,
             route = NavRoutes.Download.route
         ),
         BarItem(
