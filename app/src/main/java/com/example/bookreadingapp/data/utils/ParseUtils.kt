@@ -5,15 +5,21 @@ import com.example.bookreadingapp.data.Chapter
 import com.example.bookreadingapp.data.ParsedBook
 import android.util.Log
 import com.example.bookreadingapp.data.repository.FileRepository
+import com.example.bookreadingapp.data.repository.IFileRepository
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 import java.io.File
 import java.io.IOException
 import java.util.Date
+import javax.inject.Inject
 
-// in the end it won't depend on the bookitem but the database insert method
-object ParseUtils {
-    fun parseFile(repo: FileRepository, filePath: File, url: String): ParsedBook{
+// interface to mock it during tests
+interface IParseUtils {
+    fun parseFile(repo: IFileRepository, filePath: File, url: String): ParsedBook
+}
+
+class ParseUtils @Inject constructor() : IParseUtils {
+    override fun parseFile(repo: IFileRepository, filePath: File, url: String): ParsedBook {
         val document = Jsoup.parse(filePath, "UTF-8");
         val title = document.selectFirst("meta[name=\"dc.title\"]")!!.attr("content")
         val author = document.selectFirst("meta[name=\"dc.creator\"]")!!.attr("content")
@@ -32,27 +38,20 @@ object ParseUtils {
                 var current: Element? = chapterStart
 
                 while (current != null) {
-                    // stop when we hit the next header
-                    // not the first one since that's the one we're parsing
-                    // this is because for some books
                     if (current != chapterStart && current.selectFirst("div h2") != null) break
                     contentElements.add(current)
                     current = current.nextElementSibling()
                 }
 
-                // build chapter's HTML
                 val chapterHtml = buildString {
                     for (el in contentElements) {
-                        // this is to remove the chapter title from its content, which is inside an h2
                         if (el.selectFirst("h2") != null) {
                             val copy = el.clone()
                             copy.select("h2").remove()
                             if (copy.text().isNotBlank() || copy.children().isNotEmpty()) {
-                                // append without the h2 if it still has something
                                 append(copy.outerHtml()).append("\n")
                             }
                         } else {
-                            // no header so it's safe to append directly
                             append(el.outerHtml()).append("\n")
                         }
                     }
@@ -61,7 +60,6 @@ object ParseUtils {
                 chapters.add(chapterHtml);
             }
         } else {
-            // fallback: maybe no headers found
             val bodyContent = document.body().html()
             chapters.add(bodyContent)
         }
@@ -71,7 +69,6 @@ object ParseUtils {
 
         if (chapterTitles.size != chapters.size) {
             Log.d("ParseUtils", "Chapter titles and chapter contents size mismatch!")
-            // can't return because its returning a bookitem but it should stop here.
         }
 
         for (i in chapters.indices) {
@@ -79,11 +76,9 @@ object ParseUtils {
             val content = chapters[i]
             val safeFileName = chapterTitle + ".html"
 
-            // create file in the specified directory
             val file = repo.createFile(filePath.parentFile.absolutePath, safeFileName, true)
             chapterPaths.add(file.absolutePath)
 
-            // write HTML content to the file
             try {
                 file.outputStream().use { output ->
                     output.write(content.toByteArray(Charsets.UTF_8))
@@ -107,7 +102,6 @@ object ParseUtils {
 
         val bookChapters = chapterTitles.mapIndexed{ index, chapterTitle ->
             Chapter(
-                //placeholder
                 bookId = 0,
                 chapterPath = chapterPaths.getOrNull(index).orEmpty(),
                 chapterTitle = chapterTitle
