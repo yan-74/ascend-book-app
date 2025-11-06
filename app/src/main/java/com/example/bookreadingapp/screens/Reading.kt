@@ -1,6 +1,7 @@
 package com.example.bookreadingapp.screens
 
 import android.util.Log
+import android.view.MotionEvent
 import com.example.bookreadingapp.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -32,6 +33,10 @@ import androidx.compose.ui.res.stringResource
 import com.example.bookreadingapp.ui.BookViewModel
 import java.io.File
 import java.io.IOException
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.viewinterop.AndroidView
 
 
 @Composable
@@ -63,16 +68,16 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit ) {
 
 @Composable
 fun ChapterColumn(title: String, chapterNum: Int, chapterPath: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    var chapterContent by remember { mutableStateOf("") }
-    LaunchedEffect(chapterPath) { // week 10 slides
-        try { // reads the chapter content
-            // https://www.baeldung.com/kotlin/read-file
-            chapterContent = File(chapterPath).readText(Charsets.UTF_8)
-        } catch (e: IOException) {
-            Log.e("ReadingScreen", "Failed to read content from $chapterPath", e)
-            chapterContent = "Error loading content :("
-        }
-    }
+//    var chapterContent by remember { mutableStateOf("") }
+//    LaunchedEffect(chapterPath) { // week 10 slides
+//        try { // reads the chapter content
+//            // https://www.baeldung.com/kotlin/read-file
+//            chapterContent = File(chapterPath).readText(Charsets.UTF_8)
+//        } catch (e: IOException) {
+//            Log.e("ReadingScreen", "Failed to read content from $chapterPath", e)
+//            chapterContent = "Error loading content :("
+//        }
+//    }
     // displays a single chapter page/column
     Column(horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceEvenly,
@@ -83,28 +88,63 @@ fun ChapterColumn(title: String, chapterNum: Int, chapterPath: String, onClick: 
             // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
             .clickable(onClick = onClick)
     ) {
-        Text(text = title,
+        Text(
+            text = title,
             style = MaterialTheme.typography.displaySmall,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(
-                    top = dimensionResource(R.dimen.screen_top),
-                    bottom = dimensionResource(R.dimen.padding_medium)
+                top = dimensionResource(R.dimen.screen_top),
+                bottom = dimensionResource(R.dimen.padding_medium)
             )
                 .testTag("chapterTitle")
         )
-        Text(text = stringResource(R.string.page_number, chapterNum),
+        Text(
+            text = stringResource(R.string.page_number, chapterNum),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
                 .testTag("chapterNumber")
         )
-        Text(text = chapterContent,
-            style = MaterialTheme.typography.bodyLarge,
-            // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextAlign
-            textAlign = TextAlign.Justify,
-            modifier = Modifier.fillMaxWidth()
-                .padding(horizontal = dimensionResource(R.dimen.padding_medium))
-                .testTag("chapterContent")
-        )
+        LocalHtmlWebView(chapterPath, onClick)
+
     }
+
 }
 
+@Composable
+fun LocalHtmlWebView(chapterPath: String, onClick: () -> Unit) {
+    val context = LocalContext.current
+    val html = remember(chapterPath) {
+        File(chapterPath).readText(Charsets.UTF_8)
+    }
+
+    AndroidView(
+        factory = { _ ->
+            WebView(context).apply {
+                settings.allowFileAccess = true
+                settings.allowContentAccess = true
+                settings.allowFileAccessFromFileURLs = true
+                settings.allowUniversalAccessFromFileURLs = true
+                webViewClient = WebViewClient()
+                settings.javaScriptEnabled = true
+                val baseUrl = "file://${File(chapterPath).parent}/"
+                Log.d("WebViewBaseURL", baseUrl)
+                loadDataWithBaseURL(
+                    baseUrl, // base URL for relative links
+                    html,
+                    "text/html",
+                    "utf-8",
+                    null
+                )
+                onClick?.let { click ->
+                    setOnTouchListener { v, event ->
+                        if (event.action == MotionEvent.ACTION_UP) {
+                            v.performClick()
+                            click()
+                        }
+                        false // allow normal WebView behavior too
+                    }
+                }
+            }
+        }
+    )
+}
