@@ -61,6 +61,10 @@ dependencies {
     androidTestImplementation("com.google.dagger:hilt-android-testing:2.54")
     kaptAndroidTest("com.google.dagger:hilt-android-compiler:2.54")
 
+    // Room DB Testing
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
+    androidTestImplementation("androidx.test.ext:junit:1.1.5")
+
     implementation("androidx.compose.ui:ui-text-google-fonts:1.9.3")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")
     implementation ("androidx.navigation:navigation-compose:2.9.4")

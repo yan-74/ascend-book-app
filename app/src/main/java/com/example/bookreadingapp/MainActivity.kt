@@ -58,6 +58,8 @@ import com.example.bookreadingapp.ui.DownloadViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import android.content.Context
+import android.util.Log
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -111,17 +113,26 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
 
     //val directoryContents by downloadViewModel.directoryContents.collectAsState()
 
-    //put strings in variables since can't use stringResource inside LaunchedEffeect
-    val citiesUrl = stringResource(R.string.cities)
-    val jekyllUrl = stringResource(R.string.jekyll)
-    val frankyUrl = stringResource(R.string.franky)
-    val carltonUrl = stringResource(R.string.carlton)
-    //download three initial books to display
-    LaunchedEffect(Unit) {
-        downloadViewModel.setupDownload(citiesUrl)
-        downloadViewModel.setupDownload(jekyllUrl)
-        downloadViewModel.setupDownload(frankyUrl)
-        downloadViewModel.setupDownload(carltonUrl)
+    //https://developer.android.com/reference/android/content/SharedPreferences
+    val sharedPrefs = LocalContext.current.getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
+    val isFirstLaunch = remember {
+        sharedPrefs.getBoolean("is_first_launch", true)
+    }
+
+    if (isFirstLaunch) {
+        //put strings in variables since can't use stringResource inside LaunchedEffect
+        val citiesUrl = stringResource(R.string.cities)
+        val jekyllUrl = stringResource(R.string.jekyll)
+        val frankyUrl = stringResource(R.string.franky)
+        Log.d("MainScreen", "Firstlaunch Triggered")
+        //download three initial books to display
+        LaunchedEffect(Unit) {
+            downloadViewModel.setupDownload(citiesUrl)
+            downloadViewModel.setupDownload(jekyllUrl)
+            downloadViewModel.setupDownload(frankyUrl)
+            // Mark first launch as done
+            sharedPrefs.edit().putBoolean("is_first_launch", false).apply()
+        }
     }
 
     Scaffold(
