@@ -12,8 +12,8 @@ import java.io.IOException
 
 class FileRepository(private val context: Context) {
 
-    fun createFile(directoryName: String, fileName: String): File {
-        val downloadFolder = File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), directoryName)
+    fun createFile(directoryName: String, fileName: String, absolute: Boolean = false): File {
+        val downloadFolder = if (!absolute) File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), directoryName) else File(directoryName)
         if (!downloadFolder.exists()) downloadFolder.mkdirs()
         Log.d( "FolderTest", "${downloadFolder.exists()}")
         return File(downloadFolder, fileName)

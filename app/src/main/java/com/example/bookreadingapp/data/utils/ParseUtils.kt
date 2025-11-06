@@ -80,7 +80,7 @@ object ParseUtils {
             val safeFileName = chapterTitle + ".html"
 
             // create file in the specified directory
-            val file = repo.createFile(title, safeFileName)
+            val file = repo.createFile(filePath.parentFile.absolutePath, safeFileName, true)
             chapterPaths.add(file.absolutePath)
 
             // write HTML content to the file
@@ -93,6 +93,7 @@ object ParseUtils {
                 Log.d("ParseUtils", "Error writing chapter '${chapterTitle}'", e)
             }
         }
+        Log.d("ParseUtils", "${filePath.parentFile.listFiles().map { it.absolutePath }}")
 
         val coverImage = repo.findBookCover(filePath.parentFile)
 
