@@ -50,6 +50,23 @@ class BookDaoTest {
         assertEquals(allBooks[0], book1)
     }
 
+    @Test
+    @Throws(Exception::class)
+    fun daoGetAllBooks_returnsAllBooksFromDb() = runBlocking {
+        addTwoBooksToDb()
+        val allBooks = bookDao.getAllBooks().first()
+        assertEquals(allBooks[0], book1)
+        assertEquals(allBooks[1], book2)
+    }
+
+    @Test
+    @Throws(Exception::class)
+    fun daoFindBook_findsBookWhereBookNameFromDb() = runBlocking {
+        addTwoBooksToDb()
+        val foundBook = bookDao.findBook("title2")
+        assertEquals(foundBook, book2)
+    }
+
     private suspend fun addOneBookToDb(){
         bookDao.insertBook(book1)
     }
