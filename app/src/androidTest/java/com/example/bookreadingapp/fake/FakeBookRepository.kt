@@ -8,7 +8,7 @@ import javax.inject.Inject
 class FakeBookRepository @Inject constructor(
     private val dbRepo: IBookDbRepository
 ) : IBookRepository{
-    override suspend fun downloadAndSaveBook(url: String) {
+    override suspend fun downloadAndSaveBook(url: String, showProgress: (String) -> Unit) {
         //insert fake book so viewmodel doesnt complain
         dbRepo.insertBook(Book(id = 2, bookName = "downloaded_book", authorName = "author", lastAccessed = null, bookCoverPath = ""))
     }

@@ -33,7 +33,7 @@ class DownloadScreenTest {
         composeTestRule.setContent {
             bookViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
             downloadViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
-            Download(navController = androidx.navigation.compose.rememberNavController(), viewModel = bookViewModel, downloadViewModel = downloadViewModel)
+            Download(viewModel = bookViewModel, downloadViewModel = downloadViewModel)
         }
     }
 

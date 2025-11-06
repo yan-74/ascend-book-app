@@ -17,11 +17,13 @@ import javax.inject.Singleton
 @Module
 @TestInstallIn(
     components = [SingletonComponent::class],
-    replaces = [DatabaseModule::class, BookRepositoryModule::class]
+    //replaces = [DatabaseModule::class, BookRepositoryModule::class]
+    replaces = [BookRepositoryModule::class]
+
 )
 object FakeRepositoryModule {
-    @Provides
-    fun bindFakeBookDbRepository() : IBookDbRepository = FakeBookDbRepository()
+    //@Provides
+    //fun bindFakeBookDbRepository() : IBookDbRepository = FakeBookDbRepository()
 
     @Provides
     fun bindFakeBookRepository(db: IBookDbRepository) : IBookRepository = FakeBookRepository(db)
