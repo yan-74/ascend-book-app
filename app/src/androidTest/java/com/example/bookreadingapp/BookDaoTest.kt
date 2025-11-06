@@ -15,6 +15,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.IOException
+import java.util.Date
 
 //code taken from: https://developer.android.com/codelabs/basic-android-kotlin-compose-update-data-room#4
 
@@ -22,8 +23,8 @@ import java.io.IOException
 class BookDaoTest {
     private lateinit var bookDao: BookDao
     private lateinit var bookRoomDatabase: BookRoomDatabase
-    private val book1 = Book(1, "title1", "author1", "url1", null, "path1")
-    private val book2 = Book(2, "title2", "author2", "url2", null, "path2")
+    private val book1 = Book(1, "title1", "author1", "url1", null, Date(), "path1")
+    private val book2 = Book(2, "title2", "author2", "url2", null, Date(), "path2")
 
     @Before
     fun createDb(){
