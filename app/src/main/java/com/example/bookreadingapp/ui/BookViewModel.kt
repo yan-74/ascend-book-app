@@ -11,6 +11,7 @@ import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.data.Chapter
 import com.example.bookreadingapp.data.repository.BookDbRepository
 import com.example.bookreadingapp.data.repository.BookRepository
+import com.example.bookreadingapp.data.repository.IBookDbRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,7 +22,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class BookViewModel @Inject constructor(
-    private val repository: BookDbRepository
+    private val repository: IBookDbRepository
 ): ViewModel() {
     //expose latest list of all books
     private val _allBooks = MutableStateFlow<List<Book>>(emptyList())
