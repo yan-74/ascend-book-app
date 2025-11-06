@@ -1,7 +1,5 @@
 package com.example.bookreadingapp.ui
 
-
-import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -10,8 +8,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.data.Chapter
-import com.example.bookreadingapp.data.repository.BookDbRepository
-import com.example.bookreadingapp.data.repository.BookRepository
 import com.example.bookreadingapp.data.repository.IBookDbRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
