@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "bd551f22acdb4af8ace14cfd2b5f5109",
+    "identityHash": "64eed509c23f4550c2691a92ff756149",
     "entities": [
       {
         "tableName": "books",
@@ -72,7 +72,7 @@
       },
       {
         "tableName": "chapters",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`chapterId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `bookId` INTEGER NOT NULL, `chapterPath` TEXT NOT NULL, `chapterTitle` TEXT NOT NULL, FOREIGN KEY(`bookId`) REFERENCES `books`(`bookId`) ON UPDATE CASCADE ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`chapterId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `bookId` INTEGER NOT NULL, `chapterPath` TEXT NOT NULL, `chapterTitle` TEXT NOT NULL, `lastScrollPosition` INTEGER NOT NULL, FOREIGN KEY(`bookId`) REFERENCES `books`(`bookId`) ON UPDATE CASCADE ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "chapterId",
@@ -96,6 +96,12 @@
             "fieldPath": "chapterTitle",
             "columnName": "chapterTitle",
             "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastScrollPosition",
+            "columnName": "lastScrollPosition",
+            "affinity": "INTEGER",
             "notNull": true
           }
         ],
@@ -124,7 +130,7 @@
     "views": [],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'bd551f22acdb4af8ace14cfd2b5f5109')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '64eed509c23f4550c2691a92ff756149')"
     ]
   }
 }

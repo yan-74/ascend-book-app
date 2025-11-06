@@ -29,13 +29,8 @@ data class Chapter (
     var chapterPath: String = "",
 
     @ColumnInfo(name = "chapterTitle")
-    var chapterTitle: String = ""
+    var chapterTitle: String = "",
 
-    /*constructor()
-
-    constructor(bookId: Int, chapterPath: String, chapterTitle: String) {
-        this.bookId = bookId
-        this.chapterPath = chapterPath
-        this.chapterTitle = chapterTitle
-    }*/
+    @ColumnInfo(name = "lastScrollPosition")
+    var lastScrollPosition: Int = 0
 )

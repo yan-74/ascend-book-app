@@ -13,6 +13,7 @@ interface IBookDbRepository{
     suspend fun insertChapter(newChapter: Chapter)
     suspend fun findBook(bookName: String): Book?
     suspend fun updateBook(book: Book)
+    suspend fun updateChapter(chapter: Chapter)
 }
 
 class BookDbRepository @Inject constructor(
@@ -30,7 +31,7 @@ class BookDbRepository @Inject constructor(
     }
 
     override suspend fun insertChapter(newChapter: Chapter) {
-        chapterDao.insertChapter(newChapter)
+        return chapterDao.insertChapter(newChapter)
     }
 
     override suspend fun findBook(bookName: String): Book? {
@@ -39,5 +40,9 @@ class BookDbRepository @Inject constructor(
 
     override suspend fun updateBook(book: Book) {
         return bookDao.updateBook(book)
+    }
+
+    override suspend fun updateChapter(chapter: Chapter) {
+        return chapterDao.updateChapter(chapter)
     }
 }

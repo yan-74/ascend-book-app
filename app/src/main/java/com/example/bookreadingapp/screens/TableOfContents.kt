@@ -19,6 +19,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.dimensionResource
@@ -30,12 +31,15 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.bookreadingapp.NavRoutes
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.theme.BookReadingAppTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 
 @Composable
 fun TableOfContents(navController: NavController, viewModel: BookViewModel, toggleSystemBars: () -> Unit) {
-    //get current book from viewmodel to display chapters from
-    val book = viewModel.currentBook
-    val chapters = viewModel.searchChapters.collectAsState(emptyList())
+    val chapters by viewModel.searchChapters.collectAsState(emptyList())
+
     Column(modifier = Modifier.fillMaxSize()
             .padding(dimensionResource(R.dimen.padding_medium))
             .verticalScroll(rememberScrollState())
@@ -54,15 +58,13 @@ fun TableOfContents(navController: NavController, viewModel: BookViewModel, togg
                 fontWeight = FontWeight.ExtraBold
             )
         )
-        if (book != null && chapters.value.isEmpty()) { // fetches chapters when a book is selected and no chapters are loaded
-            viewModel.getChaptersForBook(book.id)
-        }
         //callback function that navigates to reading screen on chapter click
-        ChapterList(chapterTitles = chapters.value.map { it.chapterTitle },
-                onChapterClick = { chapterIndex ->
-                viewModel.currentChapterIndex = chapterIndex
-                navController.navigate(NavRoutes.Reading.route)
-        })
+        ChapterList(chapterTitles = chapters.map { it.chapterTitle }) { chapterIndex ->
+            // Save the selected chapter in ViewModel
+            viewModel.selectChapter(chapterIndex)
+            // Navigate to ReadingScreen
+            navController.navigate(NavRoutes.Reading.route)
+        }
     }
 }
 
