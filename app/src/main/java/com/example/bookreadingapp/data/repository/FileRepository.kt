@@ -10,21 +10,31 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.IOException
 
-class FileRepository(private val context: Context) {
+// Inteface to mock it during test
+interface IFileRepository {
+    fun createFile(directoryName: String, fileName: String, absolute: Boolean = false): File
+    fun listDirectoryContents(directoryName: String): List<String>
+    fun downloadFile(url: String, file: File): Boolean
+    fun unzipFile(zipFile: File, outputDir: File): Boolean
+    fun deleteDirectoryContents(directoryName: String)
+    fun findBookCover(directory: File): File?
+}
 
-    fun createFile(directoryName: String, fileName: String, absolute: Boolean = false): File {
+open class FileRepository(private val context: Context) : IFileRepository {
+
+    override fun createFile(directoryName: String, fileName: String, absolute: Boolean): File {
         val downloadFolder = if (!absolute) File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), directoryName) else File(directoryName)
         if (!downloadFolder.exists()) downloadFolder.mkdirs()
         Log.d( "FolderTest", "${downloadFolder.exists()}")
         return File(downloadFolder, fileName)
     }
 
-    fun listDirectoryContents(directoryName: String): List<String> {
+    override fun listDirectoryContents(directoryName: String): List<String> {
         val downloadFolder = File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), directoryName)
         return downloadFolder.listFiles()?.map { it.name } ?: emptyList()
     }
 
-    fun downloadFile(url: String, file: File): Boolean {
+    override fun downloadFile(url: String, file: File): Boolean {
         return try {
             val client = OkHttpClient()
             val request = Request.Builder().url(url).build()
@@ -53,7 +63,7 @@ class FileRepository(private val context: Context) {
     }
 
     //UNZIP UTILS OBJECT TAKEN FROM: https://gist.github.com/NitinPraksash9911/dea21ec4b8ae7df068f8f891187b6d1e
-    fun unzipFile(zipFile: File, outputDir: File): Boolean{
+    override fun unzipFile(zipFile: File, outputDir: File): Boolean{
         return try{
             UnzipUtils.unzip(zipFile, outputDir.absolutePath)
             Log.d("UnzipTest", "Successfully unzipped ${zipFile.name} to ${outputDir.absolutePath}")
@@ -68,13 +78,13 @@ class FileRepository(private val context: Context) {
         }
     }
 
-    fun deleteDirectoryContents(directoryName: String) {
+    override fun deleteDirectoryContents(directoryName: String) {
         val downloadFolder = File(context.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS), directoryName)
         downloadFolder.listFiles()?.forEach { it.delete() }
     }
 
 
-    fun findBookCover(directory: File): File? {
+    override fun findBookCover(directory: File): File? {
         directory.listFiles()?.forEach { file ->
             // https://developer.android.com/reference/java/io/File
             if (file.isDirectory) {
