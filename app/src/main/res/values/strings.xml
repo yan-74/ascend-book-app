@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">BookReadingApp</string>
+    <string name="app_name">AscendBook</string>
 
     <string name="search_for_content">Search for content</string>
     <string name="intro">Your reading adventure starts here!</string>

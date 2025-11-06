@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">BookReadingApp</string>
+    <string name="app_name">AscendBook</string>
 
     <string name="search_for_content">Recherche de contenu</string>
     <string name="intro">Votre aventure de lecture commence ici!</string>
