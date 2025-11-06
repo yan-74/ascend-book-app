@@ -83,13 +83,10 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit) {
 
 @Composable
 fun ChapterColumn(chapter: Chapter, chapterNum: Int, chapterPath: String, onClick: () -> Unit, modifier: Modifier = Modifier, viewModel: BookViewModel) {
-    val verticalScrollState = rememberScrollState(viewModel.getChapterScroll(chapterPath))
-
     Column( // displays a single chapter page/column
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceEvenly,
         modifier = modifier.padding(horizontal = dimensionResource(R.dimen.padding_small))
-            .verticalScroll(verticalScrollState)
             .background(color = MaterialTheme.colorScheme.background)
             // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
             .clickable(onClick = onClick)
@@ -110,12 +107,12 @@ fun ChapterColumn(chapter: Chapter, chapterNum: Int, chapterPath: String, onClic
             modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
                 .testTag("chapterNumber")
         )
-        LocalHtmlWebView(chapterPath, onClick)
+        LocalHtmlWebView(chapterPath, onClick, viewModel)
     }
  }
 
 @Composable
-fun LocalHtmlWebView(chapterPath: String, onClick: () -> Unit) {
+fun LocalHtmlWebView(chapterPath: String, onClick: () -> Unit, viewModel: BookViewModel) {
     val context = LocalContext.current
     val html = remember(chapterPath) {
         File(chapterPath).readText(Charsets.UTF_8)
@@ -132,21 +129,40 @@ fun LocalHtmlWebView(chapterPath: String, onClick: () -> Unit) {
                 settings.javaScriptEnabled = true
                 val baseUrl = "file://${File(chapterPath).parent}/"
                 Log.d("WebViewBaseURL", baseUrl)
-                loadDataWithBaseURL(
-                    baseUrl, // base URL for relative links
-                    html,
-                    "text/html",
-                    "utf-8",
-                    null
-                )
+
+                // saves scroll position when user scrolls
+                setOnScrollChangeListener { _, _, scrollY, _, _ ->
+                    viewModel.saveChapterScroll(chapterPath, scrollY)
+                }
+
                 onClick?.let { click ->
-                    setOnTouchListener { v, event ->
+                    setOnTouchListener { v, event -> // toggles the system bars
                         if (event.action == MotionEvent.ACTION_UP) {
                             v.performClick()
                             click()
                         }
                         false // allow normal WebView behavior too
                     }
+                }
+                // https://developer.android.com/reference/android/webkit/WebViewClient
+                webViewClient = object : WebViewClient() {
+                    override fun onPageCommitVisible(view: WebView?, url: String?) {
+                        super.onPageCommitVisible(view, url)
+                        view?.post {
+                            val savedScroll = viewModel.getChapterScroll(chapterPath)
+                            if (savedScroll > 0 && view.scrollY != savedScroll) {
+                                view.scrollTo(0, savedScroll)
+                            }
+                        }
+                    }
+                }
+                loadDataWithBaseURL(baseUrl, html, "text/html", "utf-8", null)
+            }
+        }, update = { webView ->
+            webView.post {
+                val savedScroll = viewModel.getChapterScroll(chapterPath)
+                if (savedScroll > 0 && webView.scrollY != savedScroll) {
+                    webView.scrollTo(0, savedScroll)
                 }
             }
         }

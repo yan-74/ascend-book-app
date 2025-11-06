@@ -1,6 +1,7 @@
 package com.example.bookreadingapp.ui
 
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -45,7 +46,7 @@ class BookViewModel @Inject constructor(
     private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading
 
-    init{
+    init {
         // Collect all products continuously so UI always updates
         viewModelScope.launch {
             repository.allBooks.collect { books ->
@@ -86,4 +87,5 @@ class BookViewModel @Inject constructor(
     fun selectChapter(index: Int) {
         currentChapterIndex = index
     }
+
 }
