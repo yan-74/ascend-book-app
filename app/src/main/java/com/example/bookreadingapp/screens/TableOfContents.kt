@@ -60,9 +60,7 @@ fun TableOfContents(navController: NavController, viewModel: BookViewModel, togg
         )
         //callback function that navigates to reading screen on chapter click
         ChapterList(chapterTitles = chapters.map { it.chapterTitle }) { chapterIndex ->
-            // Save the selected chapter in ViewModel
             viewModel.selectChapter(chapterIndex)
-            // Navigate to ReadingScreen
             navController.navigate(NavRoutes.Reading.route)
         }
     }

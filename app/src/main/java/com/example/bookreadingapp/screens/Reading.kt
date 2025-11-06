@@ -50,14 +50,15 @@ import androidx.compose.ui.viewinterop.AndroidView
 @Composable
 // https://developer.android.com/develop/ui/views/layout/immersive#kotlin
 fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit) {
+    val screenWidth = LocalConfiguration.current.screenWidthDp.dp // width for each chapter column/page !
     val chapters by viewModel.searchChapters.collectAsState(emptyList())
     if (chapters.isEmpty()) return
-    val screenWidth = LocalConfiguration.current.screenWidthDp.dp // width for each chapter column/page !
 
     // https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary#LazyRow(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,kotlin.Function1)
     val lazyListState = rememberLazyListState()
     LaunchedEffect(chapters, viewModel.currentChapterIndex) {
-        val index = viewModel.currentChapterIndex.coerceIn(chapters.indices)
+        // https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/coerce-in.html
+        val index = viewModel.currentChapterIndex.coerceIn(chapters.indices) // safe guard for index range!
         lazyListState.scrollToItem(index)
     }
 
@@ -78,34 +79,12 @@ fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit) {
             )
         }
     }
-    // Track user scrolling for saving scroll position
-    LaunchedEffect(lazyListState) {
-        snapshotFlow { lazyListState.firstVisibleItemIndex }
-            .collect { index ->
-                viewModel.saveScrolledChapter(index)
-            }
-    }
 }
 
 @Composable
 fun ChapterColumn(chapter: Chapter, chapterNum: Int, chapterPath: String, onClick: () -> Unit, modifier: Modifier = Modifier, viewModel: BookViewModel) {
-//    var chapterContent by remember(chapterPath) { mutableStateOf<String?>(null) }
     val verticalScrollState = rememberScrollState(viewModel.getChapterScroll(chapterPath))
 
-//    LaunchedEffect(chapterPath) {
-//        chapterContent = try {
-//            File(chapterPath).readText(Charsets.UTF_8)
-//        } catch (e: IOException) {
-//            "Error loading content :("
-//        }
-//    }
-
-    LaunchedEffect(verticalScrollState.value) {
-        snapshotFlow { verticalScrollState.value }
-            .collect { scroll -> viewModel.saveChapterScroll(chapterPath, scroll) }
-    }
-
-//    chapterContent?.let { content ->
     Column( // displays a single chapter page/column
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceEvenly,
@@ -131,18 +110,9 @@ fun ChapterColumn(chapter: Chapter, chapterNum: Int, chapterPath: String, onClic
             modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
                 .testTag("chapterNumber")
         )
-//        Text(
-//            text = content,
-//            style = MaterialTheme.typography.bodyLarge,
-//            // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/style/TextAlign
-//            textAlign = TextAlign.Justify,
-//            modifier = Modifier.fillMaxWidth()
-//                .padding(horizontal = dimensionResource(R.dimen.padding_medium))
-//                .testTag("chapterContent")
-//        )
         LocalHtmlWebView(chapterPath, onClick)
     }
-}
+ }
 
 @Composable
 fun LocalHtmlWebView(chapterPath: String, onClick: () -> Unit) {

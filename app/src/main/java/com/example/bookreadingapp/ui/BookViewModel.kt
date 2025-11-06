@@ -40,7 +40,6 @@ class BookViewModel @Inject constructor(
 
     var currentChapterIndex by mutableIntStateOf(0)
 
-    private var lastScrolledChapterIndex = 0
     private val _chapterScrollPositions = mutableMapOf<String, Int>()
 
     private val _isLoading = MutableStateFlow(true)
@@ -58,12 +57,6 @@ class BookViewModel @Inject constructor(
         }
     }
 
-    fun getChaptersForBook(bookId: Int) = viewModelScope.launch {
-        repository.getAllChapters(bookId).collect { chapters ->
-            _searchChapters.value = chapters
-        }
-    }
-
     fun selectBook(book: Book) {
         currentBook = book
         currentChapterIndex = 0
@@ -76,10 +69,6 @@ class BookViewModel @Inject constructor(
             val updatedBook = book.copy(lastAccessed = java.util.Date())
             repository.updateBook(updatedBook) // update in db to reflect the change !
         }
-    }
-
-    fun insertBook(book: Book) = viewModelScope.launch {
-        repository.insertBook(book)
     }
 
     fun onInputChange(newValue: String) {
@@ -96,13 +85,5 @@ class BookViewModel @Inject constructor(
 
     fun selectChapter(index: Int) {
         currentChapterIndex = index
-    }
-
-    fun saveScrolledChapter(index: Int) {
-        lastScrolledChapterIndex = index
-    }
-
-    fun getLastScrolledChapter(): Int {
-        return lastScrolledChapterIndex
     }
 }
