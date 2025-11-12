@@ -65,6 +65,13 @@ dependencies {
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
 
+    //Readium dependencies
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.2")
+    implementation("org.readium.kotlin-toolkit:readium-shared:3.1.1")
+    implementation("org.readium.kotlin-toolkit:readium-navigator:3.1.1")
+    implementation("org.readium.kotlin-toolkit:readium-streamer:3.1.1")
+
+
     implementation("androidx.compose.ui:ui-text-google-fonts:1.9.3")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")
     implementation ("androidx.navigation:navigation-compose:2.9.4")
