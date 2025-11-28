@@ -29,9 +29,9 @@ class ChapterDaoTest {
     private val book1 = Book(1, "title1", "author1", "url1", null, Date(), "path1")
     private val book2 = Book(2, "title2", "author2", "url2", null, Date(), "path2")
 
-    private val chapter1 = Chapter(1, 1, "path1", "chapter1")
-    private val chapter2 = Chapter(2, 1, "path2", "chapter2")
-    private val chapter3 = Chapter(3, 2, "path3", "chapter3")
+    private val chapter1 = Chapter(1, 1, "path1", "path1", "chapter1")
+    private val chapter2 = Chapter(2, 1, "path2", "path2", "chapter2")
+    private val chapter3 = Chapter(3, 2, "path3", "path3", "chapter3")
 
     @Before
     fun createDb(){

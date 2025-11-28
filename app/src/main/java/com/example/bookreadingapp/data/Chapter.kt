@@ -28,6 +28,9 @@ data class Chapter (
     @ColumnInfo(name = "chapterPath")
     var chapterPath: String = "",
 
+    @ColumnInfo(name = "chapterTextPath")
+    var chapterTextPath: String = "",
+
     @ColumnInfo(name = "chapterTitle")
     var chapterTitle: String = "",
 
