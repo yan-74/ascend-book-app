@@ -45,12 +45,23 @@ import com.example.bookreadingapp.ui.NavBarItems
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Compact
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Expanded
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Medium
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.example.bookreadingapp.data.repository.FileRepository
+import com.example.bookreadingapp.ui.DownloadViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import dagger.hilt.android.AndroidEntryPoint
+import android.content.Context
+import android.util.Log
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
     //boolean variable that determines if bars should show or disappear
@@ -97,8 +108,33 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeClass, toggleSystemBars: () -> Unit, barsVisible: Boolean) {
     val navController = rememberNavController()
-    val factory = viewModelFactory { initializer { BookViewModel() } }
-    val viewModel: BookViewModel = viewModel(factory = factory)
+    val bookViewModel: BookViewModel = hiltViewModel()
+    val downloadViewModel: DownloadViewModel = hiltViewModel()
+
+    //val directoryContents by downloadViewModel.directoryContents.collectAsState()
+
+    //https://developer.android.com/reference/android/content/SharedPreferences
+    val sharedPrefs = LocalContext.current.getSharedPreferences("app_prefs", Context.MODE_PRIVATE)
+    val isFirstLaunch = remember {
+        sharedPrefs.getBoolean("is_first_launch", true)
+    }
+
+    if (isFirstLaunch) {
+        //put strings in variables since can't use stringResource inside LaunchedEffect
+        val citiesUrl = stringResource(R.string.cities)
+        val jekyllUrl = stringResource(R.string.jekyll)
+        val frankyUrl = stringResource(R.string.franky)
+        Log.d("MainScreen", "Firstlaunch Triggered")
+        //download three initial books to display
+        LaunchedEffect(Unit) {
+            downloadViewModel.setupDownload(citiesUrl)
+            downloadViewModel.setupDownload(jekyllUrl)
+            downloadViewModel.setupDownload(frankyUrl)
+            // Mark first launch as done
+            sharedPrefs.edit().putBoolean("is_first_launch", false).apply()
+        }
+    }
+
     Scaffold(
         //only show bottom bar if bool == true
         bottomBar = { if (windowSizeClass == Compact && barsVisible) {
@@ -111,10 +147,11 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
                 NavigationRailComponent(navController = navController)
             }
             if (windowSizeClass == Expanded && barsVisible){
-                PermanentNavigationDrawerComponent(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
+                PermanentNavigationDrawerComponent(viewModel = bookViewModel, downloadViewModel = downloadViewModel, toggleSystemBars = toggleSystemBars)
             }
             NavigationHost(
-                viewModel = viewModel,
+                viewModel = bookViewModel,
+                downloadViewModel = downloadViewModel,
                 navController = navController,
                 toggleSystemBars = toggleSystemBars
             )
@@ -123,7 +160,7 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
 }
 
 @Composable
-fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBars: () -> Unit) {
+fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBars: () -> Unit, downloadViewModel: DownloadViewModel) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoutes = backStackEntry?.destination?.route
@@ -166,7 +203,7 @@ fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBar
         content = {
             Box(modifier = Modifier.fillMaxSize()) {
                 //The call to NavigationHost is necessary to display the screen based on the route
-                NavigationHost(navController = navController, viewModel = viewModel, toggleSystemBars = toggleSystemBars)            }
+                NavigationHost(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel, toggleSystemBars = toggleSystemBars)            }
         }
     )
 }
@@ -255,6 +292,7 @@ fun BottomNavigationBar(navController: NavHostController) {
 fun NavigationHost(
     navController: NavHostController,
     viewModel: BookViewModel,
+    downloadViewModel: DownloadViewModel,
     toggleSystemBars: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -267,7 +305,7 @@ fun NavigationHost(
             Home(navController = navController, viewModel = viewModel)
         }
         composable(NavRoutes.Download.route) {
-            Download(navController = navController, viewModel = viewModel)
+            Download(viewModel = viewModel, downloadViewModel = downloadViewModel)
         }
         //pass toggleBar callback function into Table and Reading screens
         composable(NavRoutes.Table.route) {

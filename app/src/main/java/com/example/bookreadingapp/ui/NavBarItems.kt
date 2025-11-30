@@ -12,9 +12,20 @@ object NavBarItems {
             route = NavRoutes.Home.route
         ),
         BarItem(
-            title = "Downloads",
-            image = Icons.Filled.Download,
+            title = "Add Book",
+            image = Icons.Filled.Add,
             route = NavRoutes.Download.route
+        ),
+        BarItem(
+            title = "Chapters",
+            image = Icons.Filled.ViewHeadline,
+            route = NavRoutes.Table.route
+        ),
+        BarItem(
+            title = "Page",
+            image = Icons.Filled.Book,
+            route = NavRoutes.Reading.route
         )
+
     )
 }

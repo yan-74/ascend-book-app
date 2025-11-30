@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AscendBook</string>
+
+    <string name="search_for_content">Recherche de contenu</string>
+    <string name="intro">Votre aventure de lecture commence ici!</string>
+    <string name="app_logo">Logo de l\'Application</string>
+    <string name="book_cover">Couverture de Livre</string>
+    <string name="last_accessed">Dernière Visite: </string>
+    <string name="add_book">Ajouter un nouveau livre</string>
+    <string name="set_url">Collez l\URL du livre que vous souhaitez ajouter</string>
+    <string name="table_title">Table de Matières</string>
+    <string name="back_button">Retour à l\'accueil</string>
+    <string name="page_number">Page %1$s</string>
+    <string name="cities" translatable="false">https://www.gutenberg.org/cache/epub/98/pg98-h.zip</string>
+    <string name="jekyll" translatable="false">https://www.gutenberg.org/cache/epub/43/pg43-h.zip</string>
+    <string name="franky" translatable="false">https://www.gutenberg.org/cache/epub/84/pg84-h.zip</string>
+    <string name="carlton" translatable="false">https://gutenberg.org/cache/epub/46232/pg46232-h.zip</string>
+</resources>

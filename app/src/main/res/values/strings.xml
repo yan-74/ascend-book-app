@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">BookReadingApp</string>
+    <string name="app_name">AscendBook</string>
 
     <string name="search_for_content">Search for content</string>
     <string name="intro">Your reading adventure starts here!</string>
@@ -10,5 +10,9 @@
     <string name="set_url">Paste URL of the book you want to add</string>
     <string name="table_title">Table of Contents</string>
     <string name="back_button">Back to Home</string>
-    <string name="chapter_number">Chapter %1$s</string>
+    <string name="page_number">Page %1$s</string>
+    <string name="cities" translatable="false">https://www.gutenberg.org/cache/epub/98/pg98-h.zip</string>
+    <string name="jekyll" translatable="false">https://www.gutenberg.org/cache/epub/43/pg43-h.zip</string>
+    <string name="franky" translatable="false">https://www.gutenberg.org/cache/epub/84/pg84-h.zip</string>
+    <string name="carlton" translatable="false">https://gutenberg.org/cache/epub/46232/pg46232-h.zip</string>
 </resources>
