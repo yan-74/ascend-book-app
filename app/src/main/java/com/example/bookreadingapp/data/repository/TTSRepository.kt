@@ -1,5 +1,19 @@
 package com.example.bookreadingapp.data.repository
 
-class TTSRepository{
+import java.io.File
 
+class TTSRepository(
+    private val dbRepo: IBookDbRepository,
+){
+    suspend fun loadChapterText(chapterId: Int) : String{
+        val chapter = dbRepo.getChapter(chapterId) ?: return ""
+        val file = File(chapter.chapterPath)
+
+        if (file.exists()){
+            return file.readText(Charsets.UTF_8)
+        }
+        else{
+            return "No chapter text file found"
+        }
+    }
 }
