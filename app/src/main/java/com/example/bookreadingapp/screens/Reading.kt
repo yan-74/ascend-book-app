@@ -37,15 +37,18 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
+import com.example.bookreadingapp.ui.TTSViewModel
 
 
 @Composable
 // https://developer.android.com/develop/ui/views/layout/immersive#kotlin
-fun ReadingScreen(viewModel: BookViewModel, toggleSystemBars: () -> Unit) {
+fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSystemBars: () -> Unit) {
     // https://developer.android.com/training/wearables/compose/screen-size?version=3
     val screenWidth = LocalConfiguration.current.screenWidthDp.dp // width for each chapter column/page !
     val chapters by viewModel.searchChapters.collectAsState(emptyList())
     if (chapters.isEmpty()) return
+
+    val chapterText by ttsViewModel.chapterText.collectAsState()
 
     // https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary#LazyRow(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,kotlin.Function1)
     val lazyListState = rememberLazyListState()

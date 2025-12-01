@@ -1,7 +1,10 @@
 package com.example.bookreadingapp.di
 
 import android.content.Context
+import com.example.bookreadingapp.data.repository.BookDbRepository
+import com.example.bookreadingapp.data.repository.BookRepository
 import com.example.bookreadingapp.data.repository.FileRepository
+import com.example.bookreadingapp.data.repository.TTSRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -19,5 +22,14 @@ object RepositoryModule {
         @ApplicationContext context: Context
     ): FileRepository {
         return FileRepository(context)
+    }
+
+    //Provides the TTS Repository
+    @Provides
+    @Singleton
+    fun provideTTSRepository(
+        bookDbRepository: BookDbRepository
+    ): TTSRepository {
+        return TTSRepository(bookDbRepository)
     }
 }

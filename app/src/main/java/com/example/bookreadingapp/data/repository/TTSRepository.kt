@@ -1,9 +1,8 @@
 package com.example.bookreadingapp.data.repository
 
 import java.io.File
-
 class TTSRepository(
-    private val dbRepo: IBookDbRepository,
+    private val dbRepo: BookDbRepository,
 ){
     suspend fun loadChapterText(chapterId: Int) : String{
         val chapter = dbRepo.getChapter(chapterId) ?: return ""
