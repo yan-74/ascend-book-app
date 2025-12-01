@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.bookreadingapp.data.repository.TTSRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -16,7 +17,7 @@ import java.util.Locale
 @HiltViewModel
 class TTSViewModel @Inject constructor(
     private val repository: TTSRepository,
-    private val appContext: Context
+    @ApplicationContext private val appContext: Context
 ) : ViewModel(), TextToSpeech.OnInitListener{
     private val _chapterText = MutableStateFlow("")
     val chapterText: StateFlow<String> = _chapterText
