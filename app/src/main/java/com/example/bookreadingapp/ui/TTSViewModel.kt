@@ -34,7 +34,7 @@ class TTSViewModel @Inject constructor(
     fun loadChapter(chapterId: Int){
         viewModelScope.launch(Dispatchers.IO) {
             val text = repository.loadChapterText(chapterId)
-            Log.d("TTS", "Loaded chapter text: ${text.take(50)}")
+            Log.d("TTS", "Loaded chapter text: ${text.take(50)}, ${chapterId}")
             _chapterText.value = text
         }
     }
