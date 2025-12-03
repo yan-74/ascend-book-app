@@ -61,26 +61,27 @@ fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSy
         lazyListState.scrollToItem(index)
     }
 
-    Button(onClick = { ttsViewModel.speak() }) {
-        Text("Speak")
-    }
+    Column(modifier = Modifier.fillMaxSize()){
+        Button(onClick = { ttsViewModel.speak() }) {
+            Text("Speak")
+        }
+        LazyRow(state = lazyListState,
+            modifier = Modifier
+                .background(MaterialTheme.colorScheme.secondary)) {
 
-    LazyRow(state = lazyListState,
-        modifier = Modifier.fillMaxSize()
-            .background(MaterialTheme.colorScheme.secondary)) {
-
-        // https://developer.android.com/develop/ui/compose/lists
-        // displays each chapter in a horizontally scrollable list
-        itemsIndexed(chapters) { index, chapter ->
-            ChapterColumn(
-                chapter = chapter,
-                chapterNum = index + 1,
-                chapterPath = chapter.chapterPath,
-                onClick = toggleSystemBars,
-                modifier = Modifier.fillParentMaxHeight().width(screenWidth),
-                viewModel = viewModel,
-                ttsViewModel = ttsViewModel
-            )
+            // https://developer.android.com/develop/ui/compose/lists
+            // displays each chapter in a horizontally scrollable list
+            itemsIndexed(chapters) { index, chapter ->
+                ChapterColumn(
+                    chapter = chapter,
+                    chapterNum = index + 1,
+                    chapterPath = chapter.chapterPath,
+                    onClick = toggleSystemBars,
+                    modifier = Modifier.fillParentMaxHeight().width(screenWidth),
+                    viewModel = viewModel,
+                    ttsViewModel = ttsViewModel
+                )
+            }
         }
     }
 }

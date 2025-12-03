@@ -6,7 +6,7 @@ class TTSRepository(
 ){
     suspend fun loadChapterText(chapterId: Int) : String{
         val chapter = dbRepo.getChapter(chapterId) ?: return ""
-        val file = File(chapter.chapterPath)
+        val file = File(chapter.chapterTextPath)
 
         if (file.exists()){
             return file.readText(Charsets.UTF_8)

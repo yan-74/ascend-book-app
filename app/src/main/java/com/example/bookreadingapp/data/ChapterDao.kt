@@ -14,7 +14,7 @@ interface ChapterDao {
     fun getChaptersForBook(bookId: Int): Flow<List<Chapter>>
 
     @Query("SELECT * FROM chapters WHERE chapterId = :chapterId LIMIT 1")
-    fun getChapterById(chapterId: Int): Chapter?
+    suspend fun getChapterById(chapterId: Int): Chapter?
 
     @Update
     suspend fun updateChapter(chapter: Chapter)

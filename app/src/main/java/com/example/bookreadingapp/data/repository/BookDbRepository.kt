@@ -9,7 +9,7 @@ import javax.inject.Inject
 interface IBookDbRepository{
     val allBooks: Flow<List<Book>>
     fun getAllChapters(bookId: Int): Flow<List<Chapter>>
-    fun getChapter(chapterId: Int): Chapter?
+    suspend fun getChapter(chapterId: Int): Chapter?
     suspend fun insertBook(newBook: Book): Long
     suspend fun insertChapter(newChapter: Chapter)
     suspend fun findBook(bookName: String): Book?
@@ -27,7 +27,7 @@ class BookDbRepository @Inject constructor(
         return chapterDao.getChaptersForBook(bookId)
     }
 
-    override fun getChapter(chapterId: Int): Chapter?{
+    override suspend fun getChapter(chapterId: Int): Chapter?{
         return chapterDao.getChapterById(chapterId)
     }
 
