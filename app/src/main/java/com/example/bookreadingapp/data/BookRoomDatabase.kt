@@ -6,7 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 
-@Database (entities = [(Book::class), (Chapter::class)], version = 1)
+@Database (entities = [(Book::class), (Chapter::class)], version = 2)
 //code taken from: https://stackoverflow.com/questions/50313525/room-using-date-field
 @TypeConverters(DateConverter::class)
 
@@ -26,7 +26,7 @@ abstract class BookRoomDatabase: RoomDatabase() {
                         context.applicationContext,
                         BookRoomDatabase::class.java,
                         "book_database"
-                    ).build()
+                    ).fallbackToDestructiveMigration(true).build()
                     INSTANCE = instance
                 }
                 return instance

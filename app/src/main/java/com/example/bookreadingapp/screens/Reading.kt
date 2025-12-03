@@ -35,6 +35,7 @@ import com.example.bookreadingapp.ui.BookViewModel
 import java.io.File
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.compose.material3.Button
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import com.example.bookreadingapp.ui.TTSViewModel
@@ -59,6 +60,11 @@ fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSy
         val index = viewModel.currentChapterIndex.coerceIn(chapters.indices) // safe guard for index range!
         lazyListState.scrollToItem(index)
     }
+
+    Button(onClick = { ttsViewModel.speak() }) {
+        Text("Speak")
+    }
+
     LazyRow(state = lazyListState,
         modifier = Modifier.fillMaxSize()
             .background(MaterialTheme.colorScheme.secondary)) {
@@ -72,14 +78,19 @@ fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSy
                 chapterPath = chapter.chapterPath,
                 onClick = toggleSystemBars,
                 modifier = Modifier.fillParentMaxHeight().width(screenWidth),
-                viewModel = viewModel
+                viewModel = viewModel,
+                ttsViewModel = ttsViewModel
             )
         }
     }
 }
 
 @Composable
-fun ChapterColumn(chapter: Chapter, chapterNum: Int, chapterPath: String, onClick: () -> Unit, modifier: Modifier = Modifier, viewModel: BookViewModel) {
+fun ChapterColumn(chapter: Chapter, chapterNum: Int, chapterPath: String, onClick: () -> Unit, modifier: Modifier = Modifier, viewModel: BookViewModel, ttsViewModel: TTSViewModel) {
+    //LOAD CHAPTER TEXT FOR TTS USING CHAPTER ID
+    LaunchedEffect(chapter.chapterId) {
+        ttsViewModel.loadChapter(chapter.chapterId)
+    }
     Column( // displays a single chapter page/column
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceEvenly,
