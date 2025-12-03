@@ -1,8 +1,12 @@
 package com.example.bookreadingapp.screens
 
+
 import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.example.bookreadingapp.HiltComponentActivity
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.DownloadViewModel
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -12,15 +16,15 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 
-@RunWith(AndroidJUnit4::class)
 @HiltAndroidTest
+@RunWith(AndroidJUnit4::class)
 class DownloadScreenTest {
 
     @get:Rule(order = 0)
     val hiltRule = HiltAndroidRule(this)
 
     @get:Rule(order = 1)
-    val composeTestRule = createComposeRule()
+    val composeTestRule = createAndroidComposeRule<HiltComponentActivity>()
 
     private lateinit var bookViewModel: BookViewModel
     private lateinit var downloadViewModel: DownloadViewModel
@@ -31,9 +35,13 @@ class DownloadScreenTest {
         hiltRule.inject()
 
         composeTestRule.setContent {
-            bookViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
-            downloadViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel()
-            Download(viewModel = bookViewModel, downloadViewModel = downloadViewModel)
+            bookViewModel = hiltViewModel()
+            downloadViewModel = hiltViewModel()
+
+            Download(
+                viewModel = bookViewModel,
+                downloadViewModel = downloadViewModel
+            )
         }
     }
 

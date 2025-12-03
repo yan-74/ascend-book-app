@@ -4,6 +4,7 @@ import android.content.Context
 import com.example.bookreadingapp.data.repository.BookDbRepository
 import com.example.bookreadingapp.data.repository.BookRepository
 import com.example.bookreadingapp.data.repository.FileRepository
+import com.example.bookreadingapp.data.repository.ITTSRepository
 import com.example.bookreadingapp.data.repository.TTSRepository
 import dagger.Module
 import dagger.Provides
@@ -29,7 +30,7 @@ object RepositoryModule {
     @Singleton
     fun provideTTSRepository(
         bookDbRepository: BookDbRepository
-    ): TTSRepository {
+    ): ITTSRepository {
         return TTSRepository(bookDbRepository)
     }
 }

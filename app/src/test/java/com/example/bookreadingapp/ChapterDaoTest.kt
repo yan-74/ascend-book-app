@@ -5,7 +5,6 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.bookreadingapp.data.Book
-import com.example.bookreadingapp.data.BookDao
 import com.example.bookreadingapp.data.BookRoomDatabase
 import com.example.bookreadingapp.data.Chapter
 import com.example.bookreadingapp.data.ChapterDao
