@@ -8,6 +8,8 @@ import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.data.BookRoomDatabase
 import com.example.bookreadingapp.data.Chapter
 import com.example.bookreadingapp.data.ChapterDao
+import io.mockk.mockk
+import io.mockk.every
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -15,12 +17,13 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
 import java.io.IOException
 import java.util.Date
 
 //code taken from: https://developer.android.com/codelabs/basic-android-kotlin-compose-update-data-room#4
 
-@RunWith(AndroidJUnit4::class)
+//@RunWith(AndroidJUnit4::class)
 class ChapterDaoTest {
     private lateinit var chapterDao: ChapterDao
     private lateinit var bookRoomDatabase: BookRoomDatabase
@@ -34,7 +37,10 @@ class ChapterDaoTest {
 
     @Before
     fun createDb(){
-        val context: Context = ApplicationProvider.getApplicationContext()
+        val context = mockk<Context>(relaxed = true)
+
+        // Ensure Room gets a real file path instead of null
+        every { context.getDatabasePath(any()) } returns File("test-db")
         //in-memory database deletes information stored in it after the process is killed, not persisted on disk
         bookRoomDatabase = Room.inMemoryDatabaseBuilder(context, BookRoomDatabase::class.java)
             //running Dao queries in main thread for testing
