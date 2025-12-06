@@ -14,6 +14,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import java.lang.Thread.State
 import java.util.Locale
 
 @HiltViewModel
@@ -21,8 +22,12 @@ class TTSViewModel @Inject constructor(
     private val repository: ITTSRepository,
     @ApplicationContext private val appContext: Context
 ) : ViewModel(), TextToSpeech.OnInitListener{
+
     private val _chapterText = MutableStateFlow("")
     val chapterText: StateFlow<String> = _chapterText
+
+    private val _ttsState = MutableStateFlow<TTSState>(TTSState.Preparing)
+    val ttsState: StateFlow<TTSState> = _ttsState
 
     private var tts: TextToSpeech? = null
     private var isReady = false
@@ -34,7 +39,7 @@ class TTSViewModel @Inject constructor(
     fun loadChapter(chapterId: Int){
         viewModelScope.launch(Dispatchers.IO) {
             val text = repository.loadChapterText(chapterId)
-            Log.d("TTS", "Loaded chapter text: ${text.take(50)}, ${chapterId}")
+            Log.d("TTS", "Loaded chapter text: ${text.take(50)}, ${chapterId}, STATE: ${_ttsState.value}")
             _chapterText.value = text
         }
     }
@@ -43,8 +48,13 @@ class TTSViewModel @Inject constructor(
         Log.d("TTS", "onInit called with status: $status")
         isReady = status == TextToSpeech.SUCCESS
         Log.d("TTS", "isReady = $isReady")
-        tts!!.setLanguage(Locale.US)
+        if(!isReady){
+            _ttsState.value = TTSState.Error("TTS initialization failed")
+            return
+        }
 
+        tts!!.setLanguage(Locale.US)
+        //TRACK PROGRESS HERE
     }
 
     fun speak(){
@@ -55,6 +65,8 @@ class TTSViewModel @Inject constructor(
             return
         }
         if (text.isNotBlank()) {
+            _ttsState.value = TTSState.Playing
+            Log.d("TTS", "STATE: ${_ttsState.value}")
             val maxLength = 4000 // safe chunk size
             var start = 0
             while (start < text.length) {
@@ -68,8 +80,26 @@ class TTSViewModel @Inject constructor(
         }
     }
 
+    fun pause(){
+        if(_ttsState.value != TTSState.Playing){
+            return
+        }
+        tts?.stop()
+        _ttsState.value = TTSState.Paused
+    }
+
+    fun resume(){
+        if (_ttsState.value != TTSState.Paused){
+            return
+        }
+
+        // RESUME LOGIC
+        _ttsState.value = TTSState.Playing
+    }
+
     fun stop(){
-        tts!!.stop()
+        tts?.stop()
+        _ttsState.value = TTSState.Stopped
     }
 
     override fun onCleared() {
