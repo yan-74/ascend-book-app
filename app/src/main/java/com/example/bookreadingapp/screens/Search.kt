@@ -28,6 +28,9 @@ import androidx.compose.ui.res.stringResource
 import com.example.bookreadingapp.R
 import com.example.bookreadingapp.ui.SearchViewModel
 import com.example.bookreadingapp.ui.theme.shapes
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 
 
 @Composable
@@ -80,6 +83,7 @@ fun SearchButton(input: String, searchViewModel: SearchViewModel) {
 @Composable
 fun SnippetList(searchViewModel: SearchViewModel) {
     val snippets = searchViewModel.snippets
+    val word = searchViewModel.word
     LazyColumn(modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))
     ) {
@@ -93,9 +97,23 @@ fun SnippetList(searchViewModel: SearchViewModel) {
                             shape = shapes.medium)
                 .padding(dimensionResource(R.dimen.padding_small))
             ) {
-                Text(text = snippet,
-                    style = MaterialTheme.typography.bodyMedium
-                )
+                // https://developer.android.com/develop/ui/compose/text/style-text#multiple-styles
+                // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/SpanStyle
+                Text(text = buildAnnotatedString { // buildAnnotatedString + SpanStyle to highlight the word!
+                    var startIndex = 0
+                    while (true) {
+                        val wordPosition = snippet.indexOf(word, startIndex, ignoreCase = true)
+                        if (wordPosition == -1) {
+                            append(snippet.substring(startIndex))
+                            break
+                        }
+                        append(snippet.substring(startIndex, wordPosition))
+                        withStyle(style = SpanStyle(background = MaterialTheme.colorScheme.tertiaryContainer)) {
+                            append(snippet.substring(wordPosition, wordPosition + word.length))
+                        }
+                        startIndex = wordPosition + word.length
+                    }
+                }, style = MaterialTheme.typography.bodyMedium)
             }
         }
     }

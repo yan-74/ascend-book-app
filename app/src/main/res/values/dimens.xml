@@ -4,7 +4,7 @@
     <dimen name="padding_small">8dp</dimen>
     <dimen name="padding_medium">16dp</dimen>
     <dimen name="padding_large">22dp</dimen>
-    <dimen name="padding_verylarge">100dp</dimen>
+    <dimen name="padding_verylarge">85dp</dimen>
     <dimen name="image_size">64dp</dimen>
     <dimen name="logo_size">110dp</dimen>
     <dimen name="book_height">280dp</dimen>
