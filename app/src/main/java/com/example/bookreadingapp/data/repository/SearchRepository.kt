@@ -1,9 +1,25 @@
 package com.example.bookreadingapp.data.repository
 
-class SearchRepository(val chapters: List<String>) {
+import javax.inject.Inject
+import com.example.bookreadingapp.data.Chapter
+import java.io.File
+
+class SearchRepository @Inject constructor() {
+
+    private var chapters: List<Chapter> = emptyList()
+
+    fun updateChapters(newChapters: List<Chapter>) {
+        chapters = newChapters
+    }
 
     fun getSearchMatches(word: String, chapterIndexes: MutableList<Int>, charIndexes: MutableList<Int>, snippets: MutableList<String>) {
-        chapters.forEachIndexed { index, text ->
+        chapters.forEachIndexed { index, chapter ->
+            val text = try {
+                File(chapter.chapterTextPath).readText(Charsets.UTF_8)
+            } catch (e: Exception) {
+                ""  // in case theres nothing
+            }
+
             var startIndex = 0
             while (true) {
                 // https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.text/index-of.html

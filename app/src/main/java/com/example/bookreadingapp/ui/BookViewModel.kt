@@ -54,13 +54,14 @@ class BookViewModel @Inject constructor(
         }
     }
 
-    fun selectBook(book: Book) {
+    fun selectBook(book: Book, searchViewModel: SearchViewModel) {
         currentBook = book
         currentChapterIndex = 0
         _searchChapters.value = emptyList()
         viewModelScope.launch {
             repository.getAllChapters(book.id).collect { chapters ->
                 _searchChapters.value = chapters
+                searchViewModel.setChapters(chapters)
             }
             // changes lastAccessed to current date when a book is selected
             val updatedBook = book.copy(lastAccessed = java.util.Date())

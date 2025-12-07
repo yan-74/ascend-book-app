@@ -60,6 +60,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import android.content.Context
 import android.util.Log
+import com.example.bookreadingapp.data.repository.SearchRepository
+import com.example.bookreadingapp.ui.SearchViewModel
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -110,6 +112,7 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
     val navController = rememberNavController()
     val bookViewModel: BookViewModel = hiltViewModel()
     val downloadViewModel: DownloadViewModel = hiltViewModel()
+    val searchViewModel: SearchViewModel = hiltViewModel()
 
     //val directoryContents by downloadViewModel.directoryContents.collectAsState()
 
@@ -147,11 +150,12 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
                 NavigationRailComponent(navController = navController)
             }
             if (windowSizeClass == Expanded && barsVisible){
-                PermanentNavigationDrawerComponent(viewModel = bookViewModel, downloadViewModel = downloadViewModel, toggleSystemBars = toggleSystemBars)
+                PermanentNavigationDrawerComponent(viewModel = bookViewModel, downloadViewModel = downloadViewModel, searchViewModel = searchViewModel, toggleSystemBars = toggleSystemBars)
             }
             NavigationHost(
                 viewModel = bookViewModel,
                 downloadViewModel = downloadViewModel,
+                searchViewModel = searchViewModel,
                 navController = navController,
                 toggleSystemBars = toggleSystemBars
             )
@@ -160,7 +164,7 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
 }
 
 @Composable
-fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBars: () -> Unit, downloadViewModel: DownloadViewModel) {
+fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBars: () -> Unit, downloadViewModel: DownloadViewModel, searchViewModel: SearchViewModel) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoutes = backStackEntry?.destination?.route
@@ -203,7 +207,7 @@ fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBar
         content = {
             Box(modifier = Modifier.fillMaxSize()) {
                 //The call to NavigationHost is necessary to display the screen based on the route
-                NavigationHost(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel, toggleSystemBars = toggleSystemBars)            }
+                NavigationHost(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel, searchViewModel = searchViewModel, toggleSystemBars = toggleSystemBars)            }
         }
     )
 }
@@ -293,6 +297,7 @@ fun NavigationHost(
     navController: NavHostController,
     viewModel: BookViewModel,
     downloadViewModel: DownloadViewModel,
+    searchViewModel: SearchViewModel,
     toggleSystemBars: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -302,7 +307,7 @@ fun NavigationHost(
         modifier = modifier
     ) {
         composable(NavRoutes.Home.route) {
-            Home(navController = navController, viewModel = viewModel)
+            Home(navController = navController, viewModel = viewModel, searchViewModel = searchViewModel)
         }
         composable(NavRoutes.Download.route) {
             Download(viewModel = viewModel, downloadViewModel = downloadViewModel)
@@ -315,7 +320,7 @@ fun NavigationHost(
             ReadingScreen(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
         }
         composable(NavRoutes.Search.route) {
-            SearchScreen()
+            SearchScreen(searchViewModel = searchViewModel)
         }
     }
 }
