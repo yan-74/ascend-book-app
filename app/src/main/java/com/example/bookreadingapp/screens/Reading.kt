@@ -1,6 +1,5 @@
 package com.example.bookreadingapp.screens
 
-
 import android.content.Context
 import android.util.Log
 import android.view.MotionEvent
@@ -11,9 +10,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,15 +19,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.example.bookreadingapp.data.Chapter
 import com.example.bookreadingapp.ui.BookViewModel
 import java.io.File
@@ -40,54 +35,69 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import com.example.bookreadingapp.ui.TTSViewModel
 
-
 @Composable
-// https://developer.android.com/develop/ui/views/layout/immersive#kotlin
 fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSystemBars: () -> Unit) {
-    // https://developer.android.com/training/wearables/compose/screen-size?version=3
-    val screenWidth = LocalConfiguration.current.screenWidthDp.dp // width for each chapter column/page !
     val chapters by viewModel.searchChapters.collectAsState(emptyList())
     if (chapters.isEmpty()) return
 
     val chapterText by ttsViewModel.chapterText.collectAsState()
 
-    // https://developer.android.com/reference/kotlin/androidx/compose/foundation/lazy/package-summary#LazyRow(androidx.compose.ui.Modifier,androidx.compose.foundation.lazy.LazyListState,androidx.compose.foundation.layout.PaddingValues,kotlin.Boolean,androidx.compose.foundation.layout.Arrangement.Horizontal,androidx.compose.ui.Alignment.Vertical,androidx.compose.foundation.gestures.FlingBehavior,kotlin.Boolean,kotlin.Function1)
-    val lazyListState = rememberLazyListState()
-    // goes to the currently selected chapter when the screen first loads
-    //  or when the chapter list or currentChapterIndex changes
-    LaunchedEffect(chapters, viewModel.currentChapterIndex) {
-        // https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/coerce-in.html
-        val index = viewModel.currentChapterIndex.coerceIn(chapters.indices) // safe guard for index range!
-        lazyListState.scrollToItem(index)
+    // Create pager state with initial page set to current chapter
+    // https://developer.android.com/develop/ui/compose/layouts/pager
+    val pagerState = rememberPagerState(
+        initialPage = viewModel.currentChapterIndex.coerceIn(chapters.indices), // safe guard for index range!
+        pageCount = { chapters.size }
+    )
+
+    // Update current chapter index when page changes
+    LaunchedEffect(pagerState.currentPage) {
+        viewModel.currentChapterIndex = pagerState.currentPage
     }
 
-    Column(modifier = Modifier.fillMaxSize()){
+    // Scroll to current chapter if it changes externally
+    LaunchedEffect(viewModel.currentChapterIndex) {
+        // https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.ranges/coerce-in.html
+        val index = viewModel.currentChapterIndex.coerceIn(chapters.indices)
+        if (pagerState.currentPage != index) {
+            pagerState.scrollToPage(index)
+        }
+    }
+
+    Column(modifier = Modifier.fillMaxSize()) {
         Button(onClick = { ttsViewModel.speak() }) {
             Text("Speak")
         }
-        LazyRow(state = lazyListState,
+        // https://developer.android.com/develop/ui/compose/layouts/pager
+        HorizontalPager(
+            state = pagerState,
             modifier = Modifier
-                .background(MaterialTheme.colorScheme.secondary)) {
-
-            // https://developer.android.com/develop/ui/compose/lists
-            // displays each chapter in a horizontally scrollable list
-            itemsIndexed(chapters) { index, chapter ->
-                ChapterColumn(
-                    chapter = chapter,
-                    chapterNum = index + 1,
-                    chapterPath = chapter.chapterPath,
-                    onClick = toggleSystemBars,
-                    modifier = Modifier.fillParentMaxHeight().width(screenWidth),
-                    viewModel = viewModel,
-                    ttsViewModel = ttsViewModel
-                )
-            }
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.secondary)
+        ) { page ->
+            val chapter = chapters[page]
+            ChapterColumn(
+                chapter = chapter,
+                chapterNum = page + 1,
+                chapterPath = chapter.chapterPath,
+                onClick = toggleSystemBars,
+                modifier = Modifier.fillMaxSize(),
+                viewModel = viewModel,
+                ttsViewModel = ttsViewModel
+            )
         }
     }
 }
 
 @Composable
-fun ChapterColumn(chapter: Chapter, chapterNum: Int, chapterPath: String, onClick: () -> Unit, modifier: Modifier = Modifier, viewModel: BookViewModel, ttsViewModel: TTSViewModel) {
+fun ChapterColumn(
+    chapter: Chapter,
+    chapterNum: Int,
+    chapterPath: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: BookViewModel,
+    ttsViewModel: TTSViewModel
+) {
     //LOAD CHAPTER TEXT FOR TTS USING CHAPTER ID
     LaunchedEffect(chapter.chapterId) {
         ttsViewModel.loadChapter(chapter.chapterId)
@@ -97,7 +107,6 @@ fun ChapterColumn(chapter: Chapter, chapterNum: Int, chapterPath: String, onClic
         verticalArrangement = Arrangement.SpaceEvenly,
         modifier = modifier.padding(horizontal = dimensionResource(R.dimen.padding_small))
             .background(color = MaterialTheme.colorScheme.background)
-            // https://developer.android.com/develop/ui/compose/touch-input/pointer-input/tap-and-press
             .clickable(onClick = onClick)
     ) {
         Text(
@@ -123,19 +132,22 @@ fun ChapterColumn(chapter: Chapter, chapterNum: Int, chapterPath: String, onClic
 @Composable
 fun LocalHtmlWebView(chapterPath: String, onClick: () -> Unit, viewModel: BookViewModel) {
     val context = LocalContext.current
-    // reads the chapter html content
     val html = remember(chapterPath) { File(chapterPath).readText(Charsets.UTF_8) }
 
     AndroidView( // https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/views-in-compose
         // creates the WebView once
         factory = { createConfiguredWebView(context, chapterPath, html, onClick, viewModel) },
-        // updates the scroll position
         update = { updateWebViewScroll(it, chapterPath, viewModel) }
     )
 }
 
-// creates a WebView with basic configuration and loads chapter content
-fun createConfiguredWebView(context: Context, chapterPath: String, html: String, onClick: () -> Unit, viewModel: BookViewModel): WebView {
+fun createConfiguredWebView(
+    context: Context,
+    chapterPath: String,
+    html: String,
+    onClick: () -> Unit,
+    viewModel: BookViewModel
+): WebView {
     val webView = WebView(context).apply {
         settings.apply {
             allowFileAccess = true
@@ -144,18 +156,20 @@ fun createConfiguredWebView(context: Context, chapterPath: String, html: String,
             allowUniversalAccessFromFileURLs = true
             javaScriptEnabled = true
         }
-        // loads the chapter html
         val baseUrl = "file://${File(chapterPath).parent}/"
         Log.d("WebViewBaseURL", baseUrl)
         loadDataWithBaseURL(baseUrl, html, "text/html", "utf-8", null)
     }
-    // see function below!
     configureWebViewBehavior(webView, chapterPath, onClick, viewModel)
     return webView
 }
-
 // sets the scroll saving, click handling + WebViewClient behaviours
-fun configureWebViewBehavior(webView: WebView, chapterPath: String, onClick: () -> Unit, viewModel: BookViewModel) {
+fun configureWebViewBehavior(
+    webView: WebView,
+    chapterPath: String,
+    onClick: () -> Unit,
+    viewModel: BookViewModel
+) {
     // saves the scroll position whenever the user scrolls
     webView.setOnScrollChangeListener { _, _, scrollY, _, _ ->
         viewModel.saveChapterScroll(chapterPath, scrollY)
@@ -169,8 +183,6 @@ fun configureWebViewBehavior(webView: WebView, chapterPath: String, onClick: () 
         false // allow normal WebView behavior
     }
 
-    // ensures that the saved scroll is restored
-    // https://developer.android.com/reference/android/webkit/WebViewClient
     webView.webViewClient = object : WebViewClient() {
         override fun onPageCommitVisible(view: WebView?, url: String?) {
             super.onPageCommitVisible(view, url) // https://developer.android.com/reference/android/webkit/WebViewClient#onPageCommitVisible(android.webkit.WebView,%20java.lang.String)
@@ -184,10 +196,8 @@ fun configureWebViewBehavior(webView: WebView, chapterPath: String, onClick: () 
     }
 }
 
-// restores the scroll position when recompose
 fun updateWebViewScroll(webView: WebView, chapterPath: String, viewModel: BookViewModel) {
     webView.post {
-        // https://developer.android.com/reference/android/widget/ScrollView
         val savedScroll = viewModel.getChapterScroll(chapterPath)
         if (savedScroll > 0 && webView.scrollY != savedScroll) {
             webView.scrollTo(0, savedScroll)
