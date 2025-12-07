@@ -52,6 +52,11 @@ fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSy
     // Update current chapter index when page changes
     LaunchedEffect(pagerState.currentPage) {
         viewModel.currentChapterIndex = pagerState.currentPage
+        // Stop current TTS playback before loading new chapter
+        ttsViewModel.stop()
+        // Load the chapter for TTS when the visible page changes
+        val currentChapter = chapters[pagerState.currentPage]
+        ttsViewModel.loadChapter(currentChapter.chapterId)
     }
 
     // Scroll to current chapter if it changes externally
@@ -98,10 +103,6 @@ fun ChapterColumn(
     viewModel: BookViewModel,
     ttsViewModel: TTSViewModel
 ) {
-    //LOAD CHAPTER TEXT FOR TTS USING CHAPTER ID
-    LaunchedEffect(chapter.chapterId) {
-        ttsViewModel.loadChapter(chapter.chapterId)
-    }
     Column( // displays a single chapter page/column
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceEvenly,
