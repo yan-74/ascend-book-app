@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -55,17 +56,31 @@ fun SearchScreen(searchViewModel: SearchViewModel) {
             shape = shapes.medium,
             modifier = Modifier.testTag("searchTextField")
         )
+        SearchButton(searchedContent, searchViewModel)
+        SnippetList(searchViewModel)
+    }
+}
+
+@Composable
+fun SearchButton(input: String, searchViewModel: SearchViewModel) {
+    Button(onClick = {
+            if (input.isNotBlank()) {
+                searchViewModel.searchForWord(input)
+            }
+        }
+    ) {
+        Text("Search")
     }
 }
 
 @Composable
 fun SnippetList(searchViewModel: SearchViewModel) {
+    val snippets = searchViewModel.snippets
     LazyColumn(modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))
     ) {
-        itemsIndexed(searchViewModel.snippets) { index, snippet ->
-            Box(modifier = Modifier
-                    .fillMaxWidth()
+        itemsIndexed(snippets) { index, snippet ->
+            Box(modifier = Modifier.fillMaxWidth()
                     .clickable {
                         // tbd making it go to the right position
                     }
