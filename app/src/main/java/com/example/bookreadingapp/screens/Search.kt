@@ -1,8 +1,14 @@
 package com.example.bookreadingapp.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -15,13 +21,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import com.example.bookreadingapp.R
+import com.example.bookreadingapp.ui.SearchViewModel
 import com.example.bookreadingapp.ui.theme.shapes
 
 
 @Composable
-fun SearchScreen() {
+fun SearchScreen(searchViewModel: SearchViewModel) {
     var searchedContent by rememberSaveable { mutableStateOf("") } // current input value
     Column(horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -47,5 +55,26 @@ fun SearchScreen() {
             shape = shapes.medium,
             modifier = Modifier.testTag("searchTextField")
         )
+    }
+}
+
+@Composable
+fun SnippetList(searchViewModel: SearchViewModel) {
+    LazyColumn(modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))
+    ) {
+        itemsIndexed(searchViewModel.snippets) { index, snippet ->
+            Box(modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable {
+                        // tbd making it go to the right position
+                    }
+                    .padding(dimensionResource(R.dimen.padding_small))
+            ) {
+                Text(text = snippet,
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+        }
     }
 }
