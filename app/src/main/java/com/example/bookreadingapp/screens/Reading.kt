@@ -3,6 +3,7 @@ package com.example.bookreadingapp.screens
 
 import android.content.Context
 import android.util.Log
+import android.view.GestureDetector
 import android.view.MotionEvent
 import com.example.bookreadingapp.R
 import androidx.compose.foundation.background
@@ -145,13 +146,23 @@ fun configureWebViewBehavior(webView: WebView, chapterPath: String, onClick: () 
     webView.setOnScrollChangeListener { _, _, scrollY, _, _ ->
         viewModel.saveChapterScroll(chapterPath, scrollY)
     }
-    // toggles the system bars (onClick!)
-    webView.setOnTouchListener { v, event ->
-        if (event.action == MotionEvent.ACTION_UP) {
-            v.performClick()
-            onClick()
+    // toggles the system bars (onClick only!)
+    // https://developer.android.com/develop/ui/views/touch-and-input/gestures/scroll
+    // to detect click: https://developer.android.com/reference/android/view/GestureDetector.OnGestureListener
+    // used to only listen to some gestures: https://developer.android.com/reference/android/view/GestureDetector.SimpleOnGestureListener
+    val gestureDetector = GestureDetector(webView.context, object : GestureDetector.SimpleOnGestureListener() {
+        override fun onSingleTapUp(e: MotionEvent): Boolean {
+            onClick() // toggle fullscreen
+            return true
         }
-        false // allow normal WebView behavior
+        override fun onDown(e: MotionEvent): Boolean {
+            return true
+        }
+    })
+
+    webView.setOnTouchListener { v, event ->
+        gestureDetector.onTouchEvent(event)
+        false // allow WebView to scroll normally
     }
 
     // ensures that the saved scroll is restored
