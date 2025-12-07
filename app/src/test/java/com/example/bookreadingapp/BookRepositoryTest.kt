@@ -1,5 +1,6 @@
-package com.example.bookreadingapp.data.repository
+package com.example.bookreadingapp
 
+import com.example.bookreadingapp.data.repository.BookRepository
 import com.example.bookreadingapp.fake.FakeBookDbRepository
 import com.example.bookreadingapp.fake.FakeFileRepository
 import com.example.bookreadingapp.fake.FakeParseUtils
@@ -12,16 +13,16 @@ import org.junit.Assert.*
 @OptIn(ExperimentalCoroutinesApi::class)
 class BookRepositoryTest {
 
-    private lateinit var fileRepo: FakeFileRepository
-    private lateinit var dbRepo: FakeBookDbRepository
-    private lateinit var parseUtils: FakeParseUtils
+    private lateinit var fileRepo: com.example.bookreadingapp.fake.FakeFileRepository
+    private lateinit var dbRepo: com.example.bookreadingapp.fake.FakeBookDbRepository
+    private lateinit var parseUtils: com.example.bookreadingapp.fake.FakeParseUtils
     private lateinit var bookRepo: BookRepository
 
     @Before
     fun setup() {
-        fileRepo = FakeFileRepository()
-        dbRepo = FakeBookDbRepository()
-        parseUtils = FakeParseUtils()
+        fileRepo = com.example.bookreadingapp.fake.FakeFileRepository()
+        dbRepo = com.example.bookreadingapp.fake.FakeBookDbRepository()
+        parseUtils = com.example.bookreadingapp.fake.FakeParseUtils()
         bookRepo = BookRepository(fileRepo, dbRepo, parseUtils)
     }
 

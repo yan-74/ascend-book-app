@@ -3,9 +3,8 @@ package com.example.bookreadingapp.fake
 import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.data.repository.IBookDbRepository
 import com.example.bookreadingapp.data.repository.IBookRepository
-import javax.inject.Inject
 
-class FakeBookRepository @Inject constructor(
+class FakeBookRepository (
     private val dbRepo: IBookDbRepository
 ) : IBookRepository{
     override suspend fun downloadAndSaveBook(url: String, showProgress: (String) -> Unit) {

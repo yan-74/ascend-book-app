@@ -1,6 +1,7 @@
-package com.example.bookreadingapp.ui
+package com.example.bookreadingapp
 
 import com.example.bookreadingapp.data.repository.IBookRepository
+import com.example.bookreadingapp.ui.DownloadViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
