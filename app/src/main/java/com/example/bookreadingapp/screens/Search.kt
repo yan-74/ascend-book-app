@@ -1,5 +1,6 @@
 package com.example.bookreadingapp.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,26 +36,28 @@ fun SearchScreen(searchViewModel: SearchViewModel) {
     Column(horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
         modifier = Modifier.fillMaxSize()
-    ){
+    ) {
         OutlinedTextField( // so users can input what content they want to search for
             value = searchedContent,
             onValueChange = { searchedContent = it },
-            label = { Text(text = stringResource(R.string.search_for_content),
-                            style = MaterialTheme.typography.labelLarge) },
+            label = {
+                Text(text = stringResource(R.string.search_for_content),
+                    style = MaterialTheme.typography.labelLarge
+                )
+            },
             colors = TextFieldDefaults.colors(
                 //https://developer.android.com/reference/kotlin/androidx/compose/material3/TextFieldColors
                 focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
                 unfocusedContainerColor = MaterialTheme.colorScheme.surfaceBright,
-
                 focusedIndicatorColor = MaterialTheme.colorScheme.tertiary,
                 unfocusedIndicatorColor = MaterialTheme.colorScheme.tertiary,
-
                 focusedTextColor = MaterialTheme.colorScheme.onSurface,
                 unfocusedTextColor = MaterialTheme.colorScheme.onSurface,
                 focusedLabelColor = MaterialTheme.colorScheme.tertiary
             ),
             shape = shapes.medium,
             modifier = Modifier.testTag("searchTextField")
+                .padding(top = dimensionResource(R.dimen.padding_verylarge))
         )
         SearchButton(searchedContent, searchViewModel)
         SnippetList(searchViewModel)
@@ -63,7 +66,8 @@ fun SearchScreen(searchViewModel: SearchViewModel) {
 
 @Composable
 fun SearchButton(input: String, searchViewModel: SearchViewModel) {
-    Button(onClick = {
+    Button(modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_medium)),
+        onClick = {
             if (input.isNotBlank()) {
                 searchViewModel.searchForWord(input)
             }
@@ -81,10 +85,13 @@ fun SnippetList(searchViewModel: SearchViewModel) {
     ) {
         itemsIndexed(snippets) { index, snippet ->
             Box(modifier = Modifier.fillMaxWidth()
-                    .clickable {
-                        // tbd making it go to the right position
-                    }
-                    .padding(dimensionResource(R.dimen.padding_small))
+                .clickable {
+                    // tbd making it go to the right position
+                }
+                .padding(dimensionResource(R.dimen.padding_small))
+                .background(color = MaterialTheme.colorScheme.surfaceBright,
+                            shape = shapes.medium)
+                .padding(dimensionResource(R.dimen.padding_small))
             ) {
                 Text(text = snippet,
                     style = MaterialTheme.typography.bodyMedium
