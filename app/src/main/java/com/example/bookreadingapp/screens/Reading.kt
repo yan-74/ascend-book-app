@@ -30,10 +30,22 @@ import com.example.bookreadingapp.ui.BookViewModel
 import java.io.File
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Button
+import androidx.compose.material3.IconButton
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import com.example.bookreadingapp.ui.TTSState
 import com.example.bookreadingapp.ui.TTSViewModel
+import androidx.compose.material3.Icon
 
 @Composable
 fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSystemBars: () -> Unit) {
@@ -41,7 +53,7 @@ fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSy
     if (chapters.isEmpty()) return
 
     val chapterText by ttsViewModel.chapterText.collectAsState()
-
+    val ttsState by ttsViewModel.ttsState.collectAsState()
     // Create pager state with initial page set to current chapter
     // https://developer.android.com/develop/ui/compose/layouts/pager
     val pagerState = rememberPagerState(
@@ -69,9 +81,14 @@ fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSy
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        Button(onClick = { ttsViewModel.speak() }) {
-            Text("Speak")
-        }
+        // TTS Controls
+        TTSControlBar(
+            ttsState = ttsState,
+            onPlay = { ttsViewModel.speak() },
+            onPause = { ttsViewModel.pause() },
+            onResume = { ttsViewModel.resume() },
+            onStop = { ttsViewModel.stop() }
+        )
         // https://developer.android.com/develop/ui/compose/layouts/pager
         HorizontalPager(
             state = pagerState,
@@ -92,6 +109,99 @@ fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSy
         }
     }
 }
+
+@Composable
+fun TTSControlBar(
+    ttsState: TTSState,
+    onPlay: () -> Unit,
+    onPause: () -> Unit,
+    onResume: () -> Unit,
+    onStop: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            // Play/Resume or Pause button
+            when (ttsState) {
+                is TTSState.Playing -> {
+                    IconButton(onClick = onPause) {
+                        Icon(
+                            imageVector = Icons.Default.Pause,
+                            contentDescription = "Pause",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+                is TTSState.Paused -> {
+                    IconButton(onClick = onResume) {
+                        Icon(
+                            imageVector = Icons.Default.PlayArrow,
+                            contentDescription = "Resume",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+                else -> {
+                    IconButton(onClick = onPlay) {
+                        Icon(
+                            imageVector = Icons.Default.PlayArrow,
+                            contentDescription = "Play",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.width(16.dp))
+
+            // Stop button
+            IconButton(
+                onClick = onStop,
+                enabled = ttsState is TTSState.Playing || ttsState is TTSState.Paused
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Stop,
+                    contentDescription = "Stop",
+                    tint = if (ttsState is TTSState.Playing || ttsState is TTSState.Paused) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                    }
+                )
+            }
+
+            Spacer(modifier = Modifier.width(16.dp))
+
+            // Status text
+            Text(
+                text = when (ttsState) {
+                    is TTSState.Idle -> "Ready"
+                    is TTSState.Preparing -> "Preparing..."
+                    is TTSState.Playing -> "Playing"
+                    is TTSState.Paused -> "Paused"
+                    is TTSState.Stopped -> "Stopped"
+                    is TTSState.Error -> "Error: ${ttsState.message}"
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+    }
+}
+
 
 @Composable
 fun ChapterColumn(
