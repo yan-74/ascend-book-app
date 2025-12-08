@@ -8,6 +8,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.bookreadingapp.ui.screens.SearchScreen
 import org.junit.runner.RunWith
 import org.junit.Rule
 import org.junit.Test
