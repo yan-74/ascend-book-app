@@ -62,6 +62,7 @@ import android.content.Context
 import android.util.Log
 import com.example.bookreadingapp.data.repository.SearchRepository
 import com.example.bookreadingapp.ui.SearchViewModel
+import com.example.bookreadingapp.ui.TTSViewModel
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -113,6 +114,7 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
     val bookViewModel: BookViewModel = hiltViewModel()
     val downloadViewModel: DownloadViewModel = hiltViewModel()
     val searchViewModel: SearchViewModel = hiltViewModel()
+    val ttsViewModel: TTSViewModel = hiltViewModel()
 
     //val directoryContents by downloadViewModel.directoryContents.collectAsState()
 
@@ -150,12 +152,13 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
                 NavigationRailComponent(navController = navController)
             }
             if (windowSizeClass == Expanded && barsVisible){
-                PermanentNavigationDrawerComponent(viewModel = bookViewModel, downloadViewModel = downloadViewModel, searchViewModel = searchViewModel, toggleSystemBars = toggleSystemBars)
+                PermanentNavigationDrawerComponent(viewModel = bookViewModel, downloadViewModel = downloadViewModel, searchViewModel = searchViewModel, ttsViewModel = ttsViewModel, navController = navController, toggleSystemBars = toggleSystemBars)
             }
             NavigationHost(
                 viewModel = bookViewModel,
                 downloadViewModel = downloadViewModel,
                 searchViewModel = searchViewModel,
+                ttsViewModel = ttsViewModel,
                 navController = navController,
                 toggleSystemBars = toggleSystemBars
             )
@@ -164,8 +167,7 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
 }
 
 @Composable
-fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBars: () -> Unit, downloadViewModel: DownloadViewModel, searchViewModel: SearchViewModel) {
-    val navController = rememberNavController()
+fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, ttsViewModel : TTSViewModel,toggleSystemBars: () -> Unit, downloadViewModel: DownloadViewModel, searchViewModel: SearchViewModel, navController: NavHostController) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoutes = backStackEntry?.destination?.route
     PermanentNavigationDrawer(
@@ -207,7 +209,8 @@ fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBar
         content = {
             Box(modifier = Modifier.fillMaxSize()) {
                 //The call to NavigationHost is necessary to display the screen based on the route
-                NavigationHost(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel, searchViewModel = searchViewModel, toggleSystemBars = toggleSystemBars)            }
+                NavigationHost(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel, searchViewModel = searchViewModel, ttsViewModel = ttsViewModel, toggleSystemBars = toggleSystemBars)
+            }
         }
     )
 }
@@ -298,6 +301,7 @@ fun NavigationHost(
     viewModel: BookViewModel,
     downloadViewModel: DownloadViewModel,
     searchViewModel: SearchViewModel,
+    ttsViewModel: TTSViewModel,
     toggleSystemBars: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -317,7 +321,7 @@ fun NavigationHost(
             TableOfContents(navController = navController, viewModel = viewModel, toggleSystemBars = toggleSystemBars)
         }
         composable(NavRoutes.Reading.route) {
-            ReadingScreen(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
+            ReadingScreen(viewModel = viewModel, ttsViewModel = ttsViewModel, toggleSystemBars = toggleSystemBars)
         }
         composable(NavRoutes.Search.route) {
             SearchScreen(searchViewModel = searchViewModel, bookViewModel = viewModel, navController = navController)

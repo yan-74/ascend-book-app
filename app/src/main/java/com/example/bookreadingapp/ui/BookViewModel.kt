@@ -48,7 +48,7 @@ class BookViewModel @Inject constructor(
         viewModelScope.launch {
             repository.allBooks.collect { books ->
                 _allBooks.value = books
-                if (books.size > 3) {
+                if (books.size >= 3) {
                     _isLoading.value = false
                 }
             }

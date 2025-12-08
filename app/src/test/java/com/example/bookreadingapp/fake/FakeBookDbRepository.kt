@@ -25,6 +25,10 @@ class FakeBookDbRepository : IBookDbRepository {
 
     override val allBooks: Flow<List<Book>> = flowOf(books)
 
+    override suspend fun getChapter(chapterId: Int): Chapter? {
+        return chapters.find { it.chapterId == chapterId }
+    }
+
     override fun getAllChapters(bookId: Int): Flow<List<Chapter>> {
         return flowOf(chapters.filter { it.bookId == bookId })
     }
