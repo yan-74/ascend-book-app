@@ -19,6 +19,7 @@ class SearchViewModel @Inject constructor(private val repository: SearchReposito
         private set
     var word by mutableStateOf("")
 
+
     fun setChapters(chapters: List<Chapter>) {
         repository.updateChapters(chapters)
     }
@@ -34,5 +35,13 @@ class SearchViewModel @Inject constructor(private val repository: SearchReposito
         chapterIndexes = newChapterIndexes
         charIndexes = newCharIndexes
         snippets = newSnippets
+    }
+
+    fun onSnippetClick(index: Int, bookViewModel: BookViewModel) {
+        val chapterIndex = chapterIndexes[index]
+        val scrollY = charIndexes[index]
+
+        bookViewModel.currentChapterIndex = chapterIndex
+        bookViewModel.searchScrollY = scrollY
     }
 }

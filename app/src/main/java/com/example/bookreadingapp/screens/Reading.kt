@@ -171,9 +171,15 @@ fun configureWebViewBehavior(webView: WebView, chapterPath: String, onClick: () 
         override fun onPageCommitVisible(view: WebView?, url: String?) {
             super.onPageCommitVisible(view, url) // https://developer.android.com/reference/android/webkit/WebViewClient#onPageCommitVisible(android.webkit.WebView,%20java.lang.String)
             view?.post { // https://developer.android.com/reference/android/widget/ScrollView
-                val savedScroll = viewModel.getChapterScroll(chapterPath)
-                if (savedScroll > 0 && view.scrollY != savedScroll) {
-                    view.scrollTo(0, savedScroll)
+                val target = viewModel.searchScrollY
+                if (target != null) {
+                    view.scrollTo(0, target) // scrolls to the snippet !
+                    viewModel.searchScrollY = null
+                } else {
+                    val saved = viewModel.getChapterScroll(chapterPath)
+                    if (saved > 0) {
+                        view.scrollTo(0, saved)
+                    }
                 }
             }
         }

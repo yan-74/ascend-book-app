@@ -320,7 +320,7 @@ fun NavigationHost(
             ReadingScreen(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
         }
         composable(NavRoutes.Search.route) {
-            SearchScreen(searchViewModel = searchViewModel)
+            SearchScreen(searchViewModel = searchViewModel, bookViewModel = viewModel, navController = navController)
         }
     }
 }

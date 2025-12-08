@@ -31,10 +31,13 @@ import com.example.bookreadingapp.ui.theme.shapes
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
+import androidx.navigation.NavHostController
+import com.example.bookreadingapp.NavRoutes
+import com.example.bookreadingapp.ui.BookViewModel
 
 
 @Composable
-fun SearchScreen(searchViewModel: SearchViewModel) {
+fun SearchScreen(searchViewModel: SearchViewModel, bookViewModel: BookViewModel,  navController: NavHostController) {
     var searchedContent by rememberSaveable { mutableStateOf("") } // current input value
     Column(horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -63,7 +66,12 @@ fun SearchScreen(searchViewModel: SearchViewModel) {
                 .padding(top = dimensionResource(R.dimen.padding_verylarge))
         )
         SearchButton(searchedContent, searchViewModel)
-        SnippetList(searchViewModel)
+        SnippetList(searchViewModel,
+            onSnippetClicked = { snippetIndex ->
+                searchViewModel.onSnippetClick(snippetIndex, bookViewModel)
+                navController.navigate(NavRoutes.Reading.route)
+            }
+        )
     }
 }
 
@@ -81,7 +89,7 @@ fun SearchButton(input: String, searchViewModel: SearchViewModel) {
 }
 
 @Composable
-fun SnippetList(searchViewModel: SearchViewModel) {
+fun SnippetList(searchViewModel: SearchViewModel, onSnippetClicked: (Int) -> Unit) {
     val snippets = searchViewModel.snippets
     val word = searchViewModel.word
     LazyColumn(modifier = Modifier.fillMaxSize(),
@@ -90,7 +98,7 @@ fun SnippetList(searchViewModel: SearchViewModel) {
         itemsIndexed(snippets) { index, snippet ->
             Box(modifier = Modifier.fillMaxWidth()
                 .clickable {
-                    // tbd making it go to the right position
+                    onSnippetClicked(index)
                 }
                 .padding(dimensionResource(R.dimen.padding_small))
                 .background(color = MaterialTheme.colorScheme.surfaceBright,
