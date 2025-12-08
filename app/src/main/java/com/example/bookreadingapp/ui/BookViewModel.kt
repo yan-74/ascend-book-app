@@ -39,6 +39,7 @@ class BookViewModel @Inject constructor(
 
     private val _chapterScrollPositions = mutableMapOf<String, Int>()
     var searchScrollY: Int? = null // for snippet automatic scrolling
+    var searchedWord by mutableStateOf("")
 
     private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading

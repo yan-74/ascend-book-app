@@ -1,4 +1,4 @@
-package com.example.bookreadingapp.screens
+package com.example.bookreadingapp.ui.screens
 
 import com.example.bookreadingapp.R
 import androidx.compose.foundation.background

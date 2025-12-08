@@ -1,21 +1,18 @@
 package com.example.bookreadingapp.screens
 
-import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollTo
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.bookreadingapp.HiltComponentActivity
 import com.example.bookreadingapp.ui.BookViewModel
+import com.example.bookreadingapp.ui.screens.Home
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 //import dagger.hilt.android.testing.HiltComponentActivity
@@ -44,10 +41,10 @@ class HomeKtTest{
 
   composeTestRule.setContent {
    viewModel = hiltViewModel()
-   Home(
-    viewModel = viewModel,
-    navController = rememberNavController(),
-   )
+      Home(
+          viewModel = viewModel,
+          navController = rememberNavController(),
+      )
   }
  }
 
