@@ -62,7 +62,8 @@ fun SearchScreen(searchViewModel: SearchViewModel, bookViewModel: BookViewModel,
                 focusedLabelColor = MaterialTheme.colorScheme.tertiary
             ),
             shape = shapes.medium,
-            modifier = Modifier.testTag("searchTextField")
+            modifier = Modifier
+                .testTag("searchTextField")
                 .padding(top = dimensionResource(R.dimen.padding_verylarge))
         )
         SearchButton(searchedContent, searchViewModel)
@@ -84,7 +85,7 @@ fun SearchButton(input: String, searchViewModel: SearchViewModel) {
             }
         }
     ) {
-        Text("Search")
+        Text(stringResource(R.string.search))
     }
 }
 
@@ -96,13 +97,16 @@ fun SnippetList(searchViewModel: SearchViewModel, onSnippetClicked: (Int) -> Uni
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))
     ) {
         itemsIndexed(snippets) { index, snippet ->
-            Box(modifier = Modifier.fillMaxWidth()
+            Box(modifier = Modifier
+                .fillMaxWidth()
                 .clickable {
                     onSnippetClicked(index)
                 }
                 .padding(dimensionResource(R.dimen.padding_small))
-                .background(color = MaterialTheme.colorScheme.surfaceBright,
-                            shape = shapes.medium)
+                .background(
+                    color = MaterialTheme.colorScheme.surfaceBright,
+                    shape = shapes.medium
+                )
                 .padding(dimensionResource(R.dimen.padding_small))
             ) {
                 // https://developer.android.com/develop/ui/compose/text/style-text#multiple-styles
