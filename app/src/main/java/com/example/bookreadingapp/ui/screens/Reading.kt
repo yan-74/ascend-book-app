@@ -319,6 +319,13 @@ fun configureWebViewBehavior(
                     }
                 }
             }
+            // to highlight the searched words in the webview !
+            if (viewModel.searchedWord.isNotEmpty()) {
+                // findAllAsync finds all instances on the page and highlights them:
+                // https://learn.microsoft.com/es-es/dotnet/api/android.webkit.webview.findallasync?view=net-android-35.0&viewFallbackFrom=xamarin-android-sdk-12
+                // https://www.geeksforgeeks.org/android/android-search-a-text-in-webview/
+                view?.findAllAsync(viewModel.searchedWord)
+            }
         }
     }
 }
