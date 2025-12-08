@@ -16,6 +16,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.bookreadingapp.HiltComponentActivity
 import com.example.bookreadingapp.ui.BookViewModel
+import com.example.bookreadingapp.ui.SearchViewModel
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 //import dagger.hilt.android.testing.HiltComponentActivity
@@ -35,6 +36,7 @@ class HomeKtTest{
  val composeTestRule = createAndroidComposeRule<HiltComponentActivity>()
 
  private lateinit var viewModel: BookViewModel
+ private lateinit var searchViewModel: SearchViewModel
 
  //setup the viewModel, currentBook, and the screen content beforehand
  @Before
@@ -44,9 +46,11 @@ class HomeKtTest{
 
   composeTestRule.setContent {
    viewModel = hiltViewModel()
+   searchViewModel = hiltViewModel()
    Home(
     viewModel = viewModel,
     navController = rememberNavController(),
+    searchViewModel = searchViewModel
    )
   }
  }
