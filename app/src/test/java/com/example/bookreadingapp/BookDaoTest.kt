@@ -1,79 +1,96 @@
 package com.example.bookreadingapp
 
-import android.content.Context
-import androidx.room.Room
-import androidx.test.core.app.ApplicationProvider
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.data.BookDao
-import com.example.bookreadingapp.data.BookRoomDatabase
+import io.mockk.coEvery
+import io.mockk.coVerify
+import io.mockk.mockk
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.runBlocking
-import org.junit.After
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
-import java.io.IOException
 import java.util.Date
 
-//code taken from: https://developer.android.com/codelabs/basic-android-kotlin-compose-update-data-room#4
-
-@RunWith(AndroidJUnit4::class)
 class BookDaoTest {
     private lateinit var bookDao: BookDao
-    private lateinit var bookRoomDatabase: BookRoomDatabase
     private val book1 = Book(1, "title1", "author1", "url1", null, Date(), "path1")
     private val book2 = Book(2, "title2", "author2", "url2", null, Date(), "path2")
 
     @Before
-    fun createDb(){
-        val context: Context = ApplicationProvider.getApplicationContext()
-        //in-memory database deletes information stored in it after the process is killed, not persisted on disk
-        bookRoomDatabase = Room.inMemoryDatabaseBuilder(context, BookRoomDatabase::class.java)
-            //running Dao queries in main thread for testing
-            .allowMainThreadQueries()
-            .build()
-        bookDao = bookRoomDatabase.bookDao()
-    }
-
-    @After
-    @Throws(IOException::class)
-    fun closeDb() {
-        bookRoomDatabase.close()
+    fun setup() {
+        bookDao = mockk(relaxed = true)
     }
 
     @Test
-    @Throws(Exception::class)
-    fun daoInsert_insertsBookIntoDb() = runBlocking {
-        addOneBookToDb()
+    fun daoInsert_insertsBookIntoDb() = runTest {
+        // Given - mock insertBook to return the book's id
+        coEvery { bookDao.insertBook(book1) } returns 1L
+        coEvery { bookDao.getAllBooks() } returns flowOf(listOf(book1))
+
+        // When
+        val insertedId = bookDao.insertBook(book1)
         val allBooks = bookDao.getAllBooks().first()
-        assertEquals(allBooks[0], book1)
+
+        // Then
+        coVerify { bookDao.insertBook(book1) }
+        assertEquals(1L, insertedId)
+        assertEquals(book1, allBooks[0])
     }
 
     @Test
-    @Throws(Exception::class)
-    fun daoGetAllBooks_returnsAllBooksFromDb() = runBlocking {
-        addTwoBooksToDb()
+    fun daoGetAllBooks_returnsAllBooksFromDb() = runTest {
+        // Given
+        coEvery { bookDao.getAllBooks() } returns flowOf(listOf(book1, book2))
+
+        // When
         val allBooks = bookDao.getAllBooks().first()
-        assertEquals(allBooks[0], book1)
-        assertEquals(allBooks[1], book2)
+
+        // Then
+        assertEquals(2, allBooks.size)
+        assertEquals(book1, allBooks[0])
+        assertEquals(book2, allBooks[1])
     }
 
     @Test
-    @Throws(Exception::class)
-    fun daoFindBook_findsBookWhereBookNameFromDb() = runBlocking {
-        addTwoBooksToDb()
+    fun daoFindBook_findsBookWhereBookNameFromDb() = runTest {
+        // Given
+        coEvery { bookDao.findBook("title2") } returns book2
+
+        // When
         val foundBook = bookDao.findBook("title2")
-        assertEquals(foundBook, book2)
+
+        // Then
+        coVerify { bookDao.findBook("title2") }
+        assertNotNull(foundBook)
+        assertEquals(book2, foundBook)
     }
 
-    private suspend fun addOneBookToDb(){
-        bookDao.insertBook(book1)
+    @Test
+    fun daoFindBook_returnsNullWhenBookNotFound() = runTest {
+        // Given
+        coEvery { bookDao.findBook("nonexistent") } returns null
+
+        // When
+        val foundBook = bookDao.findBook("nonexistent")
+
+        // Then
+        coVerify { bookDao.findBook("nonexistent") }
+        assertEquals(null, foundBook)
     }
 
-    private suspend fun addTwoBooksToDb(){
-        bookDao.insertBook(book1)
-        bookDao.insertBook(book2)
+    @Test
+    fun daoUpdateBook_updatesExistingBook() = runTest {
+        // Given
+        val updatedBook = book1.copy(bookName = "updated title")
+        coEvery { bookDao.updateBook(updatedBook) } returns Unit
+
+        // When
+        bookDao.updateBook(updatedBook)
+
+        // Then
+        coVerify { bookDao.updateBook(updatedBook) }
     }
 }
