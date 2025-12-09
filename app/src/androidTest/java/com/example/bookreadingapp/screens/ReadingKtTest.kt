@@ -114,9 +114,9 @@ class ReadingKtTest {
 
     @Test
     fun ttsControlsDisplayedTest() {
-        composeTestRule.onNodeWithTag("playButton")
+        composeTestRule.onNodeWithTag("playButton", useUnmergedTree = true)
             .assertExists().assertIsDisplayed()
-        composeTestRule.onNodeWithTag("stopButton")
+        composeTestRule.onNodeWithTag("stopButton", useUnmergedTree = true)
             .assertExists().assertIsDisplayed()
     }
 }
