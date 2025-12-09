@@ -65,7 +65,7 @@ fun SearchScreen(searchViewModel: SearchViewModel, bookViewModel: BookViewModel,
             ),
             shape = shapes.medium,
             modifier = Modifier
-                .testTag("searchTextField")
+                .testTag("search_input")
                 .padding(top = dimensionResource(R.dimen.padding_verylarge))
         )
         SearchButton(searchedContent, searchViewModel)
@@ -95,21 +95,20 @@ fun SearchButton(input: String, searchViewModel: SearchViewModel) {
 fun SnippetList(searchViewModel: SearchViewModel, onSnippetClicked: (Int) -> Unit) {
     val snippets = searchViewModel.snippets
     val word = searchViewModel.word
-    LazyColumn(modifier = Modifier.fillMaxSize(),
+    LazyColumn(modifier = Modifier.fillMaxWidth()
+        .testTag("search_results"),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))
     ) {
         itemsIndexed(snippets) { index, snippet ->
-            Box(modifier = Modifier
-                .fillMaxWidth()
+            Box(modifier = Modifier.fillMaxWidth()
                 .clickable {
                     onSnippetClicked(index)
                 }
                 .padding(dimensionResource(R.dimen.padding_small))
-                .background(
-                    color = MaterialTheme.colorScheme.surfaceBright,
-                    shape = shapes.medium
-                )
+                .background(color = MaterialTheme.colorScheme.surfaceBright,
+                    shape = shapes.medium)
                 .padding(dimensionResource(R.dimen.padding_small))
+                .testTag("search_item")
             ) {
                 // https://developer.android.com/develop/ui/compose/text/style-text#multiple-styles
                 // https://developer.android.com/reference/kotlin/androidx/compose/ui/text/SpanStyle
