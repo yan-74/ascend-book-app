@@ -141,7 +141,8 @@ fun TTSControlBar(
                         Icon(
                             imageVector = Icons.Default.Pause,
                             contentDescription = "Pause",
-                            tint = MaterialTheme.colorScheme.primary
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.testTag("playButton")
                         )
                     }
                 }
@@ -150,7 +151,8 @@ fun TTSControlBar(
                         Icon(
                             imageVector = Icons.Default.PlayArrow,
                             contentDescription = "Resume",
-                            tint = MaterialTheme.colorScheme.primary
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.testTag("playButton")
                         )
                     }
                 }
@@ -159,7 +161,8 @@ fun TTSControlBar(
                         Icon(
                             imageVector = Icons.Default.PlayArrow,
                             contentDescription = "Play",
-                            tint = MaterialTheme.colorScheme.primary
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.testTag("playButton")
                         )
                     }
                 }
@@ -170,7 +173,8 @@ fun TTSControlBar(
             // Stop button
             IconButton(
                 onClick = onStop,
-                enabled = ttsState is TTSState.Playing || ttsState is TTSState.Paused
+                enabled = ttsState is TTSState.Playing || ttsState is TTSState.Paused,
+                modifier = Modifier.testTag("stopButton")
             ) {
                 Icon(
                     imageVector = Icons.Default.Stop,
