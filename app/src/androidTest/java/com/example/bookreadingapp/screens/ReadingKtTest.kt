@@ -54,36 +54,42 @@ class ReadingKtTest {
     private lateinit var searchRepository: FakeSearchRepository
 
     @Before
-    fun setup() = runTest{
-        //initialize Hilt dependencies
+    fun setup() = runTest {
         hiltRule.inject()
 
-        ttsRepository = FakeTTSRepository()
-        searchRepository = FakeSearchRepository()
-
         val fakeRepository = FakeBookDbRepository()
-
         val tempFile = File.createTempFile("chapter_test", ".html")
         tempFile.writeText("<h1>Hello Test</h1><p>This is fake content.</p>")
 
         val newChapter = Chapter(
-            chapterId = 1, bookId = 1, chapterPath = tempFile.absolutePath, chapterTitle = "title1"
+            chapterId = 1,
+            bookId = 1,
+            chapterPath = tempFile.absolutePath,
+            chapterTitle = "title1"
         )
 
         fakeRepository.updateChapter(newChapter)
 
         bookViewModel = BookViewModel(fakeRepository)
-        ttsViewModel = TTSViewModel(ttsRepository)
-        searchViewModel = SearchViewModel(searchRepository)
+        ttsViewModel = TTSViewModel(FakeTTSRepository())
+        searchViewModel = SearchViewModel(FakeSearchRepository())
 
-        val firstBook = bookViewModel.allBooks.value.first()
+        // wait for books
+        val firstBook = bookViewModel.allBooks.first { it.isNotEmpty() }.first()
+        bookViewModel.selectBook(firstBook, searchViewModel)
 
-        bookViewModel.selectBook(firstBook, searchViewModel = searchViewModel)
+        // wait for chapters
+        bookViewModel.searchChapters.first { it.isNotEmpty() }
 
         composeTestRule.setContent {
-            ReadingScreen (viewModel = bookViewModel, ttsViewModel = ttsViewModel, toggleSystemBars = {})
+            ReadingScreen(
+                viewModel = bookViewModel,
+                ttsViewModel = ttsViewModel,
+                toggleSystemBars = {}
+            )
         }
     }
+
 
     @Test
     fun readingScreenChapterTitleTest() {
