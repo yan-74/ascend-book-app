@@ -4,6 +4,8 @@ import com.example.bookreadingapp.data.Book
 import com.example.bookreadingapp.data.Chapter
 import com.example.bookreadingapp.data.repository.IBookDbRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.flowOf
 
 class FakeBookDbRepository : IBookDbRepository {
@@ -23,7 +25,8 @@ class FakeBookDbRepository : IBookDbRepository {
     var insertedChapters = mutableListOf<Chapter>()
     private var nextBookId = 3L
 
-    override val allBooks: Flow<List<Book>> = flowOf(books)
+    private val _booksFlow = MutableStateFlow(books)
+    override val allBooks: StateFlow<List<Book>> = _booksFlow
 
     override suspend fun getChapter(chapterId: Int): Chapter? {
         return chapters.find { it.chapterId == chapterId }
