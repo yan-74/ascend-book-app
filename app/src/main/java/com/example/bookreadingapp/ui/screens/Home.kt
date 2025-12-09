@@ -1,4 +1,4 @@
-package com.example.bookreadingapp.screens
+package com.example.bookreadingapp.ui.screens
 
 import com.example.bookreadingapp.R
 import androidx.compose.foundation.Image
@@ -31,6 +31,7 @@ import java.text.DateFormat
 import java.util.Date
 import java.util.Locale
 import androidx.compose.runtime.getValue
+import com.example.bookreadingapp.ui.SearchViewModel
 
 @Composable
 fun HomeHeader() {
@@ -50,7 +51,7 @@ fun HomeHeader() {
 }
 
 @Composable
-fun Home(navController: NavController, viewModel: BookViewModel) {
+fun Home(navController: NavController, viewModel: BookViewModel, searchViewModel: SearchViewModel) {
     // observes the list of downloaded books and loading state
     val downloadedBooks by viewModel.allBooks.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
@@ -67,24 +68,24 @@ fun Home(navController: NavController, viewModel: BookViewModel) {
             // https://developer.android.com/reference/com/google/android/material/progressindicator/CircularProgressIndicator
             CircularProgressIndicator(modifier = Modifier.size(70.dp)) // shows loading spinner
         }
-        BookList(downloadedBooks, locale, navController, viewModel) // displays our list of books
+        BookList(downloadedBooks, locale, navController, viewModel, searchViewModel) // displays our list of books
         AddBookButton(navController) // to add a new book
     }
 }
 
 @Composable
-fun BookList(books: List<Book>, locale: Locale, navController: NavController, viewModel: BookViewModel) {
+fun BookList(books: List<Book>, locale: Locale, navController: NavController, viewModel: BookViewModel, searchViewModel: SearchViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp), // spacing between books
         modifier = Modifier.fillMaxWidth())
     {
         books.forEach { book ->
-            BookRow(locale = locale, book = book, navController = navController, viewModel = viewModel)
+            BookRow(locale = locale, book = book, navController = navController, viewModel = viewModel, searchViewModel = searchViewModel)
         }
     }
 }
 
 @Composable
-fun BookRow(locale: Locale, book: Book, navController: NavController, viewModel: BookViewModel) {
+fun BookRow(locale: Locale, book: Book, navController: NavController, viewModel: BookViewModel, searchViewModel: SearchViewModel) {
     Row(verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth()
             .padding(vertical = dimensionResource(R.dimen.padding_small))
@@ -97,7 +98,7 @@ fun BookRow(locale: Locale, book: Book, navController: NavController, viewModel:
         // book cover with navigation when clicked!
         BookCover(coverPath = book.bookCoverPath,
             modifier = Modifier.clickable {
-                viewModel.selectBook(book)
+                viewModel.selectBook(book, searchViewModel)
                 navController.navigate(NavRoutes.Table.route)
             }
         )

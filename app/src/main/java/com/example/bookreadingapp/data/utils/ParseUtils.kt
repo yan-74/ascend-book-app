@@ -66,6 +66,7 @@ class ParseUtils @Inject constructor() : IParseUtils {
 
         val chapterTitles = chapterHeaders.map { it.text() }
         val chapterPaths = mutableListOf<String>()
+        val chapterTextPaths = mutableListOf<String>()
 
         if (chapterTitles.size != chapters.size) {
             Log.d("ParseUtils", "Chapter titles and chapter contents size mismatch!")
@@ -87,6 +88,23 @@ class ParseUtils @Inject constructor() : IParseUtils {
             } catch (e: IOException) {
                 Log.d("ParseUtils", "Error writing chapter '${chapterTitle}'", e)
             }
+
+            try {
+                val textOnly = Jsoup.parse(content).text()
+
+                val textFileName = chapterTitle + ".txt"
+                val textFile = repo.createFile(filePath.parentFile.absolutePath, textFileName, true)
+                chapterTextPaths.add(textFile.absolutePath)
+
+                textFile.outputStream().use { output ->
+                    output.write(textOnly.toByteArray(Charsets.UTF_8))
+                }
+
+                Log.d("ParseUtils", "Saved text-only chapter '${chapterTitle}' to ${textFile.absolutePath}")
+
+            } catch (e: IOException) {
+                Log.d("ParseUtils", "Error writing text-only chapter '${chapterTitle}'", e)
+            }
         }
         Log.d("ParseUtils", "${filePath.parentFile.listFiles().map { it.absolutePath }}")
 
@@ -104,6 +122,7 @@ class ParseUtils @Inject constructor() : IParseUtils {
             Chapter(
                 bookId = 0,
                 chapterPath = chapterPaths.getOrNull(index).orEmpty(),
+                chapterTextPath = chapterTextPaths.getOrNull(index).orEmpty(),
                 chapterTitle = chapterTitle
             )
         }

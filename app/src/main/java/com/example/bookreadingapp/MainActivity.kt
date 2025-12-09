@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.material3.Surface
@@ -25,41 +24,37 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.bookreadingapp.screens.ReadingScreen
+import com.example.bookreadingapp.ui.screens.ReadingScreen
 import com.example.bookreadingapp.ui.theme.BookReadingAppTheme
 import androidx.navigation.compose.NavHost
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import com.example.bookreadingapp.screens.Download
-import com.example.bookreadingapp.screens.Home
-import com.example.bookreadingapp.screens.SearchScreen
+import com.example.bookreadingapp.ui.screens.Download
+import com.example.bookreadingapp.ui.screens.Home
+import com.example.bookreadingapp.ui.screens.SearchScreen
 import com.example.bookreadingapp.ui.BookViewModel
-import com.example.bookreadingapp.screens.TableOfContents
+import com.example.bookreadingapp.ui.screens.TableOfContents
 import com.example.bookreadingapp.ui.NavBarItems
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Compact
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Expanded
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass.Companion.Medium
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.example.bookreadingapp.data.repository.FileRepository
 import com.example.bookreadingapp.ui.DownloadViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import android.content.Context
 import android.util.Log
+import com.example.bookreadingapp.ui.SearchViewModel
+import com.example.bookreadingapp.ui.TTSViewModel
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -110,6 +105,8 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
     val navController = rememberNavController()
     val bookViewModel: BookViewModel = hiltViewModel()
     val downloadViewModel: DownloadViewModel = hiltViewModel()
+    val searchViewModel: SearchViewModel = hiltViewModel()
+    val ttsViewModel: TTSViewModel = hiltViewModel()
 
     //val directoryContents by downloadViewModel.directoryContents.collectAsState()
 
@@ -147,11 +144,13 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
                 NavigationRailComponent(navController = navController)
             }
             if (windowSizeClass == Expanded && barsVisible){
-                PermanentNavigationDrawerComponent(viewModel = bookViewModel, downloadViewModel = downloadViewModel, toggleSystemBars = toggleSystemBars)
+                PermanentNavigationDrawerComponent(viewModel = bookViewModel, downloadViewModel = downloadViewModel, searchViewModel = searchViewModel, ttsViewModel = ttsViewModel, navController = navController, toggleSystemBars = toggleSystemBars)
             }
             NavigationHost(
                 viewModel = bookViewModel,
                 downloadViewModel = downloadViewModel,
+                searchViewModel = searchViewModel,
+                ttsViewModel = ttsViewModel,
                 navController = navController,
                 toggleSystemBars = toggleSystemBars
             )
@@ -160,8 +159,7 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
 }
 
 @Composable
-fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBars: () -> Unit, downloadViewModel: DownloadViewModel) {
-    val navController = rememberNavController()
+fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, ttsViewModel : TTSViewModel,toggleSystemBars: () -> Unit, downloadViewModel: DownloadViewModel, searchViewModel: SearchViewModel, navController: NavHostController) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoutes = backStackEntry?.destination?.route
     PermanentNavigationDrawer(
@@ -203,7 +201,8 @@ fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, toggleSystemBar
         content = {
             Box(modifier = Modifier.fillMaxSize()) {
                 //The call to NavigationHost is necessary to display the screen based on the route
-                NavigationHost(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel, toggleSystemBars = toggleSystemBars)            }
+                NavigationHost(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel, searchViewModel = searchViewModel, ttsViewModel = ttsViewModel, toggleSystemBars = toggleSystemBars)
+            }
         }
     )
 }
@@ -293,6 +292,8 @@ fun NavigationHost(
     navController: NavHostController,
     viewModel: BookViewModel,
     downloadViewModel: DownloadViewModel,
+    searchViewModel: SearchViewModel,
+    ttsViewModel: TTSViewModel,
     toggleSystemBars: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -302,7 +303,7 @@ fun NavigationHost(
         modifier = modifier
     ) {
         composable(NavRoutes.Home.route) {
-            Home(navController = navController, viewModel = viewModel)
+            Home(navController = navController, viewModel = viewModel, searchViewModel = searchViewModel)
         }
         composable(NavRoutes.Download.route) {
             Download(viewModel = viewModel, downloadViewModel = downloadViewModel)
@@ -312,10 +313,10 @@ fun NavigationHost(
             TableOfContents(navController = navController, viewModel = viewModel, toggleSystemBars = toggleSystemBars)
         }
         composable(NavRoutes.Reading.route) {
-            ReadingScreen(viewModel = viewModel, toggleSystemBars = toggleSystemBars)
+            ReadingScreen(viewModel = viewModel, ttsViewModel = ttsViewModel, toggleSystemBars = toggleSystemBars)
         }
         composable(NavRoutes.Search.route) {
-            SearchScreen()
+            SearchScreen(searchViewModel = searchViewModel, bookViewModel = viewModel, navController = navController)
         }
     }
 }

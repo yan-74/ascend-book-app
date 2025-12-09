@@ -38,6 +38,8 @@ class BookViewModel @Inject constructor(
     var currentChapterIndex by mutableIntStateOf(0)
 
     private val _chapterScrollPositions = mutableMapOf<String, Int>()
+    var searchScrollY: Int? = null // for snippet automatic scrolling
+    var searchedWord by mutableStateOf("")
 
     private val _isLoading = MutableStateFlow(true)
     val isLoading: StateFlow<Boolean> = _isLoading
@@ -47,20 +49,21 @@ class BookViewModel @Inject constructor(
         viewModelScope.launch {
             repository.allBooks.collect { books ->
                 _allBooks.value = books
-                if (books.size > 3) {
+                if (books.size >= 3) {
                     _isLoading.value = false
                 }
             }
         }
     }
 
-    fun selectBook(book: Book) {
+    fun selectBook(book: Book, searchViewModel: SearchViewModel) {
         currentBook = book
         currentChapterIndex = 0
         _searchChapters.value = emptyList()
         viewModelScope.launch {
             repository.getAllChapters(book.id).collect { chapters ->
                 _searchChapters.value = chapters
+                searchViewModel.setChapters(chapters)
             }
             // changes lastAccessed to current date when a book is selected
             val updatedBook = book.copy(lastAccessed = java.util.Date())
