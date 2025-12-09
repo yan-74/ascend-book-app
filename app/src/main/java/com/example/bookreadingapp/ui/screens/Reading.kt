@@ -80,7 +80,7 @@ fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSy
         }
     }
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    Column(modifier = Modifier.fillMaxSize().testTag("reader_screen")) {
         // TTS Controls
         TTSControlBar(
             ttsState = ttsState,
