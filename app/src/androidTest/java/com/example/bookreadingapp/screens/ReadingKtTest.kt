@@ -67,7 +67,7 @@ class ReadingKtTest {
         tempFile.writeText("<h1>Hello Test</h1><p>This is fake content.</p>")
 
         val newChapter = Chapter(
-            chapterId = 1, bookId = 1, chapterPath = tempFile.absolutePath, chapterTitle = "title3"
+            chapterId = 1, bookId = 1, chapterPath = tempFile.absolutePath, chapterTitle = "title1"
         )
 
         fakeRepository.updateChapter(newChapter)

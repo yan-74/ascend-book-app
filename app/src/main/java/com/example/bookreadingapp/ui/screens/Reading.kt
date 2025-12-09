@@ -248,7 +248,8 @@ fun LocalHtmlWebView(chapterPath: String, onClick: () -> Unit, viewModel: BookVi
     AndroidView( // https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/views-in-compose
         // creates the WebView once
         factory = { createConfiguredWebView(context, chapterPath, html, onClick, viewModel) },
-        update = { updateWebViewScroll(it, chapterPath, viewModel) }
+        update = { updateWebViewScroll(it, chapterPath, viewModel) },
+        modifier = Modifier.testTag("chapterContent")
     )
 }
 
