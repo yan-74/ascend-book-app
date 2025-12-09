@@ -43,5 +43,6 @@ class SearchViewModel @Inject constructor(private val repository: SearchReposito
 
         bookViewModel.currentChapterIndex = chapterIndex
         bookViewModel.searchScrollY = scrollY
+        bookViewModel.searchedWord = word
     }
 }

@@ -1,4 +1,4 @@
-package com.example.bookreadingapp.screens
+package com.example.bookreadingapp.ui.screens
 
 import android.content.Context
 import android.util.Log
@@ -39,7 +39,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material3.Button
 import androidx.compose.material3.IconButton
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -319,6 +318,13 @@ fun configureWebViewBehavior(
                         view.scrollTo(0, saved)
                     }
                 }
+            }
+            // to highlight the searched words in the webview !
+            if (viewModel.searchedWord.isNotEmpty()) {
+                // findAllAsync finds all instances on the page and highlights them:
+                // https://learn.microsoft.com/es-es/dotnet/api/android.webkit.webview.findallasync?view=net-android-35.0&viewFallbackFrom=xamarin-android-sdk-12
+                // https://www.geeksforgeeks.org/android/android-search-a-text-in-webview/
+                view?.findAllAsync(viewModel.searchedWord)
             }
         }
     }

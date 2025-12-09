@@ -1,4 +1,4 @@
-package com.example.bookreadingapp.screens
+package com.example.bookreadingapp.ui.screens
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*

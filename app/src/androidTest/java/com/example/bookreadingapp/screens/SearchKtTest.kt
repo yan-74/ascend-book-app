@@ -16,6 +16,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.bookreadingapp.HiltComponentActivity
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.SearchViewModel
+import com.example.bookreadingapp.ui.screens.SearchScreen
 import org.junit.runner.RunWith
 import org.junit.Rule
 import org.junit.Test
