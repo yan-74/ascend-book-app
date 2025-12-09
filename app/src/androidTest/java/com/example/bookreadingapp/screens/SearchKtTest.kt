@@ -1,13 +1,8 @@
 package com.example.bookreadingapp.screens
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.testTag
+
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -21,10 +16,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.bookreadingapp.FakeSearchRepository
 import com.example.bookreadingapp.HiltComponentActivity
 import com.example.bookreadingapp.NavRoutes
-import com.example.bookreadingapp.data.Chapter
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.SearchViewModel
 import com.example.bookreadingapp.ui.screens.SearchScreen
@@ -34,7 +27,6 @@ import org.junit.Before
 import org.junit.runner.RunWith
 import org.junit.Rule
 import org.junit.Test
-import com.example.bookreadingapp.data.repository.ISearchRepository
 
 
 @HiltAndroidTest
@@ -71,9 +63,7 @@ class SearchKtTest {
                         navController = navController
                     )
                 }
-                composable(NavRoutes.Reading.route) {
-                    Box(Modifier.testTag("reader_screen"))
-                }
+                composable(NavRoutes.Reading.route) {}
             }
         }
     }
@@ -102,18 +92,24 @@ class SearchKtTest {
 
     @Test
     fun clickingSearchResultOpensReading() {
-        searchViewModel.searchForWord("Test")
+        // executes and blocks until complete!
+        // https://developer.android.com/reference/kotlin/androidx/compose/ui/test/junit4/ComposeTestRule#runOnIdle(kotlin.Function0)
+        composeTestRule.runOnIdle {
+            searchViewModel.snippets = listOf("testing snippet")
+            searchViewModel.word = "Test"
+            searchViewModel.chapterIndexes = listOf(0)
+            searchViewModel.charIndexes = listOf(0)
+        }
+        composeTestRule.onAllNodesWithTag("search_item")[0]
+            .performClick()
 
-        // Click the first snippet
-        composeTestRule.onAllNodesWithTag("search_item")[0].performClick()
-
-        // Manually navigate to Reading screen
-        composeTestRule.runOnUiThread {
-            navController.navigate(NavRoutes.Reading.route)
+        // wait until for the navigation after clicking
+        composeTestRule.waitUntil(timeoutMillis = 5000) {
+            navController.currentBackStackEntry?.destination?.route == NavRoutes.Reading.route
         }
 
-        // Assert reader screen is displayed
-        composeTestRule.onNodeWithTag("reader_screen").assertIsDisplayed()
+        // checks that the navController is now in the reading
+        assert(navController.currentBackStackEntry?.destination?.route == NavRoutes.Reading.route)
     }
 }
 

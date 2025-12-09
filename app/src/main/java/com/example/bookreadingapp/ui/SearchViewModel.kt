@@ -13,11 +13,11 @@ import javax.inject.Inject
 @HiltViewModel
 open class SearchViewModel @Inject constructor(private val repository: ISearchRepository) : ViewModel() {
     var chapterIndexes by mutableStateOf(listOf<Int>())
-        private set
+        internal set
     var charIndexes by mutableStateOf(listOf<Int>())
-        private set
+        internal set
     var snippets by mutableStateOf(listOf<String>())
-        private set
+        internal set
     var word by mutableStateOf("")
 
 

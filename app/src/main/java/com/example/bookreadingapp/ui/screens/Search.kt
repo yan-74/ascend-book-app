@@ -93,7 +93,7 @@ fun SearchButton(input: String, searchViewModel: SearchViewModel) {
 fun SnippetList(searchViewModel: SearchViewModel, onSnippetClicked: (Int) -> Unit) {
     val snippets = searchViewModel.snippets
     val word = searchViewModel.word
-    LazyColumn(modifier = Modifier.fillMaxSize()
+    LazyColumn(modifier = Modifier.fillMaxWidth()
         .testTag("search_results"),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small))
     ) {
