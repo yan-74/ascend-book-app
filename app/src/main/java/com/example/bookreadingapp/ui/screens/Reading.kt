@@ -141,7 +141,8 @@ fun TTSControlBar(
                         Icon(
                             imageVector = Icons.Default.Pause,
                             contentDescription = "Pause",
-                            tint = MaterialTheme.colorScheme.primary
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.testTag("playButton")
                         )
                     }
                 }
@@ -150,7 +151,8 @@ fun TTSControlBar(
                         Icon(
                             imageVector = Icons.Default.PlayArrow,
                             contentDescription = "Resume",
-                            tint = MaterialTheme.colorScheme.primary
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.testTag("playButton")
                         )
                     }
                 }
@@ -159,7 +161,8 @@ fun TTSControlBar(
                         Icon(
                             imageVector = Icons.Default.PlayArrow,
                             contentDescription = "Play",
-                            tint = MaterialTheme.colorScheme.primary
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.testTag("playButton")
                         )
                     }
                 }
@@ -170,7 +173,8 @@ fun TTSControlBar(
             // Stop button
             IconButton(
                 onClick = onStop,
-                enabled = ttsState is TTSState.Playing || ttsState is TTSState.Paused
+                enabled = ttsState is TTSState.Playing || ttsState is TTSState.Paused,
+                modifier = Modifier.testTag("stopButton")
             ) {
                 Icon(
                     imageVector = Icons.Default.Stop,
@@ -248,7 +252,8 @@ fun LocalHtmlWebView(chapterPath: String, onClick: () -> Unit, viewModel: BookVi
     AndroidView( // https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/views-in-compose
         // creates the WebView once
         factory = { createConfiguredWebView(context, chapterPath, html, onClick, viewModel) },
-        update = { updateWebViewScroll(it, chapterPath, viewModel) }
+        update = { updateWebViewScroll(it, chapterPath, viewModel) },
+        modifier = Modifier.testTag("chapterContent")
     )
 }
 

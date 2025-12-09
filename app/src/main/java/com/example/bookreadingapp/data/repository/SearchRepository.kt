@@ -4,15 +4,20 @@ import javax.inject.Inject
 import com.example.bookreadingapp.data.Chapter
 import java.io.File
 
-class SearchRepository @Inject constructor() {
+interface ISearchRepository {
+    fun updateChapters(newChapters: List<Chapter>)
+    fun getSearchMatches(word: String, chapterIndexes: MutableList<Int>, charIndexes: MutableList<Int>, snippets: MutableList<String>)
+}
+
+class SearchRepository @Inject constructor() : ISearchRepository {
 
     private var chapters: List<Chapter> = emptyList()
 
-    fun updateChapters(newChapters: List<Chapter>) {
+    override fun updateChapters(newChapters: List<Chapter>) {
         chapters = newChapters
     }
 
-    fun getSearchMatches(word: String, chapterIndexes: MutableList<Int>, charIndexes: MutableList<Int>, snippets: MutableList<String>) {
+    override fun getSearchMatches(word: String, chapterIndexes: MutableList<Int>, charIndexes: MutableList<Int>, snippets: MutableList<String>) {
         chapters.forEachIndexed { index, chapter ->
             val text = try {
                 File(chapter.chapterTextPath).readText(Charsets.UTF_8)
