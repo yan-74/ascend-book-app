@@ -2,27 +2,37 @@
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.compose.rememberNavController
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.bookreadingapp.HiltComponentActivity
 import com.example.bookreadingapp.ui.BookViewModel
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import dagger.hilt.android.testing.HiltAndroidRule
+import dagger.hilt.android.testing.HiltAndroidTest
+import kotlinx.coroutines.flow.first
 
-
+@HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
 class TableOfContentsKtTest{
-    @get:Rule
-    val composeTestRule = createComposeRule()
+    @get:Rule(order = 0)
+    val hiltRule = HiltAndroidRule(this)
+
+    @get:Rule(order = 1)
+    val composeTestRule = createAndroidComposeRule<HiltComponentActivity>()
+
+    private lateinit var viewModel: BookViewModel
 
     //setup the viewModel, currentBook, and the screen content beforehand
     @Before
     fun setup(){
-        val viewModel = BookViewModel()
-        viewModel.currentBook = viewModel.bookList.first()
+        viewModel.currentBook = viewModel.allBooks.first()
 
         composeTestRule.setContent {
             TableOfContents(

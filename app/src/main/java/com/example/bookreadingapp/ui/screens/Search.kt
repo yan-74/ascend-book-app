@@ -48,7 +48,9 @@ fun SearchScreen(searchViewModel: SearchViewModel, bookViewModel: BookViewModel,
             onValueChange = { searchedContent = it },
             label = {
                 Text(text = stringResource(R.string.search_for_content),
-                    style = MaterialTheme.typography.labelLarge
+                    style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier
+                        .testTag("search_tag")
                 )
             },
             colors = TextFieldDefaults.colors(
