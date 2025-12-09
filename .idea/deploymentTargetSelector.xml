@@ -16,9 +16,6 @@
       <SelectionState runConfigName="searchScreenTextBoxTest()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="HomeKtTest">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
       <SelectionState runConfigName="homeScreenDisplaysBooksTest()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
