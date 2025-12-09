@@ -48,7 +48,7 @@ import com.example.bookreadingapp.ui.TTSViewModel
 import androidx.compose.material3.Icon
 
 @Composable
-fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSystemBars: () -> Unit) {
+fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSystemBars: () -> Unit, barsVisible: Boolean) {
     val chapters by viewModel.searchChapters.collectAsState(emptyList())
     if (chapters.isEmpty()) return
 
@@ -81,14 +81,16 @@ fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSy
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        // TTS Controls
-        TTSControlBar(
-            ttsState = ttsState,
-            onPlay = { ttsViewModel.speak() },
-            onPause = { ttsViewModel.pause() },
-            onResume = { ttsViewModel.resume() },
-            onStop = { ttsViewModel.stop() }
-        )
+        if (barsVisible) {
+            // TTS Controls
+            TTSControlBar(
+                ttsState = ttsState,
+                onPlay = { ttsViewModel.speak() },
+                onPause = { ttsViewModel.pause() },
+                onResume = { ttsViewModel.resume() },
+                onStop = { ttsViewModel.stop() }
+            )
+        }
         // https://developer.android.com/develop/ui/compose/layouts/pager
         HorizontalPager(
             state = pagerState,
@@ -104,7 +106,8 @@ fun ReadingScreen(viewModel: BookViewModel, ttsViewModel: TTSViewModel, toggleSy
                 onClick = toggleSystemBars,
                 modifier = Modifier.fillMaxSize(),
                 viewModel = viewModel,
-                ttsViewModel = ttsViewModel
+                ttsViewModel = ttsViewModel,
+                barsVisible = barsVisible
             )
         }
     }
@@ -211,7 +214,8 @@ fun ChapterColumn(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: BookViewModel,
-    ttsViewModel: TTSViewModel
+    ttsViewModel: TTSViewModel,
+    barsVisible: Boolean
 ) {
     Column( // displays a single chapter page/column
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -220,22 +224,25 @@ fun ChapterColumn(
             .background(color = MaterialTheme.colorScheme.background)
             .clickable(onClick = onClick)
     ) {
-        Text(
-            text = chapter.chapterTitle,
-            style = MaterialTheme.typography.displaySmall,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(
-                top = dimensionResource(R.dimen.screen_top),
-                bottom = dimensionResource(R.dimen.padding_medium)
+        if (barsVisible) {
+            Text(
+                text = chapter.chapterTitle,
+                style = MaterialTheme.typography.displaySmall,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(
+                    top = dimensionResource(R.dimen.screen_top),
+                    bottom = dimensionResource(R.dimen.padding_medium)
+                )
+                    .testTag("chapterTitle")
             )
-                .testTag("chapterTitle")
-        )
-        Text(
-            text = stringResource(R.string.page_number, chapterNum),
-            style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
-                .testTag("chapterNumber")
-        )
+
+            Text(
+                text = stringResource(R.string.page_number, chapterNum),
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(bottom = dimensionResource(R.dimen.padding_large))
+                    .testTag("chapterNumber")
+            )
+        }
         LocalHtmlWebView(chapterPath, onClick, viewModel)
     }
  }

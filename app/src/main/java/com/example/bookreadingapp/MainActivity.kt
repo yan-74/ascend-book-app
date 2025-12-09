@@ -144,7 +144,7 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
                 NavigationRailComponent(navController = navController)
             }
             if (windowSizeClass == Expanded && barsVisible){
-                PermanentNavigationDrawerComponent(viewModel = bookViewModel, downloadViewModel = downloadViewModel, searchViewModel = searchViewModel, ttsViewModel = ttsViewModel, navController = navController, toggleSystemBars = toggleSystemBars)
+                PermanentNavigationDrawerComponent(viewModel = bookViewModel, downloadViewModel = downloadViewModel, searchViewModel = searchViewModel, ttsViewModel = ttsViewModel, navController = navController, toggleSystemBars = toggleSystemBars, barsVisible = barsVisible)
             }
             NavigationHost(
                 viewModel = bookViewModel,
@@ -152,14 +152,15 @@ fun MainScreen(modifier: Modifier = Modifier, windowSizeClass: WindowWidthSizeCl
                 searchViewModel = searchViewModel,
                 ttsViewModel = ttsViewModel,
                 navController = navController,
-                toggleSystemBars = toggleSystemBars
+                toggleSystemBars = toggleSystemBars,
+                barsVisible = barsVisible
             )
         }
     }
 }
 
 @Composable
-fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, ttsViewModel : TTSViewModel,toggleSystemBars: () -> Unit, downloadViewModel: DownloadViewModel, searchViewModel: SearchViewModel, navController: NavHostController) {
+fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, ttsViewModel : TTSViewModel,toggleSystemBars: () -> Unit, barsVisible: Boolean, downloadViewModel: DownloadViewModel, searchViewModel: SearchViewModel, navController: NavHostController) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoutes = backStackEntry?.destination?.route
     PermanentNavigationDrawer(
@@ -201,7 +202,7 @@ fun PermanentNavigationDrawerComponent(viewModel: BookViewModel, ttsViewModel : 
         content = {
             Box(modifier = Modifier.fillMaxSize()) {
                 //The call to NavigationHost is necessary to display the screen based on the route
-                NavigationHost(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel, searchViewModel = searchViewModel, ttsViewModel = ttsViewModel, toggleSystemBars = toggleSystemBars)
+                NavigationHost(navController = navController, viewModel = viewModel, downloadViewModel = downloadViewModel, searchViewModel = searchViewModel, ttsViewModel = ttsViewModel, toggleSystemBars = toggleSystemBars, barsVisible = barsVisible)
             }
         }
     )
@@ -295,6 +296,7 @@ fun NavigationHost(
     searchViewModel: SearchViewModel,
     ttsViewModel: TTSViewModel,
     toggleSystemBars: () -> Unit,
+    barsVisible: Boolean,
     modifier: Modifier = Modifier
 ) {
     NavHost(
@@ -313,7 +315,7 @@ fun NavigationHost(
             TableOfContents(navController = navController, viewModel = viewModel, toggleSystemBars = toggleSystemBars)
         }
         composable(NavRoutes.Reading.route) {
-            ReadingScreen(viewModel = viewModel, ttsViewModel = ttsViewModel, toggleSystemBars = toggleSystemBars)
+            ReadingScreen(viewModel = viewModel, ttsViewModel = ttsViewModel, toggleSystemBars = toggleSystemBars, barsVisible = barsVisible)
         }
         composable(NavRoutes.Search.route) {
             SearchScreen(searchViewModel = searchViewModel, bookViewModel = viewModel, navController = navController)
