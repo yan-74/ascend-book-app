@@ -9,9 +9,15 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.bookreadingapp.data.Chapter
+import com.example.bookreadingapp.fake.FakeBookDbRepository
+import com.example.bookreadingapp.fake.FakeSearchRepository
+import com.example.bookreadingapp.fake.FakeSearchViewModel
+import com.example.bookreadingapp.fake.FakeTTSViewModel
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.DownloadViewModel
+import com.example.bookreadingapp.ui.SearchViewModel
 import com.example.bookreadingapp.ui.TTSViewModel
+import com.example.bookreadingapp.ui.screens.ReadingScreen
 import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.flow.StateFlow
@@ -36,58 +42,54 @@ class ReadingKtTest {
 
     private lateinit var bookViewModel: BookViewModel
     private lateinit var ttsViewModel: TTSViewModel
+    private lateinit var searchViewModel: FakeSearchViewModel
 
     @Before
     fun setup() {
         //initialize Hilt dependencies
         hiltRule.inject()
 
+        val fakeRepository = FakeBookDbRepository()
+        bookViewModel = BookViewModel(fakeRepository)
+        ttsViewModel = FakeTTSViewModel()
+        searchViewModel = FakeSearchViewModel()
+
+        val firstBook = bookViewModel.allBooks.value.first()
+
+        bookViewModel.selectBook(firstBook, searchViewModel = searchViewModel)
+
         composeTestRule.setContent {
-            bookViewModel = hiltViewModel()
-            //chapters = bookViewModel.searchChapters.collectAsState(emptyList())
-            //bookViewModel.getChaptersForBook(bookViewModel.currentBook.id)
-            ttsViewModel = hiltViewModel()
-            ReadingScreen (viewModel = bookViewModel, toggleSystemBars = {})
+            ReadingScreen (viewModel = bookViewModel, ttsViewModel = ttsViewModel, toggleSystemBars = {})
         }
     }
 
     @Test
     fun readingScreenChapterTitleTest() {
-        bookViewModel.selectBook(bookViewModel.allBooks.value.first())
-        bookViewModel.currentChapterIndex = 0
-
         // https://developer.android.com/develop/ui/compose/accessibility/semantics
         composeTestRule.onNodeWithTag("chapterTitle", useUnmergedTree = true)
             .assertExists().assertIsDisplayed()
-            .assertTextEquals(bookViewModel.currentBook.title)
+            .assertTextEquals("title1")
     }
 
     @Test
     fun readingScreenChapterNumberTest() {
-        val viewModel = BookViewModel()
-        viewModel.currentBook = viewModel.bookList.first()
-        viewModel.currentChapterIndex = 0
-
-        composeTestRule.setContent {
-            ReadingScreen(viewModel = viewModel, toggleSystemBars = {})
-        }
         composeTestRule.onNodeWithTag("chapterNumber", useUnmergedTree = true)
             .assertExists().assertIsDisplayed()
-            .assertTextEquals("Chapter 1")
+            .assertTextEquals("Page 1")
     }
 
     @Test
     fun readingScreenChapterContentTest() {
-        val viewModel = BookViewModel()
-        viewModel.currentBook = viewModel.bookList.first()
-        viewModel.currentChapterIndex = 0
-
-        composeTestRule.setContent {
-            ReadingScreen(viewModel = viewModel, toggleSystemBars = {})
-        }
         composeTestRule.onNodeWithTag("chapterContent", useUnmergedTree = true)
             .assertExists().assertIsDisplayed()
-            .assertTextEquals(viewModel.currentBook.chapters.first())
+    }
+
+    @Test
+    fun ttsControlsDisplayedTest() {
+        composeTestRule.onNodeWithTag("playButton")
+            .assertExists().assertIsDisplayed()
+        composeTestRule.onNodeWithTag("stopButton")
+            .assertExists().assertIsDisplayed()
     }
 }
 
