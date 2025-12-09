@@ -29,8 +29,9 @@ object RepositoryModule {
     @Provides
     @Singleton
     fun provideTTSRepository(
-        bookDbRepository: BookDbRepository
+        bookDbRepository: BookDbRepository,
+        @ApplicationContext context: Context
     ): ITTSRepository {
-        return TTSRepository(bookDbRepository)
+        return TTSRepository(bookDbRepository, context)
     }
 }
