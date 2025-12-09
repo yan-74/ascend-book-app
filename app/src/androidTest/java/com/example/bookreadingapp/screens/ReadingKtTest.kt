@@ -11,8 +11,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.bookreadingapp.data.Chapter
 import com.example.bookreadingapp.fake.FakeBookDbRepository
 import com.example.bookreadingapp.fake.FakeSearchRepository
-import com.example.bookreadingapp.fake.FakeSearchViewModel
-import com.example.bookreadingapp.fake.FakeTTSViewModel
+//import com.example.bookreadingapp.fake.FakeSearchViewModel
+import com.example.bookreadingapp.fake.FakeTTSRepository
+//import com.example.bookreadingapp.fake.FakeTTSViewModel
 import com.example.bookreadingapp.ui.BookViewModel
 import com.example.bookreadingapp.ui.DownloadViewModel
 import com.example.bookreadingapp.ui.SearchViewModel
@@ -22,10 +23,14 @@ import dagger.hilt.android.testing.HiltAndroidRule
 import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.io.File
+import java.nio.file.Path
+import kotlin.io.path.createTempDirectory
 
 @HiltAndroidTest
 @RunWith(AndroidJUnit4::class)
@@ -40,19 +45,36 @@ class ReadingKtTest {
     //private lateinit var bookViewModel: BookViewModel
     //private lateinit var chapters: State<List<Chapter>>
 
+    private lateinit var tempDir: Path
+
     private lateinit var bookViewModel: BookViewModel
     private lateinit var ttsViewModel: TTSViewModel
-    private lateinit var searchViewModel: FakeSearchViewModel
+    private lateinit var searchViewModel: SearchViewModel
+    private lateinit var ttsRepository: FakeTTSRepository
+    private lateinit var searchRepository: FakeSearchRepository
 
     @Before
-    fun setup() {
+    fun setup() = runTest{
         //initialize Hilt dependencies
         hiltRule.inject()
 
+        ttsRepository = FakeTTSRepository()
+        searchRepository = FakeSearchRepository()
+
         val fakeRepository = FakeBookDbRepository()
+
+        val tempFile = File.createTempFile("chapter_test", ".html")
+        tempFile.writeText("<h1>Hello Test</h1><p>This is fake content.</p>")
+
+        val newChapter = Chapter(
+            chapterId = 1, bookId = 1, chapterPath = tempFile.absolutePath, chapterTitle = "title3"
+        )
+
+        fakeRepository.updateChapter(newChapter)
+
         bookViewModel = BookViewModel(fakeRepository)
-        ttsViewModel = FakeTTSViewModel()
-        searchViewModel = FakeSearchViewModel()
+        ttsViewModel = TTSViewModel(ttsRepository)
+        searchViewModel = SearchViewModel(searchRepository)
 
         val firstBook = bookViewModel.allBooks.value.first()
 

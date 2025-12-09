@@ -16,8 +16,8 @@ class FakeSearchRepository : ISearchRepository {
     }
 }
 
-class FakeSearchViewModel : SearchViewModel(FakeSearchRepository()) {
+/*class FakeSearchViewModel : SearchViewModel(FakeSearchRepository()) {
     override fun setChapters(chapters: List<Chapter>) {
         // Do nothing or just store locally
     }
-}
+}*/

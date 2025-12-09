@@ -55,7 +55,7 @@ class FakeTTSRepository : ITTSRepository {
     }
 }
 
-class FakeTTSViewModel : TTSViewModel(object : ITTSRepository {
+/*class FakeTTSViewModel : TTSViewModel(object : ITTSRepository {
     override val ttsState = MutableStateFlow(TTSState.Idle)
     override val chapterText = MutableStateFlow("Chapter content")
     override suspend fun loadChapter(id: Int) {}
@@ -64,4 +64,4 @@ class FakeTTSViewModel : TTSViewModel(object : ITTSRepository {
     override fun pause() {}
     override fun resume() {}
     override fun stop() {}
-})
+})*/
